@@ -1,0 +1,824 @@
+severity,exception,owner,site,alignment_id,patient_id,track,day_of_care_period,measure,detail,due_date,days_left,days_open
+Critical,Baseline overdue,A. Rivera,Brooklyn - Flatbush,A00003,P55554,eCKM,153,A1C,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: A1C,2026-09-04,-92,91
+Critical,Baseline overdue,B. Thompson,Brooklyn - Flatbush,A00001,P70381,CKM,153,A1C,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: A1C,2026-09-04,-92,91
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00018,P83056,CKM,148,UACR,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: UACR,2026-09-09,-87,84
+Critical,Baseline overdue,F. Kowalski,Queens - Astoria,A00031,P54410,eCKM,143,LDL,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: LDL,2026-09-14,-82,77
+Critical,Baseline overdue,A. Rivera,Brooklyn - Flatbush,A00054,P77613,eCKM,139,A1C,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: A1C,2026-09-18,-78,77
+Critical,Baseline overdue,E. Mensah,Manhattan - Midtown,A00056,P17479,eCKM,138,A1C,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: A1C,2026-09-19,-77,70
+Critical,Baseline overdue,J. Brooks,Florida - Ocala,A00114,P86952,eCKM,125,LDL,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: LDL,2026-10-02,-64,63
+Critical,Baseline overdue,I. Fernandez,Florida - Kendall,A00116,P71895,CKM,124,A1C,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: A1C,2026-10-03,-63,56
+Critical,Baseline overdue,I. Fernandez,Florida - Kendall,A00128,P46412,eCKM,122,"BP, WT, A1C, LDL","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP, WT, A1C, LDL",2026-10-05,-61,56
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00148,P44033,eCKM,119,A1C,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: A1C,2026-10-08,-58,56
+Critical,Baseline overdue,D. Goldberg,Manhattan - Midtown,A00152,P23359,CKM,118,"EGFR, UACR","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: EGFR, UACR",2026-10-09,-57,56
+Critical,Baseline overdue,C. Nguyen,Brooklyn - Bay Ridge,A00173,P33042,CKM,113,LDL,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: LDL,2026-10-14,-52,49
+Critical,Quarterly window missed,A. Rivera,Brooklyn - Flatbush,A00008,P94238,eCKM,152,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-10-27,-39,35
+Critical,Baseline overdue,I. Fernandez,Florida - Kendall,A00251,P41610,CKM,99,"A1C, LDL, EGFR, UACR","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: A1C, LDL, EGFR, UACR",2026-10-28,-38,35
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00254,P81432,CKM,98,EGFR,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: EGFR,2026-10-29,-37,35
+Critical,Quarterly window missed,D. Goldberg,Manhattan - Midtown,A00027,P13475,CKM,146,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-10-31,-35,28
+Critical,Quarterly window missed,E. Mensah,Manhattan - Midtown,A00012,P67082,CKM,150,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-10-31,-35,28
+Critical,Baseline overdue,J. Brooks,Florida - Ocala,A00264,P54503,CKM,95,WT,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: WT,2026-11-01,-34,28
+Critical,Baseline overdue,B. Thompson,Brooklyn - Flatbush,A00271,P78834,BH,94,PHQ9,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: PHQ9,2026-11-02,-33,28
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00270,P44792,eCKM,94,"BP, WT","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP, WT",2026-11-02,-33,28
+Critical,Baseline overdue,E. Mensah,Manhattan - Midtown,A00274,P65718,CKM,93,UACR,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: UACR,2026-11-03,-32,28
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00291,P61203,eCKM,90,BP,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP,2026-11-06,-29,28
+Critical,Quarterly window missed,F. Kowalski,Queens - Astoria,A00019,P23528,BH,148,"PHQ9, GAD7","Quarterly window closed without an accepted submission (PHQ9, GAD7) - beneficiary cannot count toward OAR this care period",2026-11-07,-28,21
+Critical,Baseline overdue,I. Fernandez,Florida - Kendall,A00296,P27776,CKM,89,"BP, WT","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP, WT",2026-11-07,-28,21
+Critical,Quarterly window missed,J. Brooks,Florida - Ocala,A00005,P24359,MSK,152,PI,Quarterly window closed without an accepted submission (PI) - beneficiary cannot count toward OAR this care period,2026-11-07,-28,21
+Critical,Quarterly window missed,J. Brooks,Florida - Ocala,A00017,P52797,eCKM,149,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-11-07,-28,21
+Critical,Quarterly window missed,A. Rivera,Brooklyn - Flatbush,A00033,P51297,CKM,143,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-11-09,-26,21
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00308,P86735,CKM,87,UACR,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: UACR,2026-11-09,-26,21
+Critical,Quarterly window missed,F. Kowalski,Queens - Astoria,A00050,P12992,eCKM,140,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-11-10,-25,21
+Critical,Quarterly window missed,G. Duarte,Bronx - Fordham,A00002,P52920,eCKM,153,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-11-10,-25,21
+Critical,Quarterly window missed,I. Fernandez,Florida - Kendall,A00029,P47410,CKM,144,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-11-10,-25,21
+Critical,Quarterly window missed,G. Duarte,Bronx - Fordham,A00026,P51423,eCKM,146,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-11-11,-24,21
+Critical,Quarterly window missed,I. Fernandez,Florida - Kendall,A00043,P97271,BH,141,PHQ9,Quarterly window closed without an accepted submission (PHQ9) - beneficiary cannot count toward OAR this care period,2026-11-11,-24,21
+Critical,Quarterly window missed,B. Thompson,Brooklyn - Flatbush,A00022,P24675,eCKM,147,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-11-12,-23,21
+Critical,Quarterly window missed,F. Kowalski,Queens - Astoria,A00034,P53761,CKM,143,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-11-12,-23,21
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00317,P55670,CKM,84,"BP, WT","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP, WT",2026-11-12,-23,21
+Critical,Quarterly window missed,B. Thompson,Brooklyn - Flatbush,A00024,P14553,BH,147,PHQ9,Quarterly window closed without an accepted submission (PHQ9) - beneficiary cannot count toward OAR this care period,2026-11-13,-22,21
+Critical,Quarterly window missed,D. Goldberg,Manhattan - Midtown,A00048,P71126,CKM,140,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-11-13,-22,21
+Critical,Quarterly window missed,G. Duarte,Bronx - Fordham,A00025,P70994,CKM,147,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-11-13,-22,21
+Critical,Quarterly window missed,D. Goldberg,Manhattan - Midtown,A00046,P83451,BH,140,PHQ9,Quarterly window closed without an accepted submission (PHQ9) - beneficiary cannot count toward OAR this care period,2026-11-14,-21,14
+Critical,Quarterly window missed,F. Kowalski,Queens - Astoria,A00070,P56384,eCKM,135,BP,Quarterly window closed without an accepted submission (BP) - beneficiary cannot count toward OAR this care period,2026-11-14,-21,14
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00327,P18823,eCKM,82,"BP, WT","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP, WT",2026-11-14,-21,14
+Critical,Quarterly window missed,J. Brooks,Florida - Ocala,A00078,P90249,CKM,134,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-11-15,-20,14
+Critical,Quarterly window missed,A. Rivera,Brooklyn - Flatbush,A00054,P77613,eCKM,139,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-11-17,-18,14
+Critical,Quarterly window missed,C. Nguyen,Brooklyn - Bay Ridge,A00066,P33893,eCKM,135,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-11-17,-18,14
+Critical,Quarterly window missed,G. Duarte,Bronx - Fordham,A00058,P11367,eCKM,138,BP,Quarterly window closed without an accepted submission (BP) - beneficiary cannot count toward OAR this care period,2026-11-17,-18,14
+Critical,Quarterly window missed,G. Duarte,Bronx - Fordham,A00063,P27445,CKM,136,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-11-18,-17,14
+Critical,Quarterly window missed,C. Nguyen,Brooklyn - Bay Ridge,A00035,P26836,CKM,142,BP,Quarterly window closed without an accepted submission (BP) - beneficiary cannot count toward OAR this care period,2026-11-19,-16,14
+Critical,Quarterly window missed,C. Nguyen,Brooklyn - Bay Ridge,A00079,P13308,eCKM,134,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-11-19,-16,14
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00350,P18823,BH,77,"PHQ9, GAD7","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: PHQ9, GAD7",2026-11-19,-16,14
+Critical,Quarterly window missed,B. Thompson,Brooklyn - Flatbush,A00030,P47655,CKM,144,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-11-20,-15,14
+Critical,Baseline overdue,C. Nguyen,Brooklyn - Bay Ridge,A00366,P16920,BH,75,GAD7,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: GAD7,2026-11-21,-14,7
+Critical,Quarterly window missed,F. Kowalski,Queens - Astoria,A00072,P65902,CKM,135,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-11-21,-14,7
+Critical,Baseline overdue,J. Brooks,Florida - Ocala,A00361,P92224,eCKM,75,"BP, WT","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP, WT",2026-11-21,-14,7
+Critical,Baseline overdue,B. Thompson,Brooklyn - Flatbush,A00367,P59596,CKM,74,LDL,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: LDL,2026-11-22,-13,7
+Critical,Quarterly window missed,H. Sullivan,Staten Island - New Dorp,A00069,P26532,BH,135,PHQ9,Quarterly window closed without an accepted submission (PHQ9) - beneficiary cannot count toward OAR this care period,2026-11-22,-13,7
+Critical,Quarterly window missed,B. Thompson,Brooklyn - Flatbush,A00086,P54162,BH,132,GAD7,Quarterly window closed without an accepted submission (GAD7) - beneficiary cannot count toward OAR this care period,2026-11-23,-12,7
+Critical,Baseline overdue,D. Goldberg,Manhattan - Midtown,A00378,P57706,eCKM,73,LDL,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: LDL,2026-11-23,-12,7
+Critical,Quarterly window missed,G. Duarte,Bronx - Fordham,A00090,P25875,BH,131,PHQ9,Quarterly window closed without an accepted submission (PHQ9) - beneficiary cannot count toward OAR this care period,2026-11-24,-11,7
+Critical,Quarterly window missed,I. Fernandez,Florida - Kendall,A00081,P20611,CKM,133,BP,Quarterly window closed without an accepted submission (BP) - beneficiary cannot count toward OAR this care period,2026-11-24,-11,7
+Critical,Quarterly window missed,D. Goldberg,Manhattan - Midtown,A00112,P59685,eCKM,126,"BP, WT","Quarterly window closed without an accepted submission (BP, WT) - beneficiary cannot count toward OAR this care period",2026-11-25,-10,7
+Critical,Quarterly window missed,H. Sullivan,Staten Island - New Dorp,A00064,P19025,CKM,136,BP,Quarterly window closed without an accepted submission (BP) - beneficiary cannot count toward OAR this care period,2026-11-26,-9,7
+Critical,Quarterly window missed,C. Nguyen,Brooklyn - Bay Ridge,A00087,P55150,MSK,132,"PI, PF, NRS","Quarterly window closed without an accepted submission (PI, PF, NRS) - beneficiary cannot count toward OAR this care period",2026-11-27,-8,7
+Critical,Quarterly window missed,C. Nguyen,Brooklyn - Bay Ridge,A00124,P29922,MSK,123,PI,Quarterly window closed without an accepted submission (PI) - beneficiary cannot count toward OAR this care period,2026-11-27,-8,7
+Critical,Quarterly window missed,F. Kowalski,Queens - Astoria,A00135,P10542,CKM,121,BP,Quarterly window closed without an accepted submission (BP) - beneficiary cannot count toward OAR this care period,2026-11-27,-8,7
+Critical,Quarterly window missed,G. Duarte,Bronx - Fordham,A00085,P68476,MSK,132,"PI, NRS","Quarterly window closed without an accepted submission (PI, NRS) - beneficiary cannot count toward OAR this care period",2026-11-27,-8,7
+Critical,Quarterly window missed,B. Thompson,Brooklyn - Flatbush,A00154,P93212,eCKM,118,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-11-28,-7,0
+Critical,Quarterly window missed,C. Nguyen,Brooklyn - Bay Ridge,A00119,P93435,BH,124,PHQ9,Quarterly window closed without an accepted submission (PHQ9) - beneficiary cannot count toward OAR this care period,2026-11-28,-7,0
+Critical,Quarterly window missed,I. Fernandez,Florida - Kendall,A00093,P88634,eCKM,130,BP,Quarterly window closed without an accepted submission (BP) - beneficiary cannot count toward OAR this care period,2026-11-28,-7,0
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00429,P76683,CKM,67,BP,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP,2026-11-29,-6,0
+Critical,Baseline overdue,J. Brooks,Florida - Ocala,A00421,P44130,BH,67,PHQ9,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: PHQ9,2026-11-29,-6,0
+Critical,Quarterly window missed,E. Mensah,Manhattan - Midtown,A00082,P46404,eCKM,133,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-11-30,-5,0
+Critical,Baseline overdue,I. Fernandez,Florida - Kendall,A00431,P57690,eCKM,66,"BP, WT, A1C, LDL","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP, WT, A1C, LDL",2026-11-30,-5,0
+Critical,Quarterly window missed,I. Fernandez,Florida - Kendall,A00098,P84670,CKM,128,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-11-30,-5,0
+Critical,Quarterly window missed,J. Brooks,Florida - Ocala,A00136,P39793,BH,121,GAD7,Quarterly window closed without an accepted submission (GAD7) - beneficiary cannot count toward OAR this care period,2026-11-30,-5,0
+Critical,Quarterly window missed,G. Duarte,Bronx - Fordham,A00107,P86614,MSK,127,"PF, NRS","Quarterly window closed without an accepted submission (PF, NRS) - beneficiary cannot count toward OAR this care period",2026-12-01,-4,0
+Critical,Baseline overdue,F. Kowalski,Queens - Astoria,A00445,P98915,eCKM,64,"BP, WT, A1C, LDL","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP, WT, A1C, LDL",2026-12-02,-3,0
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00443,P81623,eCKM,64,BP,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP,2026-12-02,-3,0
+Critical,Quarterly window missed,D. Goldberg,Manhattan - Midtown,A00111,P94459,eCKM,126,BP,Quarterly window closed without an accepted submission (BP) - beneficiary cannot count toward OAR this care period,2026-12-03,-2,0
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00455,P19983,eCKM,62,WT,Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: WT,2026-12-04,-1,0
+Critical,Baseline overdue,G. Duarte,Bronx - Fordham,A00459,P25583,CKM,62,"BP, LDL","Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: BP, LDL",2026-12-04,-1,0
+Critical,Quarterly window missed,I. Fernandez,Florida - Kendall,A00108,P91619,eCKM,127,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-12-04,-1,0
+Critical,Quarterly window missed,I. Fernandez,Florida - Kendall,A00178,P85103,CKM,112,WT,Quarterly window closed without an accepted submission (WT) - beneficiary cannot count toward OAR this care period,2026-12-04,-1,0
+High,Eligibility change,A. Rivera,Brooklyn - Flatbush,A00150,P79906,eCKM,118,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-09-21 - exclude / disenroll,2026-09-21,-75,70
+High,Eligibility change,I. Fernandez,Florida - Kendall,A00040,P26119,CKM,141,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-09-22 - exclude / disenroll,2026-09-22,-74,70
+High,Eligibility change,D. Goldberg,Manhattan - Midtown,A00523,P28369,BH,52,NA,MOVED_OUT_OF_SERVICE_AREA on 2026-10-22 - exclude / disenroll,2026-10-22,-44,42
+High,Eligibility change,D. Goldberg,Manhattan - Midtown,A00286,P28369,eCKM,91,NA,MOVED_OUT_OF_SERVICE_AREA on 2026-10-22 - exclude / disenroll,2026-10-22,-44,42
+High,Eligibility change,I. Fernandez,Florida - Kendall,A00370,P29405,eCKM,74,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-10-31 - exclude / disenroll,2026-10-31,-35,35
+High,Eligibility change,E. Mensah,Manhattan - Midtown,A00145,P53684,eCKM,119,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-11-06 - exclude / disenroll,2026-11-06,-29,28
+High,Eligibility change,I. Fernandez,Florida - Kendall,A00273,P82239,CKM,93,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-11-10 - exclude / disenroll,2026-11-10,-25,21
+High,Eligibility change,G. Duarte,Bronx - Fordham,A00263,P83537,eCKM,95,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-11-11 - exclude / disenroll,2026-11-11,-24,21
+High,Eligibility change,I. Fernandez,Florida - Kendall,A00088,P38426,CKM,132,NA,MOVED_OUT_OF_SERVICE_AREA on 2026-11-14 - exclude / disenroll,2026-11-14,-21,21
+High,Eligibility change,J. Brooks,Florida - Ocala,A00306,P65169,eCKM,87,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-02 - exclude / disenroll,2026-12-02,-3,0
+High,Eligibility change,B. Thompson,Brooklyn - Flatbush,A00673,P89947,BH,34,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,C. Nguyen,Brooklyn - Bay Ridge,A00462,P23982,MSK,60,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,D. Goldberg,Manhattan - Midtown,A00872,P22086,eCKM,13,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,D. Goldberg,Manhattan - Midtown,A00753,P18490,BH,25,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,F. Kowalski,Queens - Astoria,A00871,P53548,CKM,13,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,F. Kowalski,Queens - Astoria,A00892,P92387,eCKM,11,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,G. Duarte,Bronx - Fordham,A00515,P95193,BH,53,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,G. Duarte,Bronx - Fordham,A00837,P87034,CKM,17,NA,MOVED_OUT_OF_SERVICE_AREA on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,G. Duarte,Bronx - Fordham,A00990,P95193,MSK,3,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,H. Sullivan,Staten Island - New Dorp,A00530,P63886,CKM,51,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,H. Sullivan,Staten Island - New Dorp,A00654,P48721,CKM,36,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,H. Sullivan,Staten Island - New Dorp,A00827,P24809,BH,17,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,H. Sullivan,Staten Island - New Dorp,A00683,P48721,MSK,33,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,I. Fernandez,Florida - Kendall,A00395,P80957,eCKM,70,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,I. Fernandez,Florida - Kendall,A00508,P69185,CKM,54,NA,MOVED_OUT_OF_SERVICE_AREA on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,I. Fernandez,Florida - Kendall,A00371,P45374,CKM,74,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,J. Brooks,Florida - Ocala,A00649,P69623,MSK,36,NA,MEDICARE_ADVANTAGE_ENROLLED on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,J. Brooks,Florida - Ocala,A00936,P25238,BH,7,NA,MOVED_OUT_OF_SERVICE_AREA on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,J. Brooks,Florida - Ocala,A00672,P50624,eCKM,34,NA,MOVED_OUT_OF_SERVICE_AREA on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,J. Brooks,Florida - Ocala,A00774,P14676,eCKM,23,NA,MOVED_OUT_OF_SERVICE_AREA on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Eligibility change,J. Brooks,Florida - Ocala,A00824,P25238,MSK,18,NA,MOVED_OUT_OF_SERVICE_AREA on 2026-12-04 - exclude / disenroll,2026-12-04,-1,0
+High,Quarterly window open,A. Rivera,Brooklyn - Flatbush,A00146,P84329,eCKM,119,WT,Quarterly submission window open for WT,2026-12-05,0,35
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00146,P84329,eCKM,119,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-05,0,49
+High,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00140,P41607,eCKM,120,WT,Quarterly submission window open for WT,2026-12-05,0,49
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00140,P41607,eCKM,120,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-05,0,28
+High,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00170,P79563,MSK,114,"PI, PF, NRS","Quarterly submission window open for PI, PF, NRS",2026-12-06,1,35
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00170,P79563,MSK,114,"PI, PF, NRS","No valid reading in last 15 days for PI, PF, NRS - collect before submitting",2026-12-06,1,42
+High,Quarterly window open,G. Duarte,Bronx - Fordham,A00107,P86614,MSK,127,PI,Quarterly submission window open for PI,2026-12-06,1,42
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00107,P86614,MSK,127,PI,No valid reading in last 15 days for PI - collect before submitting,2026-12-06,1,56
+High,Quarterly window open,H. Sullivan,Staten Island - New Dorp,A00141,P78442,eCKM,120,WT,Quarterly submission window open for WT,2026-12-06,1,42
+High,Needs fresh reading,H. Sullivan,Staten Island - New Dorp,A00141,P78442,eCKM,120,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-06,1,56
+High,Quarterly window open,I. Fernandez,Florida - Kendall,A00116,P71895,CKM,124,WT,Quarterly submission window open for WT,2026-12-06,1,35
+High,Quarterly window open,I. Fernandez,Florida - Kendall,A00161,P65081,MSK,116,PI,Quarterly submission window open for PI,2026-12-06,1,35
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00116,P71895,CKM,124,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-06,1,28
+High,Baseline due,B. Thompson,Brooklyn - Flatbush,A00472,P41476,CKM,59,EGFR,Baseline still missing: EGFR,2026-12-07,2,56
+High,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00478,P40903,eCKM,59,BP,Baseline still missing: BP,2026-12-07,2,56
+High,Baseline due,F. Kowalski,Queens - Astoria,A00477,P22107,CKM,59,BP,Baseline still missing: BP,2026-12-07,2,56
+High,Quarterly window open,F. Kowalski,Queens - Astoria,A00125,P98217,BH,123,GAD7,Quarterly submission window open for GAD7,2026-12-07,2,35
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00125,P98217,BH,123,GAD7,No valid reading in last 15 days for GAD7 - collect before submitting,2026-12-07,2,7
+High,Quarterly window open,I. Fernandez,Florida - Kendall,A00177,P32631,eCKM,112,"BP, WT","Quarterly submission window open for BP, WT",2026-12-07,2,35
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00177,P32631,eCKM,112,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-07,2,0
+High,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00186,P54282,MSK,109,NRS,Quarterly submission window open for NRS,2026-12-08,3,35
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00186,P54282,MSK,109,NRS,No valid reading in last 15 days for NRS - collect before submitting,2026-12-08,3,14
+High,Baseline due,F. Kowalski,Queens - Astoria,A00479,P94856,CKM,58,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2026-12-08,3,56
+High,Baseline due,G. Duarte,Bronx - Fordham,A00480,P20033,eCKM,58,"BP, WT","Baseline still missing: BP, WT",2026-12-08,3,56
+High,Quarterly window open,G. Duarte,Bronx - Fordham,A00171,P85506,MSK,113,"PI, PF, NRS","Quarterly submission window open for PI, PF, NRS",2026-12-08,3,35
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00171,P85506,MSK,113,"PI, PF, NRS","No valid reading in last 15 days for PI, PF, NRS - collect before submitting",2026-12-08,3,49
+High,Baseline due,I. Fernandez,Florida - Kendall,A00481,P36546,eCKM,58,BP,Baseline still missing: BP,2026-12-08,3,56
+High,Quarterly window open,I. Fernandez,Florida - Kendall,A00102,P79871,eCKM,128,BP,Quarterly submission window open for BP,2026-12-08,3,35
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00102,P79871,eCKM,128,BP,No valid reading in last 15 days for BP - collect before submitting,2026-12-08,3,21
+High,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00487,P86036,CKM,57,UACR,Baseline still missing: UACR,2026-12-09,4,56
+High,Baseline due,G. Duarte,Bronx - Fordham,A00492,P15631,eCKM,57,"BP, WT","Baseline still missing: BP, WT",2026-12-09,4,56
+High,Baseline due,I. Fernandez,Florida - Kendall,A00488,P79282,CKM,57,BP,Baseline still missing: BP,2026-12-09,4,56
+High,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00190,P78155,BH,109,GAD7,Quarterly submission window open for GAD7,2026-12-10,5,35
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00190,P78155,BH,109,GAD7,No valid reading in last 15 days for GAD7 - collect before submitting,2026-12-10,5,14
+High,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00497,P86584,CKM,56,A1C,Baseline still missing: A1C,2026-12-10,5,49
+High,Baseline due,G. Duarte,Bronx - Fordham,A00495,P47343,CKM,56,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2026-12-10,5,49
+High,Quarterly window open,G. Duarte,Bronx - Fordham,A00126,P73348,CKM,123,WT,Quarterly submission window open for WT,2026-12-10,5,35
+High,Quarterly window open,G. Duarte,Bronx - Fordham,A00158,P71884,MSK,117,"PF, NRS","Quarterly submission window open for PF, NRS",2026-12-10,5,35
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00126,P73348,CKM,123,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-10,5,28
+High,Baseline due,I. Fernandez,Florida - Kendall,A00498,P83374,eCKM,56,A1C,Baseline still missing: A1C,2026-12-10,5,49
+High,Baseline due,E. Mensah,Manhattan - Midtown,A00502,P63501,eCKM,55,LDL,Baseline still missing: LDL,2026-12-11,6,49
+High,Quarterly window open,F. Kowalski,Queens - Astoria,A00137,P48494,BH,121,GAD7,Quarterly submission window open for GAD7,2026-12-11,6,28
+High,Quarterly window open,G. Duarte,Bronx - Fordham,A00131,P34213,MSK,122,PF,Quarterly submission window open for PF,2026-12-11,6,35
+High,Baseline due,B. Thompson,Brooklyn - Flatbush,A00510,P55272,eCKM,54,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2026-12-12,7,49
+High,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00173,P33042,CKM,113,"BP, WT","Quarterly submission window open for BP, WT",2026-12-13,8,28
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00173,P33042,CKM,113,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-13,8,35
+High,Baseline due,G. Duarte,Bronx - Fordham,A00515,P95193,BH,53,GAD7,Baseline still missing: GAD7,2026-12-13,8,49
+High,Quarterly window open,G. Duarte,Bronx - Fordham,A00164,P65763,CKM,115,WT,Quarterly submission window open for WT,2026-12-13,8,28
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00164,P65763,CKM,115,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-13,8,42
+High,Quarterly window open,J. Brooks,Florida - Ocala,A00136,P39793,BH,121,PHQ9,Quarterly submission window open for PHQ9,2026-12-13,8,42
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00136,P39793,BH,121,PHQ9,No valid reading in last 15 days for PHQ9 - collect before submitting,2026-12-13,8,42
+High,Quarterly window open,G. Duarte,Bronx - Fordham,A00174,P41465,eCKM,113,"BP, WT","Quarterly submission window open for BP, WT",2026-12-14,9,28
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00174,P41465,eCKM,113,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-14,9,42
+High,Quarterly window open,H. Sullivan,Staten Island - New Dorp,A00229,P84267,CKM,103,"BP, WT","Quarterly submission window open for BP, WT",2026-12-14,9,28
+High,Needs fresh reading,H. Sullivan,Staten Island - New Dorp,A00229,P84267,CKM,103,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-14,9,14
+High,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00213,P25570,CKM,105,"BP, WT","Quarterly submission window open for BP, WT",2026-12-15,10,28
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00213,P25570,CKM,105,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-15,10,42
+High,Baseline due,F. Kowalski,Queens - Astoria,A00536,P88249,eCKM,51,BP,Baseline still missing: BP,2026-12-15,10,49
+High,Baseline due,B. Thompson,Brooklyn - Flatbush,A00540,P94203,eCKM,50,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2026-12-16,11,49
+High,Quarterly window open,F. Kowalski,Queens - Astoria,A00221,P11924,CKM,104,WT,Quarterly submission window open for WT,2026-12-16,11,28
+High,Quarterly window open,G. Duarte,Bronx - Fordham,A00237,P33508,eCKM,101,WT,Quarterly submission window open for WT,2026-12-16,11,28
+High,Baseline due,H. Sullivan,Staten Island - New Dorp,A00541,P46576,CKM,50,UACR,Baseline still missing: UACR,2026-12-16,11,49
+High,Baseline due,H. Sullivan,Staten Island - New Dorp,A00545,P59569,CKM,50,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2026-12-16,11,49
+High,Quarterly window open,J. Brooks,Florida - Ocala,A00205,P30056,MSK,107,"PF, NRS","Quarterly submission window open for PF, NRS",2026-12-16,11,28
+High,Quarterly window open,J. Brooks,Florida - Ocala,A00220,P97551,eCKM,104,WT,Quarterly submission window open for WT,2026-12-16,11,28
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00205,P30056,MSK,107,"PI, PF, NRS","No valid reading in last 15 days for PI, PF, NRS - collect before submitting",2026-12-16,11,14
+High,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00234,P58112,CKM,102,WT,Quarterly submission window open for WT,2026-12-17,12,28
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00234,P58112,CKM,102,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-17,12,0
+High,Quarterly window open,I. Fernandez,Florida - Kendall,A00203,P88832,eCKM,107,"BP, WT","Quarterly submission window open for BP, WT",2026-12-17,12,28
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00203,P88832,eCKM,107,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-17,12,21
+High,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00154,P93212,eCKM,118,BP,Quarterly submission window open for BP,2026-12-18,13,42
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00154,P93212,eCKM,118,BP,No valid reading in last 15 days for BP - collect before submitting,2026-12-18,13,56
+High,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00188,P56076,CKM,109,WT,Quarterly submission window open for WT,2026-12-18,13,21
+High,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00223,P21196,CKM,104,"BP, WT","Quarterly submission window open for BP, WT",2026-12-18,13,21
+High,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00246,P90793,eCKM,100,BP,Quarterly submission window open for BP,2026-12-18,13,28
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00188,P56076,CKM,109,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-18,13,35
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00223,P21196,CKM,104,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-18,13,35
+High,Quarterly window open,E. Mensah,Manhattan - Midtown,A00196,P96639,eCKM,107,"BP, WT","Quarterly submission window open for BP, WT",2026-12-18,13,21
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00196,P96639,eCKM,107,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-18,13,35
+High,Quarterly window open,F. Kowalski,Queens - Astoria,A00181,P62139,eCKM,111,"BP, WT","Quarterly submission window open for BP, WT",2026-12-18,13,21
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00181,P62139,eCKM,111,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-18,13,35
+High,Baseline due,D. Goldberg,Manhattan - Midtown,A00562,P70775,CKM,47,"A1C, LDL, EGFR, UACR","Baseline still missing: A1C, LDL, EGFR, UACR",2026-12-19,14,42
+High,Quarterly window open,F. Kowalski,Queens - Astoria,A00252,P25594,eCKM,98,WT,Quarterly submission window open for WT,2026-12-19,14,21
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00252,P25594,eCKM,98,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-19,14,21
+High,Baseline due,G. Duarte,Bronx - Fordham,A00564,P77302,CKM,47,"BP, WT","Baseline still missing: BP, WT",2026-12-19,14,42
+High,Baseline due,G. Duarte,Bronx - Fordham,A00565,P76858,CKM,47,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2026-12-19,14,42
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00211,P24398,BH,106,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2026-12-20,15,21
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00189,P28749,eCKM,109,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-20,15,35
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00232,P37506,eCKM,102,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-20,15,7
+High,Needs fresh reading,H. Sullivan,Staten Island - New Dorp,A00176,P94660,eCKM,112,BP,No valid reading in last 15 days for BP - collect before submitting,2026-12-20,15,7
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00256,P71018,eCKM,97,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-20,15,35
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00191,P38397,CKM,108,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-20,15,0
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00251,P41610,CKM,99,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-21,16,21
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00193,P88996,CKM,108,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-21,16,35
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00216,P88113,eCKM,105,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-22,17,35
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00073,P47138,CKM,134,BP,No valid reading in last 15 days for BP - collect before submitting,2026-12-22,17,14
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00214,P74801,eCKM,105,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-22,17,28
+High,Needs fresh reading,D. Goldberg,Manhattan - Midtown,A00195,P89186,BH,108,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2026-12-23,18,7
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00245,P30438,CKM,100,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-23,18,35
+High,Needs fresh reading,H. Sullivan,Staten Island - New Dorp,A00243,P72797,MSK,100,"PI, PF, NRS","No valid reading in last 15 days for PI, PF, NRS - collect before submitting",2026-12-23,18,35
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00199,P17641,MSK,107,"PI, PF, NRS","No valid reading in last 15 days for PI, PF, NRS - collect before submitting",2026-12-23,18,7
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00222,P81628,CKM,104,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-24,19,14
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00279,P48495,CKM,92,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-25,20,28
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00249,P16939,CKM,99,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-25,20,28
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00227,P61434,eCKM,103,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-25,20,28
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00275,P92362,eCKM,93,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-26,21,7
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00235,P40612,eCKM,101,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-26,21,21
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00254,P81432,CKM,98,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-26,21,28
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00253,P29521,CKM,98,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-26,21,0
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00262,P25940,MSK,96,"PI, PF, NRS","No valid reading in last 15 days for PI, PF, NRS - collect before submitting",2026-12-26,21,21
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00276,P91937,eCKM,93,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-27,22,28
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00297,P81927,BH,89,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2026-12-28,23,14
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00238,P60050,eCKM,101,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-29,24,28
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00236,P76875,eCKM,101,BP,No valid reading in last 15 days for BP - collect before submitting,2026-12-29,24,28
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00300,P76999,eCKM,88,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-30,25,28
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00062,P41863,eCKM,136,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-30,25,28
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00010,P11199,eCKM,151,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-30,25,7
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00058,P11367,eCKM,138,WT,No valid reading in last 15 days for WT - collect before submitting,2026-12-30,25,56
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00226,P33742,eCKM,103,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-30,25,21
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00298,P41252,eCKM,89,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2026-12-31,26,28
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00123,P30507,eCKM,123,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-01,27,21
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00044,P31228,eCKM,140,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-01,27,14
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00284,P18733,eCKM,91,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-02,28,21
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00301,P54776,MSK,88,"PI, PF, NRS","No valid reading in last 15 days for PI, PF, NRS - collect before submitting",2027-01-02,28,0
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00257,P52575,eCKM,96,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-03,29,14
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00261,P63589,eCKM,96,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-04,30,14
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00266,P37309,CKM,94,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-05,31,7
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00310,P36427,CKM,86,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-05,31,14
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00303,P11306,BH,88,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2027-01-06,32,21
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00290,P88098,MSK,90,"PI, PF, NRS","No valid reading in last 15 days for PI, PF, NRS - collect before submitting",2027-01-07,33,21
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00312,P88976,BH,85,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2027-01-07,33,0
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00314,P51993,CKM,84,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-07,33,21
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00325,P79243,eCKM,83,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-07,33,0
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00335,P18430,eCKM,80,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-07,33,14
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00308,P86735,CKM,87,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-08,34,14
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00340,P92195,CKM,79,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-08,34,14
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00336,P21568,BH,79,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2027-01-08,34,14
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00309,P47882,eCKM,87,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-09,35,14
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00344,P85506,BH,78,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2027-01-09,35,14
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00274,P65718,CKM,93,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-10,36,21
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00326,P40270,CKM,82,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-10,36,0
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00319,P19632,MSK,83,"PI, PF, NRS","No valid reading in last 15 days for PI, PF, NRS - collect before submitting",2027-01-11,37,14
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00045,P98683,eCKM,140,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-11,37,0
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00341,P62608,CKM,78,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-11,37,14
+High,Needs fresh reading,H. Sullivan,Staten Island - New Dorp,A00345,P39879,eCKM,77,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-11,37,0
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00354,P68252,CKM,76,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-11,37,0
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00328,P97403,eCKM,82,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-12,38,14
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00013,P56928,BH,149,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2027-01-12,38,7
+High,Needs fresh reading,H. Sullivan,Staten Island - New Dorp,A00358,P72422,eCKM,76,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-12,38,0
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00282,P83104,eCKM,92,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-12,38,0
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00323,P22666,CKM,83,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-13,39,7
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00377,P86742,eCKM,73,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-14,40,7
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00384,P61277,CKM,73,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-14,40,7
+High,Needs fresh reading,H. Sullivan,Staten Island - New Dorp,A00009,P66085,CKM,151,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-14,40,14
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00339,P50711,eCKM,79,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-14,40,7
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00330,P10155,eCKM,81,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-15,41,7
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00001,P70381,CKM,153,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-15,41,0
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00374,P22666,BH,74,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2027-01-15,41,0
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00329,P75926,CKM,82,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-15,41,0
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00293,P61394,eCKM,89,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-15,41,7
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00014,P79563,eCKM,149,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-16,42,7
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00316,P24757,CKM,84,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-16,42,7
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00322,P18314,MSK,83,"PI, PF, NRS","No valid reading in last 15 days for PI, PF, NRS - collect before submitting",2027-01-16,42,7
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00360,P37429,eCKM,75,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-16,42,7
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00004,P75262,CKM,153,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-17,43,0
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00372,P10690,BH,74,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2027-01-18,44,7
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00375,P82235,BH,74,PHQ9,No valid reading in last 15 days for PHQ9 - collect before submitting,2027-01-18,44,7
+High,Needs fresh reading,D. Goldberg,Manhattan - Midtown,A00333,P73657,eCKM,81,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-18,44,7
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00149,P52920,BH,119,GAD7,No valid reading in last 15 days for GAD7 - collect before submitting,2027-01-18,44,0
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00155,P10956,eCKM,118,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-18,44,0
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00315,P56802,eCKM,84,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-19,45,7
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00387,P92195,BH,72,PHQ9,No valid reading in last 15 days for PHQ9 - collect before submitting,2027-01-19,45,7
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00024,P14553,BH,147,GAD7,No valid reading in last 15 days for GAD7 - collect before submitting,2027-01-20,46,7
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00053,P21589,CKM,139,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-20,46,7
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00415,P53037,eCKM,68,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-20,46,7
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00151,P77136,MSK,118,"PF, NRS","No valid reading in last 15 days for PF, NRS - collect before submitting",2027-01-20,46,7
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00423,P56438,eCKM,67,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-21,47,7
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00396,P99162,CKM,70,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-21,47,7
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00355,P81991,CKM,76,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-21,47,7
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00441,P20984,BH,65,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2027-01-21,47,7
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00359,P74076,MSK,76,"PI, PF","No valid reading in last 15 days for PI, PF - collect before submitting",2027-01-22,48,0
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00367,P59596,CKM,74,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-22,48,0
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00386,P14063,CKM,72,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-22,48,0
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00426,P35402,BH,67,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2027-01-22,48,0
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00379,P34557,eCKM,73,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-23,49,0
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00430,P42541,eCKM,66,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-23,49,0
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00452,P26869,MSK,63,"PI, PF, NRS","No valid reading in last 15 days for PI, PF, NRS - collect before submitting",2027-01-23,49,0
+High,Needs fresh reading,H. Sullivan,Staten Island - New Dorp,A00357,P59589,CKM,76,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-23,49,0
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00381,P12311,eCKM,73,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-23,49,0
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00041,P85638,eCKM,141,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-24,50,0
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00432,P38991,eCKM,66,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-24,50,0
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00391,P67200,BH,71,GAD7,No valid reading in last 15 days for GAD7 - collect before submitting,2027-01-24,50,0
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00018,P83056,CKM,148,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-24,50,0
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00382,P28771,eCKM,73,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-24,50,0
+High,Needs fresh reading,B. Thompson,Brooklyn - Flatbush,A00368,P55905,CKM,74,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-25,51,0
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00035,P26836,CKM,142,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-25,51,0
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00392,P46720,BH,71,GAD7,No valid reading in last 15 days for GAD7 - collect before submitting,2027-01-25,51,0
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00404,P26891,eCKM,69,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-25,51,0
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00416,P83303,CKM,68,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-25,51,0
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00020,P73188,eCKM,148,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-25,51,0
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00383,P16798,CKM,73,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-25,51,0
+High,Needs fresh reading,H. Sullivan,Staten Island - New Dorp,A00394,P21201,BH,71,"PHQ9, GAD7","No valid reading in last 15 days for PHQ9, GAD7 - collect before submitting",2027-01-25,51,0
+High,Needs fresh reading,I. Fernandez,Florida - Kendall,A00420,P39388,eCKM,68,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-25,51,0
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00402,P28129,eCKM,69,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-26,52,0
+High,Needs fresh reading,A. Rivera,Brooklyn - Flatbush,A00434,P68212,eCKM,66,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-26,52,0
+High,Needs fresh reading,D. Goldberg,Manhattan - Midtown,A00378,P57706,eCKM,73,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-26,52,0
+High,Needs fresh reading,D. Goldberg,Manhattan - Midtown,A00418,P40073,eCKM,68,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-26,52,0
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00376,P69228,MSK,73,"PI, PF","No valid reading in last 15 days for PI, PF - collect before submitting",2027-01-26,52,0
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00410,P50643,eCKM,69,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-26,52,0
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00052,P65557,BH,139,PHQ9,No valid reading in last 15 days for PHQ9 - collect before submitting,2027-01-27,53,0
+High,Needs fresh reading,D. Goldberg,Manhattan - Midtown,A00373,P59051,eCKM,74,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-27,53,0
+High,Needs fresh reading,F. Kowalski,Queens - Astoria,A00007,P37950,eCKM,152,"BP, WT","No valid reading in last 15 days for BP, WT - collect before submitting",2027-01-27,53,0
+High,Needs fresh reading,J. Brooks,Florida - Ocala,A00016,P79818,eCKM,149,BP,No valid reading in last 15 days for BP - collect before submitting,2027-01-27,53,0
+High,Needs fresh reading,C. Nguyen,Brooklyn - Bay Ridge,A00179,P20306,BH,112,PHQ9,No valid reading in last 15 days for PHQ9 - collect before submitting,2027-01-28,54,0
+High,Needs fresh reading,E. Mensah,Manhattan - Midtown,A00474,P54240,CKM,59,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-28,54,0
+High,Needs fresh reading,G. Duarte,Bronx - Fordham,A00157,P47319,CKM,117,WT,No valid reading in last 15 days for WT - collect before submitting,2027-01-28,54,0
+High,Lost to follow-up,A. Rivera,Brooklyn - Flatbush,A00309,P47882,eCKM,87,NA,No measurement for 49 days - outreach,NA,NA,0
+High,Lost to follow-up,A. Rivera,Brooklyn - Flatbush,A00290,P88098,MSK,90,NA,No measurement for 47 days - outreach,NA,NA,0
+High,Lost to follow-up,B. Thompson,Brooklyn - Flatbush,A00189,P28749,eCKM,109,NA,No measurement for 97 days - outreach,NA,NA,42
+High,Lost to follow-up,B. Thompson,Brooklyn - Flatbush,A00037,P78834,CKM,142,NA,No measurement for 47 days - outreach,NA,NA,0
+High,Lost to follow-up,B. Thompson,Brooklyn - Flatbush,A00170,P79563,MSK,114,NA,No measurement for 59 days - outreach,NA,NA,7
+High,Lost to follow-up,B. Thompson,Brooklyn - Flatbush,A00216,P88113,eCKM,105,NA,No measurement for 53 days - outreach,NA,NA,7
+High,Lost to follow-up,B. Thompson,Brooklyn - Flatbush,A00213,P25570,CKM,105,NA,No measurement for 73 days - outreach,NA,NA,21
+High,Lost to follow-up,C. Nguyen,Brooklyn - Bay Ridge,A00298,P41252,eCKM,89,NA,No measurement for 66 days - outreach,NA,NA,14
+High,Lost to follow-up,C. Nguyen,Brooklyn - Bay Ridge,A00300,P76999,eCKM,88,NA,No measurement for 57 days - outreach,NA,NA,7
+High,Lost to follow-up,E. Mensah,Manhattan - Midtown,A00196,P96639,eCKM,107,NA,No measurement for 94 days - outreach,NA,NA,42
+High,Lost to follow-up,E. Mensah,Manhattan - Midtown,A00392,P46720,BH,71,NA,No measurement for 60 days - outreach,NA,NA,7
+High,Lost to follow-up,F. Kowalski,Queens - Astoria,A00245,P30438,CKM,100,NA,No measurement for 74 days - outreach,NA,NA,28
+High,Lost to follow-up,F. Kowalski,Queens - Astoria,A00227,P61434,eCKM,103,NA,No measurement for 57 days - outreach,NA,NA,7
+High,Lost to follow-up,G. Duarte,Bronx - Fordham,A00171,P85506,MSK,113,NA,No measurement for 81 days - outreach,NA,NA,35
+High,Lost to follow-up,G. Duarte,Bronx - Fordham,A00433,P63040,CKM,66,NA,No measurement for 46 days - outreach,NA,NA,0
+High,Lost to follow-up,G. Duarte,Bronx - Fordham,A00411,P65763,BH,69,NA,No measurement for 54 days - outreach,NA,NA,7
+High,Lost to follow-up,G. Duarte,Bronx - Fordham,A00174,P41465,eCKM,113,NA,No measurement for 78 days - outreach,NA,NA,28
+High,Lost to follow-up,H. Sullivan,Staten Island - New Dorp,A00243,P72797,MSK,100,NA,No measurement for 53 days - outreach,NA,NA,7
+High,Lost to follow-up,I. Fernandez,Florida - Kendall,A00214,P74801,eCKM,105,NA,No measurement for 47 days - outreach,NA,NA,0
+High,Lost to follow-up,I. Fernandez,Florida - Kendall,A00238,P60050,eCKM,101,NA,No measurement for 50 days - outreach,NA,NA,0
+High,Lost to follow-up,I. Fernandez,Florida - Kendall,A00407,P85951,eCKM,69,NA,No measurement for 55 days - outreach,NA,NA,7
+High,Lost to follow-up,I. Fernandez,Florida - Kendall,A00256,P71018,eCKM,97,NA,No measurement for 88 days - outreach,NA,NA,35
+High,Lost to follow-up,I. Fernandez,Florida - Kendall,A00315,P56802,eCKM,84,NA,No measurement for 47 days - outreach,NA,NA,0
+High,Lost to follow-up,J. Brooks,Florida - Ocala,A00193,P88996,CKM,108,NA,No measurement for 46 days - outreach,NA,NA,0
+High,Lost to follow-up,J. Brooks,Florida - Ocala,A00276,P91937,eCKM,93,NA,No measurement for 46 days - outreach,NA,NA,0
+High,Lost to follow-up,J. Brooks,Florida - Ocala,A00437,P47167,MSK,65,NA,No measurement for 52 days - outreach,NA,NA,0
+Medium,Invalid measurement,A. Rivera,Brooklyn - Flatbush,A00402,P28129,eCKM,69,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,A. Rivera,Brooklyn - Flatbush,A00432,P38991,eCKM,66,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,A. Rivera,Brooklyn - Flatbush,A00434,P68212,eCKM,66,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,28
+Medium,Invalid measurement,A. Rivera,Brooklyn - Flatbush,A00559,P31511,CKM,47,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,B. Thompson,Brooklyn - Flatbush,A00023,P11786,eCKM,147,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,B. Thompson,Brooklyn - Flatbush,A00284,P18733,eCKM,91,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,B. Thompson,Brooklyn - Flatbush,A00516,P38212,eCKM,53,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,C. Nguyen,Brooklyn - Bay Ridge,A00068,P95121,eCKM,135,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,C. Nguyen,Brooklyn - Bay Ridge,A00173,P33042,CKM,113,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,C. Nguyen,Brooklyn - Bay Ridge,A00375,P82235,BH,74,PHQ9,Latest PHQ9 not CMS-valid (R07) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,C. Nguyen,Brooklyn - Bay Ridge,A00478,P40903,eCKM,59,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,C. Nguyen,Brooklyn - Bay Ridge,A00642,P40203,CKM,37,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,C. Nguyen,Brooklyn - Bay Ridge,A00655,P31750,CKM,36,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,D. Goldberg,Manhattan - Midtown,A00048,P71126,CKM,140,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,D. Goldberg,Manhattan - Midtown,A00425,P47169,eCKM,67,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,28
+Medium,Invalid measurement,D. Goldberg,Manhattan - Midtown,A00933,P51763,BH,7,PHQ9,Latest PHQ9 not CMS-valid (R07) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,E. Mensah,Manhattan - Midtown,A00057,P68561,eCKM,138,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,21
+Medium,Invalid measurement,E. Mensah,Manhattan - Midtown,A00274,P65718,CKM,93,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,E. Mensah,Manhattan - Midtown,A00316,P24757,CKM,84,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,E. Mensah,Manhattan - Midtown,A00532,P57796,CKM,51,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,E. Mensah,Manhattan - Midtown,A00582,P83281,CKM,45,UACR,Latest UACR not CMS-valid (R06) - re-collect,2026-12-19,14,21
+Medium,Invalid measurement,E. Mensah,Manhattan - Midtown,A00688,P24568,CKM,32,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,E. Mensah,Manhattan - Midtown,A00699,P84480,eCKM,31,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,28
+Medium,Invalid measurement,F. Kowalski,Queens - Astoria,A00261,P63589,eCKM,96,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,21
+Medium,Invalid measurement,F. Kowalski,Queens - Astoria,A00342,P22068,eCKM,78,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,F. Kowalski,Queens - Astoria,A00477,P22107,CKM,59,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,F. Kowalski,Queens - Astoria,A00486,P71321,eCKM,57,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,21
+Medium,Invalid measurement,F. Kowalski,Queens - Astoria,A00505,P80339,eCKM,55,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,F. Kowalski,Queens - Astoria,A00666,P78131,CKM,34,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,21
+Medium,Invalid measurement,F. Kowalski,Queens - Astoria,A00692,P98561,CKM,31,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,F. Kowalski,Queens - Astoria,A00715,P34739,CKM,29,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,F. Kowalski,Queens - Astoria,A00905,P10957,eCKM,10,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00011,P11199,BH,151,PHQ9,Latest PHQ9 not CMS-valid (R07) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00018,P83056,CKM,148,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,21
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00197,P89564,BH,107,PHQ9,Latest PHQ9 not CMS-valid (R07) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00226,P33742,eCKM,103,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,21
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00237,P33508,eCKM,101,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00686,P51223,eCKM,32,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,21
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00730,P47439,eCKM,28,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00749,P28927,CKM,26,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00754,P85619,eCKM,25,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00806,P67657,CKM,20,UACR,Latest UACR not CMS-valid (R06) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00811,P91514,eCKM,19,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00819,P93700,eCKM,18,"A1C, LDL","Latest A1C, LDL not CMS-valid (R04) - re-collect",2026-12-19,14,0
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00845,P16488,CKM,15,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,G. Duarte,Bronx - Fordham,A00891,P40753,eCKM,11,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,H. Sullivan,Staten Island - New Dorp,A00358,P72422,eCKM,76,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,H. Sullivan,Staten Island - New Dorp,A00551,P82743,eCKM,48,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,H. Sullivan,Staten Island - New Dorp,A00736,P96821,eCKM,27,"A1C, LDL","Latest A1C, LDL not CMS-valid (R04) - re-collect",2026-12-19,14,14
+Medium,Invalid measurement,H. Sullivan,Staten Island - New Dorp,A00848,P69705,eCKM,15,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,I. Fernandez,Florida - Kendall,A00102,P79871,eCKM,128,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,I. Fernandez,Florida - Kendall,A00387,P92195,BH,72,PHQ9,Latest PHQ9 not CMS-valid (R07) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,I. Fernandez,Florida - Kendall,A00763,P21434,eCKM,25,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,I. Fernandez,Florida - Kendall,A00778,P74779,eCKM,23,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,14
+Medium,Invalid measurement,I. Fernandez,Florida - Kendall,A00798,P66637,eCKM,21,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,I. Fernandez,Florida - Kendall,A00840,P75447,eCKM,16,"A1C, LDL","Latest A1C, LDL not CMS-valid (R04) - re-collect",2026-12-19,14,7
+Medium,Invalid measurement,I. Fernandez,Florida - Kendall,A00896,P58014,eCKM,11,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,J. Brooks,Florida - Ocala,A00017,P52797,eCKM,149,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,J. Brooks,Florida - Ocala,A00044,P31228,eCKM,140,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,J. Brooks,Florida - Ocala,A00236,P76875,eCKM,101,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,21
+Medium,Invalid measurement,J. Brooks,Florida - Ocala,A00282,P83104,eCKM,92,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,J. Brooks,Florida - Ocala,A00381,P12311,eCKM,73,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,J. Brooks,Florida - Ocala,A00382,P28771,eCKM,73,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,21
+Medium,Invalid measurement,J. Brooks,Florida - Ocala,A00435,P68252,BH,66,PHQ9,Latest PHQ9 not CMS-valid (R07) - re-collect,2026-12-19,14,7
+Medium,Invalid measurement,J. Brooks,Florida - Ocala,A00628,P10138,CKM,39,BP,Latest BP not CMS-valid (R02) - re-collect,2026-12-19,14,21
+Medium,Invalid measurement,J. Brooks,Florida - Ocala,A00691,P47448,CKM,31,BP,Latest BP not CMS-valid (R01) - re-collect,2026-12-19,14,0
+Medium,Invalid measurement,J. Brooks,Florida - Ocala,A00751,P80722,BH,26,GAD7,Latest GAD7 not CMS-valid (R07) - re-collect,2026-12-19,14,21
+Medium,Quarterly window open,A. Rivera,Brooklyn - Flatbush,A00211,P24398,BH,106,"PHQ9, GAD7","Quarterly submission window open for PHQ9, GAD7",2026-12-20,15,21
+Medium,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00189,P28749,eCKM,109,"BP, WT","Quarterly submission window open for BP, WT",2026-12-20,15,21
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00232,P37506,eCKM,102,"BP, WT","Quarterly submission window open for BP, WT",2026-12-20,15,21
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00570,P48373,CKM,46,"WT, A1C, LDL, EGFR, UACR","Baseline still missing: WT, A1C, LDL, EGFR, UACR",2026-12-20,15,42
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00163,P92241,eCKM,115,BP,Quarterly submission window open for BP,2026-12-20,15,28
+Medium,Quarterly window open,H. Sullivan,Staten Island - New Dorp,A00176,P94660,eCKM,112,BP,Quarterly submission window open for BP,2026-12-20,15,21
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00256,P71018,eCKM,97,"BP, WT","Quarterly submission window open for BP, WT",2026-12-20,15,21
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00572,P97985,BH,46,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2026-12-20,15,42
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00191,P38397,CKM,108,WT,Quarterly submission window open for WT,2026-12-20,15,21
+Medium,Baseline due,E. Mensah,Manhattan - Midtown,A00582,P83281,CKM,45,UACR,Baseline still missing: UACR,2026-12-21,16,42
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00251,P41610,CKM,99,"BP, WT","Quarterly submission window open for BP, WT",2026-12-21,16,21
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00583,P36804,eCKM,45,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2026-12-21,16,42
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00193,P88996,CKM,108,"BP, WT","Quarterly submission window open for BP, WT",2026-12-21,16,21
+Medium,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00216,P88113,eCKM,105,"BP, WT","Quarterly submission window open for BP, WT",2026-12-22,17,21
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00589,P78167,eCKM,44,BP,Baseline still missing: BP,2026-12-22,17,42
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00587,P80641,BH,44,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2026-12-22,17,42
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00588,P72445,eCKM,44,BP,Baseline still missing: BP,2026-12-22,17,42
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00073,P47138,CKM,134,BP,Quarterly submission window open for BP,2026-12-22,17,21
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00214,P74801,eCKM,105,"BP, WT","Quarterly submission window open for BP, WT",2026-12-22,17,21
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00593,P15707,eCKM,43,A1C,Baseline still missing: A1C,2026-12-23,18,42
+Medium,Baseline due,D. Goldberg,Manhattan - Midtown,A00592,P81976,BH,43,GAD7,Baseline still missing: GAD7,2026-12-23,18,42
+Medium,Quarterly window open,D. Goldberg,Manhattan - Midtown,A00195,P89186,BH,108,"PHQ9, GAD7","Quarterly submission window open for PHQ9, GAD7",2026-12-23,18,21
+Medium,Quarterly window open,D. Goldberg,Manhattan - Midtown,A00219,P48829,BH,104,"PHQ9, GAD7","Quarterly submission window open for PHQ9, GAD7",2026-12-23,18,21
+Medium,Quarterly window open,F. Kowalski,Queens - Astoria,A00245,P30438,CKM,100,"BP, WT","Quarterly submission window open for BP, WT",2026-12-23,18,21
+Medium,Quarterly window open,H. Sullivan,Staten Island - New Dorp,A00243,P72797,MSK,100,"PI, PF, NRS","Quarterly submission window open for PI, PF, NRS",2026-12-23,18,21
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00199,P17641,MSK,107,"PI, PF, NRS","Quarterly submission window open for PI, PF, NRS",2026-12-23,18,21
+Medium,Quarterly window open,A. Rivera,Brooklyn - Flatbush,A00209,P76487,CKM,106,BP,Quarterly submission window open for BP,2026-12-24,19,21
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00244,P23481,eCKM,100,BP,Quarterly submission window open for BP,2026-12-24,19,21
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00222,P81628,CKM,104,"BP, WT","Quarterly submission window open for BP, WT",2026-12-24,19,21
+Medium,Quarterly window open,A. Rivera,Brooklyn - Flatbush,A00279,P48495,CKM,92,WT,Quarterly submission window open for WT,2026-12-25,20,14
+Medium,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00249,P16939,CKM,99,"BP, WT","Quarterly submission window open for BP, WT",2026-12-25,20,14
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00608,P59323,eCKM,41,BP,Baseline still missing: BP,2026-12-25,20,35
+Medium,Baseline due,E. Mensah,Manhattan - Midtown,A00612,P23642,CKM,41,"A1C, LDL, EGFR, UACR","Baseline still missing: A1C, LDL, EGFR, UACR",2026-12-25,20,35
+Medium,Baseline due,E. Mensah,Manhattan - Midtown,A00614,P67996,CKM,41,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2026-12-25,20,35
+Medium,Quarterly window open,F. Kowalski,Queens - Astoria,A00227,P61434,eCKM,103,"BP, WT","Quarterly submission window open for BP, WT",2026-12-25,20,14
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00616,P38006,CKM,41,A1C,Baseline still missing: A1C,2026-12-25,20,35
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00615,P53316,CKM,41,"BP, WT","Baseline still missing: BP, WT",2026-12-25,20,35
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00610,P55675,eCKM,41,"BP, WT","Baseline still missing: BP, WT",2026-12-25,20,35
+Medium,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00275,P92362,eCKM,93,"BP, WT","Quarterly submission window open for BP, WT",2026-12-26,21,14
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00235,P40612,eCKM,101,"BP, WT","Quarterly submission window open for BP, WT",2026-12-26,21,14
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00197,P89564,BH,107,GAD7,Quarterly submission window open for GAD7,2026-12-26,21,28
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00254,P81432,CKM,98,"BP, WT","Quarterly submission window open for BP, WT",2026-12-26,21,14
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00253,P29521,CKM,98,"BP, WT","Quarterly submission window open for BP, WT",2026-12-26,21,14
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00262,P25940,MSK,96,"PI, PF, NRS","Quarterly submission window open for PI, PF, NRS",2026-12-26,21,14
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00255,P83574,eCKM,98,BP,Quarterly submission window open for BP,2026-12-27,22,14
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00630,P54620,CKM,39,"BP, WT","Baseline still missing: BP, WT",2026-12-27,22,35
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00218,P19674,CKM,104,BP,Quarterly submission window open for BP,2026-12-27,22,21
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00065,P68677,MSK,136,PI,Quarterly submission window open for PI,2026-12-27,22,14
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00628,P10138,CKM,39,BP,Baseline still missing: BP,2026-12-27,22,35
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00276,P91937,eCKM,93,"BP, WT","Quarterly submission window open for BP, WT",2026-12-27,22,14
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00637,P75389,eCKM,38,"BP, WT","Baseline still missing: BP, WT",2026-12-28,23,35
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00633,P66987,eCKM,38,LDL,Baseline still missing: LDL,2026-12-28,23,35
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00640,P20724,CKM,38,"BP, WT","Baseline still missing: BP, WT",2026-12-28,23,35
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00297,P81927,BH,89,"PHQ9, GAD7","Quarterly submission window open for PHQ9, GAD7",2026-12-28,23,14
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00635,P80722,CKM,38,UACR,Baseline still missing: UACR,2026-12-28,23,35
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00645,P90334,BH,37,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2026-12-29,24,35
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00238,P60050,eCKM,101,"BP, WT","Quarterly submission window open for BP, WT",2026-12-29,24,14
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00236,P76875,eCKM,101,BP,Quarterly submission window open for BP,2026-12-29,24,14
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00300,P76999,eCKM,88,"BP, WT","Quarterly submission window open for BP, WT",2026-12-30,25,14
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00305,P27243,BH,88,GAD7,Quarterly submission window open for GAD7,2026-12-30,25,14
+Medium,Quarterly window open,F. Kowalski,Queens - Astoria,A00062,P41863,eCKM,136,"BP, WT","Quarterly submission window open for BP, WT",2026-12-30,25,14
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00648,P74158,MSK,36,PI,Baseline still missing: PI,2026-12-30,25,35
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00010,P11199,eCKM,151,WT,Quarterly submission window open for WT,2026-12-30,25,21
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00058,P11367,eCKM,138,WT,Quarterly submission window open for WT,2026-12-30,25,56
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00226,P33742,eCKM,103,"BP, WT","Quarterly submission window open for BP, WT",2026-12-30,25,14
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00277,P58259,CKM,93,WT,Quarterly submission window open for WT,2026-12-30,25,14
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00654,P48721,CKM,36,UACR,Baseline still missing: UACR,2026-12-30,25,35
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00656,P47654,eCKM,36,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2026-12-30,25,35
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00298,P41252,eCKM,89,"BP, WT","Quarterly submission window open for BP, WT",2026-12-31,26,14
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00285,P12427,eCKM,91,WT,Quarterly submission window open for WT,2026-12-31,26,14
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00664,P74814,eCKM,35,BP,Baseline still missing: BP,2026-12-31,26,28
+Medium,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00123,P30507,eCKM,123,BP,Quarterly submission window open for BP,2027-01-01,27,7
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00671,P70748,CKM,34,UACR,Baseline still missing: UACR,2027-01-01,27,28
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00134,P95420,BH,121,GAD7,Quarterly submission window open for GAD7,2027-01-01,27,7
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00666,P78131,CKM,34,BP,Baseline still missing: BP,2027-01-01,27,28
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00672,P50624,eCKM,34,BP,Baseline still missing: BP,2027-01-01,27,28
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00044,P31228,eCKM,140,BP,Quarterly submission window open for BP,2027-01-01,27,7
+Medium,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00284,P18733,eCKM,91,"BP, WT","Quarterly submission window open for BP, WT",2027-01-02,28,7
+Medium,Quarterly window open,D. Goldberg,Manhattan - Midtown,A00231,P73096,CKM,103,WT,Quarterly submission window open for WT,2027-01-02,28,7
+Medium,Quarterly window open,E. Mensah,Manhattan - Midtown,A00301,P54776,MSK,88,"PI, PF, NRS","Quarterly submission window open for PI, PF, NRS",2027-01-02,28,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00677,P51341,eCKM,33,"BP, WT","Baseline still missing: BP, WT",2027-01-02,28,28
+Medium,Quarterly window open,E. Mensah,Manhattan - Midtown,A00257,P52575,eCKM,96,WT,Quarterly submission window open for WT,2027-01-03,29,14
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00685,P47257,CKM,32,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2027-01-03,29,28
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00686,P51223,eCKM,32,BP,Baseline still missing: BP,2027-01-03,29,28
+Medium,Quarterly window open,H. Sullivan,Staten Island - New Dorp,A00121,P67561,eCKM,124,WT,Quarterly submission window open for WT,2027-01-03,29,7
+Medium,Baseline due,E. Mensah,Manhattan - Midtown,A00699,P84480,eCKM,31,BP,Baseline still missing: BP,2027-01-04,30,28
+Medium,Quarterly window open,F. Kowalski,Queens - Astoria,A00261,P63589,eCKM,96,"BP, WT","Quarterly submission window open for BP, WT",2027-01-04,30,7
+Medium,Quarterly window open,F. Kowalski,Queens - Astoria,A00304,P65682,eCKM,88,WT,Quarterly submission window open for WT,2027-01-04,30,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00696,P83365,CKM,31,UACR,Baseline still missing: UACR,2027-01-04,30,28
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00266,P37309,CKM,94,"BP, WT","Quarterly submission window open for BP, WT",2027-01-05,31,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00711,P83928,eCKM,30,LDL,Baseline still missing: LDL,2027-01-05,31,28
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00706,P15332,CKM,30,UACR,Baseline still missing: UACR,2027-01-05,31,28
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00310,P36427,CKM,86,WT,Quarterly submission window open for WT,2027-01-05,31,7
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00723,P36760,CKM,29,UACR,Baseline still missing: UACR,2027-01-06,32,28
+Medium,Baseline due,D. Goldberg,Manhattan - Midtown,A00719,P78120,CKM,29,"BP, WT","Baseline still missing: BP, WT",2027-01-06,32,28
+Medium,Quarterly window open,E. Mensah,Manhattan - Midtown,A00274,P65718,CKM,93,"BP, WT","Quarterly submission window open for BP, WT",2027-01-06,32,7
+Medium,Quarterly window open,E. Mensah,Manhattan - Midtown,A00303,P11306,BH,88,"PHQ9, GAD7","Quarterly submission window open for PHQ9, GAD7",2027-01-06,32,7
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00715,P34739,CKM,29,BP,Baseline still missing: BP,2027-01-06,32,28
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00269,P91671,BH,94,GAD7,Quarterly submission window open for GAD7,2027-01-06,32,7
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00721,P82849,eCKM,29,A1C,Baseline still missing: A1C,2027-01-06,32,28
+Medium,Quarterly window open,A. Rivera,Brooklyn - Flatbush,A00290,P88098,MSK,90,"PI, PF, NRS","Quarterly submission window open for PI, PF, NRS",2027-01-07,33,7
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00312,P88976,BH,85,"PHQ9, GAD7","Quarterly submission window open for PHQ9, GAD7",2027-01-07,33,7
+Medium,Quarterly window open,E. Mensah,Manhattan - Midtown,A00314,P51993,CKM,84,"BP, WT","Quarterly submission window open for BP, WT",2027-01-07,33,7
+Medium,Quarterly window open,F. Kowalski,Queens - Astoria,A00325,P79243,eCKM,83,"BP, WT","Quarterly submission window open for BP, WT",2027-01-07,33,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00730,P47439,eCKM,28,"BP, LDL","Baseline still missing: BP, LDL",2027-01-07,33,21
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00335,P18430,eCKM,80,"BP, WT","Quarterly submission window open for BP, WT",2027-01-07,33,7
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00732,P86791,BH,28,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-07,33,21
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00288,P13858,eCKM,90,"BP, WT","Quarterly submission window open for BP, WT",2027-01-07,33,7
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00725,P68994,CKM,28,"BP, WT","Baseline still missing: BP, WT",2027-01-07,33,21
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00742,P47822,eCKM,27,LDL,Baseline still missing: LDL,2027-01-08,34,21
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00242,P55652,eCKM,100,WT,Quarterly submission window open for WT,2027-01-08,34,0
+Medium,Quarterly window open,E. Mensah,Manhattan - Midtown,A00318,P71548,BH,84,GAD7,Quarterly submission window open for GAD7,2027-01-08,34,0
+Medium,Quarterly window open,F. Kowalski,Queens - Astoria,A00280,P80338,eCKM,92,BP,Quarterly submission window open for BP,2027-01-08,34,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00734,P63355,MSK,27,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-01-08,34,21
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00741,P69512,BH,27,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-08,34,21
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00308,P86735,CKM,87,WT,Quarterly submission window open for WT,2027-01-08,34,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00736,P96821,eCKM,27,"WT, A1C, LDL","Baseline still missing: WT, A1C, LDL",2027-01-08,34,21
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00313,P80842,eCKM,84,WT,Quarterly submission window open for WT,2027-01-08,34,0
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00340,P92195,CKM,79,WT,Quarterly submission window open for WT,2027-01-08,34,0
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00739,P15192,CKM,27,"BP, WT","Baseline still missing: BP, WT",2027-01-08,34,21
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00336,P21568,BH,79,"PHQ9, GAD7","Quarterly submission window open for PHQ9, GAD7",2027-01-08,34,0
+Medium,Quarterly window open,A. Rivera,Brooklyn - Flatbush,A00309,P47882,eCKM,87,WT,Quarterly submission window open for WT,2027-01-09,35,0
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00748,P92927,BH,26,PHQ9,Baseline still missing: PHQ9,2027-01-09,35,21
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00749,P28927,CKM,26,BP,Baseline still missing: BP,2027-01-09,35,21
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00344,P85506,BH,78,"PHQ9, GAD7","Quarterly submission window open for PHQ9, GAD7",2027-01-09,35,0
+Medium,Quarterly window open,I. Fernandez,Florida - Kendall,A00348,P25296,eCKM,77,BP,Quarterly submission window open for BP,2027-01-09,35,0
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00751,P80722,BH,26,GAD7,Baseline still missing: GAD7,2027-01-09,35,21
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00324,P80401,CKM,83,WT,Quarterly submission window open for WT,2027-01-09,35,0
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00759,P83696,CKM,25,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2027-01-10,36,21
+Medium,Quarterly window open,A. Rivera,Brooklyn - Flatbush,A00268,P17765,eCKM,94,WT,Quarterly submission window open for WT,2027-01-10,36,0
+Medium,Baseline due,D. Goldberg,Manhattan - Midtown,A00761,P54200,eCKM,25,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-10,36,21
+Medium,Quarterly window open,F. Kowalski,Queens - Astoria,A00326,P40270,CKM,82,WT,Quarterly submission window open for WT,2027-01-10,36,0
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00757,P66705,eCKM,25,BP,Baseline still missing: BP,2027-01-10,36,21
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00754,P85619,eCKM,25,BP,Baseline still missing: BP,2027-01-10,36,21
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00755,P75597,CKM,25,BP,Baseline still missing: BP,2027-01-10,36,21
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00763,P21434,eCKM,25,BP,Baseline still missing: BP,2027-01-10,36,21
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00292,P59674,BH,89,"PHQ9, GAD7","Quarterly submission window open for PHQ9, GAD7",2027-01-11,37,0
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00319,P19632,MSK,83,"PI, PF, NRS","Quarterly submission window open for PI, PF, NRS",2027-01-11,37,0
+Medium,Quarterly window open,F. Kowalski,Queens - Astoria,A00045,P98683,eCKM,140,WT,Quarterly submission window open for WT,2027-01-11,37,0
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00769,P66445,eCKM,24,"BP, A1C, LDL","Baseline still missing: BP, A1C, LDL",2027-01-11,37,21
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00772,P20033,BH,24,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-11,37,21
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00341,P62608,CKM,78,WT,Quarterly submission window open for WT,2027-01-11,37,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00766,P97811,eCKM,24,"BP, WT","Baseline still missing: BP, WT",2027-01-11,37,21
+Medium,Quarterly window open,H. Sullivan,Staten Island - New Dorp,A00345,P39879,eCKM,77,BP,Quarterly submission window open for BP,2027-01-11,37,0
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00354,P68252,CKM,76,"BP, WT","Quarterly submission window open for BP, WT",2027-01-11,37,0
+Medium,Quarterly window open,A. Rivera,Brooklyn - Flatbush,A00328,P97403,eCKM,82,"BP, WT","Quarterly submission window open for BP, WT",2027-01-12,38,0
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00776,P52415,CKM,23,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2027-01-12,38,21
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00013,P56928,BH,149,GAD7,Quarterly submission window open for GAD7,2027-01-12,38,0
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00323,P22666,CKM,83,"BP, WT","Quarterly submission window open for BP, WT",2027-01-12,38,0
+Medium,Quarterly window open,F. Kowalski,Queens - Astoria,A00331,P78365,BH,81,"PHQ9, GAD7","Quarterly submission window open for PHQ9, GAD7",2027-01-12,38,0
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00782,P40258,CKM,23,"WT, LDL","Baseline still missing: WT, LDL",2027-01-12,38,21
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00780,P80611,eCKM,23,A1C,Baseline still missing: A1C,2027-01-12,38,21
+Medium,Quarterly window open,H. Sullivan,Staten Island - New Dorp,A00358,P72422,eCKM,76,BP,Quarterly submission window open for BP,2027-01-12,38,0
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00778,P74779,eCKM,23,"BP, WT","Baseline still missing: BP, WT",2027-01-12,38,21
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00779,P46586,CKM,23,"BP, WT, A1C, EGFR, UACR","Baseline still missing: BP, WT, A1C, EGFR, UACR",2027-01-12,38,21
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00282,P83104,eCKM,92,BP,Quarterly submission window open for BP,2027-01-12,38,0
+Medium,Quarterly window open,C. Nguyen,Brooklyn - Bay Ridge,A00311,P16920,MSK,86,"PI, PF, NRS","Quarterly submission window open for PI, PF, NRS",2027-01-13,39,0
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00307,P14499,CKM,87,WT,Quarterly submission window open for WT,2027-01-13,39,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00792,P43278,eCKM,22,BP,Baseline still missing: BP,2027-01-13,39,21
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00785,P76048,CKM,22,"BP, WT","Baseline still missing: BP, WT",2027-01-13,39,21
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00788,P14937,eCKM,22,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-13,39,21
+Medium,Quarterly window open,B. Thompson,Brooklyn - Flatbush,A00377,P86742,eCKM,73,BP,Quarterly submission window open for BP,2027-01-14,40,0
+Medium,Quarterly window open,E. Mensah,Manhattan - Midtown,A00384,P61277,CKM,73,BP,Quarterly submission window open for BP,2027-01-14,40,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00795,P67888,eCKM,21,A1C,Baseline still missing: A1C,2027-01-14,40,14
+Medium,Quarterly window open,G. Duarte,Bronx - Fordham,A00332,P45002,CKM,81,WT,Quarterly submission window open for WT,2027-01-14,40,0
+Medium,Quarterly window open,H. Sullivan,Staten Island - New Dorp,A00009,P66085,CKM,151,"BP, WT","Quarterly submission window open for BP, WT",2027-01-14,40,0
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00798,P66637,eCKM,21,"BP, A1C, LDL","Baseline still missing: BP, A1C, LDL",2027-01-14,40,14
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00794,P54330,CKM,21,"A1C, EGFR","Baseline still missing: A1C, EGFR",2027-01-14,40,14
+Medium,Quarterly window open,J. Brooks,Florida - Ocala,A00339,P50711,eCKM,79,BP,Quarterly submission window open for BP,2027-01-14,40,0
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00800,P99463,eCKM,20,A1C,Baseline still missing: A1C,2027-01-15,41,14
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00805,P10005,CKM,20,UACR,Baseline still missing: UACR,2027-01-15,41,14
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00806,P67657,CKM,20,UACR,Baseline still missing: UACR,2027-01-15,41,14
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00803,P45545,eCKM,20,BP,Baseline still missing: BP,2027-01-15,41,14
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00801,P39973,MSK,20,"PF, NRS","Baseline still missing: PF, NRS",2027-01-15,41,14
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00810,P39032,MSK,19,NRS,Baseline still missing: NRS,2027-01-16,42,14
+Medium,Baseline due,E. Mensah,Manhattan - Midtown,A00814,P53452,CKM,19,"A1C, LDL","Baseline still missing: A1C, LDL",2027-01-16,42,14
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00815,P91249,MSK,19,PI,Baseline still missing: PI,2027-01-16,42,14
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00820,P42749,eCKM,18,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-17,43,14
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00819,P93700,eCKM,18,"A1C, LDL","Baseline still missing: A1C, LDL",2027-01-17,43,14
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00825,P56009,BH,18,PHQ9,Baseline still missing: PHQ9,2027-01-17,43,14
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00816,P94859,CKM,18,"A1C, LDL, EGFR, UACR","Baseline still missing: A1C, LDL, EGFR, UACR",2027-01-17,43,14
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00824,P25238,MSK,18,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-01-17,43,14
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00829,P99413,BH,17,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-18,44,14
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00828,P25392,MSK,17,PI,Baseline still missing: PI,2027-01-18,44,14
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00837,P87034,CKM,17,LDL,Baseline still missing: LDL,2027-01-18,44,14
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00841,P74426,CKM,16,"A1C, LDL","Baseline still missing: A1C, LDL",2027-01-19,45,14
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00838,P94871,BH,16,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-19,45,14
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00840,P75447,eCKM,16,"A1C, LDL","Baseline still missing: A1C, LDL",2027-01-19,45,14
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00844,P99063,eCKM,16,"BP, WT","Baseline still missing: BP, WT",2027-01-19,45,14
+Medium,Baseline due,E. Mensah,Manhattan - Midtown,A00847,P32041,eCKM,15,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-20,46,14
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00845,P16488,CKM,15,"BP, WT","Baseline still missing: BP, WT",2027-01-20,46,14
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00850,P47001,eCKM,15,BP,Baseline still missing: BP,2027-01-20,46,14
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00848,P69705,eCKM,15,BP,Baseline still missing: BP,2027-01-20,46,14
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00855,P36857,CKM,14,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2027-01-21,47,7
+Medium,Baseline due,D. Goldberg,Manhattan - Midtown,A00857,P83706,eCKM,14,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-21,47,7
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00854,P72341,MSK,14,PI,Baseline still missing: PI,2027-01-21,47,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00858,P96688,CKM,14,"BP, A1C","Baseline still missing: BP, A1C",2027-01-21,47,7
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00862,P26662,CKM,14,"A1C, LDL, EGFR, UACR","Baseline still missing: A1C, LDL, EGFR, UACR",2027-01-21,47,7
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00860,P95541,eCKM,14,"BP, WT","Baseline still missing: BP, WT",2027-01-21,47,7
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00856,P15993,eCKM,14,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-21,47,7
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00874,P16701,CKM,13,"BP, WT","Baseline still missing: BP, WT",2027-01-22,48,7
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00871,P53548,CKM,13,UACR,Baseline still missing: UACR,2027-01-22,48,7
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00869,P17234,CKM,13,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2027-01-22,48,7
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00878,P84520,BH,12,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-23,49,7
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00877,P50206,BH,12,PHQ9,Baseline still missing: PHQ9,2027-01-23,49,7
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00881,P36595,BH,12,GAD7,Baseline still missing: GAD7,2027-01-23,49,7
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00883,P32690,CKM,12,UACR,Baseline still missing: UACR,2027-01-23,49,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00876,P87672,CKM,12,BP,Baseline still missing: BP,2027-01-23,49,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00880,P46524,BH,12,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-23,49,7
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00882,P66630,BH,12,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-23,49,7
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00884,P72750,eCKM,12,"BP, WT","Baseline still missing: BP, WT",2027-01-23,49,7
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00888,P65676,MSK,11,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-01-24,50,7
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00892,P92387,eCKM,11,"BP, A1C, LDL","Baseline still missing: BP, A1C, LDL",2027-01-24,50,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00890,P72364,CKM,11,"WT, A1C, EGFR","Baseline still missing: WT, A1C, EGFR",2027-01-24,50,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00894,P50261,CKM,11,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2027-01-24,50,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00891,P40753,eCKM,11,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-24,50,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00889,P90270,MSK,11,PF,Baseline still missing: PF,2027-01-24,50,7
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00896,P58014,eCKM,11,"BP, A1C","Baseline still missing: BP, A1C",2027-01-24,50,7
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00895,P75451,CKM,11,"BP, WT, LDL","Baseline still missing: BP, WT, LDL",2027-01-24,50,7
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00887,P53578,CKM,11,"WT, A1C, LDL, EGFR, UACR","Baseline still missing: WT, A1C, LDL, EGFR, UACR",2027-01-24,50,7
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00898,P37718,CKM,10,"BP, WT","Baseline still missing: BP, WT",2027-01-25,51,7
+Medium,Baseline due,D. Goldberg,Manhattan - Midtown,A00901,P34087,MSK,10,PF,Baseline still missing: PF,2027-01-25,51,7
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00905,P10957,eCKM,10,"BP, WT","Baseline still missing: BP, WT",2027-01-25,51,7
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00903,P87881,CKM,10,"BP, WT, UACR","Baseline still missing: BP, WT, UACR",2027-01-25,51,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00904,P71459,BH,10,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-25,51,7
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00897,P39121,eCKM,10,"A1C, LDL","Baseline still missing: A1C, LDL",2027-01-25,51,7
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00902,P79815,MSK,10,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-01-25,51,7
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00900,P67242,eCKM,10,"A1C, LDL","Baseline still missing: A1C, LDL",2027-01-25,51,7
+Medium,Baseline due,D. Goldberg,Manhattan - Midtown,A00912,P26047,eCKM,9,"A1C, LDL","Baseline still missing: A1C, LDL",2027-01-26,52,7
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00908,P42208,eCKM,9,"BP, WT","Baseline still missing: BP, WT",2027-01-26,52,7
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00911,P14248,MSK,9,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-01-26,52,7
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00907,P88303,MSK,9,PI,Baseline still missing: PI,2027-01-26,52,7
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00910,P56321,eCKM,9,"BP, WT","Baseline still missing: BP, WT",2027-01-26,52,7
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00914,P53578,BH,9,PHQ9,Baseline still missing: PHQ9,2027-01-26,52,7
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00913,P30084,eCKM,9,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-26,52,7
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00918,P40022,BH,8,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-27,53,7
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00915,P50564,MSK,8,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-01-27,53,7
+Medium,Baseline due,E. Mensah,Manhattan - Midtown,A00919,P41473,eCKM,8,"BP, WT, A1C","Baseline still missing: BP, WT, A1C",2027-01-27,53,7
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00916,P43133,CKM,8,"BP, WT","Baseline still missing: BP, WT",2027-01-27,53,7
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00917,P93471,CKM,8,"BP, WT, LDL","Baseline still missing: BP, WT, LDL",2027-01-27,53,7
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00920,P52533,eCKM,8,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-27,53,7
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00922,P90070,BH,8,PHQ9,Baseline still missing: PHQ9,2027-01-27,53,7
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00921,P30029,eCKM,8,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-27,53,7
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00926,P40476,eCKM,7,"BP, WT","Baseline still missing: BP, WT",2027-01-28,54,0
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00923,P45308,eCKM,7,"BP, A1C, LDL","Baseline still missing: BP, A1C, LDL",2027-01-28,54,0
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00935,P30434,eCKM,7,A1C,Baseline still missing: A1C,2027-01-28,54,0
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00925,P25620,eCKM,7,"WT, A1C, LDL","Baseline still missing: WT, A1C, LDL",2027-01-28,54,0
+Medium,Baseline due,D. Goldberg,Manhattan - Midtown,A00933,P51763,BH,7,PHQ9,Baseline still missing: PHQ9,2027-01-28,54,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00934,P88408,eCKM,7,A1C,Baseline still missing: A1C,2027-01-28,54,0
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00924,P66353,eCKM,7,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-28,54,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00930,P48246,MSK,7,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-01-28,54,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00932,P77510,eCKM,7,A1C,Baseline still missing: A1C,2027-01-28,54,0
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00929,P55167,eCKM,7,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-28,54,0
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00936,P25238,BH,7,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-28,54,0
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00928,P64350,BH,7,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-28,54,0
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00931,P79288,BH,7,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-28,54,0
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00946,P85876,CKM,6,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2027-01-29,55,0
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00938,P78533,CKM,6,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2027-01-29,55,0
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00943,P34502,eCKM,6,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-29,55,0
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00949,P17928,BH,6,GAD7,Baseline still missing: GAD7,2027-01-29,55,0
+Medium,Baseline due,D. Goldberg,Manhattan - Midtown,A00942,P80078,CKM,6,"BP, WT","Baseline still missing: BP, WT",2027-01-29,55,0
+Medium,Baseline due,D. Goldberg,Manhattan - Midtown,A00939,P60363,CKM,6,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2027-01-29,55,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00944,P63132,CKM,6,"BP, WT","Baseline still missing: BP, WT",2027-01-29,55,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00940,P74570,eCKM,6,"BP, WT","Baseline still missing: BP, WT",2027-01-29,55,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00948,P84011,BH,6,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-29,55,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00945,P52747,BH,6,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-01-29,55,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00937,P40589,eCKM,6,"BP, WT, LDL","Baseline still missing: BP, WT, LDL",2027-01-29,55,0
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00947,P87646,MSK,6,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-01-29,55,0
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00941,P90076,CKM,6,"BP, WT, LDL","Baseline still missing: BP, WT, LDL",2027-01-29,55,0
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00957,P23815,MSK,5,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-01-30,56,0
+Medium,Baseline due,E. Mensah,Manhattan - Midtown,A00952,P17095,eCKM,5,"BP, WT, A1C, LDL","Baseline still missing: BP, WT, A1C, LDL",2027-01-30,56,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00958,P63790,CKM,5,LDL,Baseline still missing: LDL,2027-01-30,56,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00956,P61178,MSK,5,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-01-30,56,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00950,P90873,CKM,5,"BP, WT","Baseline still missing: BP, WT",2027-01-30,56,0
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00951,P39323,eCKM,5,"BP, WT","Baseline still missing: BP, WT",2027-01-30,56,0
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00953,P48336,CKM,5,"BP, WT, A1C, LDL, EGFR, UACR","Baseline still missing: BP, WT, A1C, LDL, EGFR, UACR",2027-01-30,56,0
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00955,P93844,eCKM,5,"BP, WT, A1C","Baseline still missing: BP, WT, A1C",2027-01-30,56,0
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00965,P64928,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00986,P96252,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00985,P51222,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,A. Rivera,Brooklyn - Flatbush,A00994,P85876,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00973,P83901,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,B. Thompson,Brooklyn - Flatbush,A00976,P32642,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00983,P11600,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00969,P36857,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00980,P70748,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,C. Nguyen,Brooklyn - Bay Ridge,A00996,P47822,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,D. Goldberg,Manhattan - Midtown,A00968,P80078,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,D. Goldberg,Manhattan - Midtown,A00989,P33058,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,E. Mensah,Manhattan - Midtown,A00982,P17095,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,E. Mensah,Manhattan - Midtown,A00975,P95908,MSK,3,"PI, NRS","Baseline still missing: PI, NRS",2027-02-01,58,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00971,P60864,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00974,P61690,BH,3,PHQ9,Baseline still missing: PHQ9,2027-02-01,58,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00981,P94665,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00991,P99760,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00984,P87881,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00970,P62501,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00988,P89411,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,F. Kowalski,Queens - Astoria,A00967,P74570,MSK,3,"PF, NRS","Baseline still missing: PF, NRS",2027-02-01,58,0
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00966,P66705,MSK,3,PF,Baseline still missing: PF,2027-02-01,58,0
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00972,P42208,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00979,P46524,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00993,P69512,MSK,3,NRS,Baseline still missing: NRS,2027-02-01,58,0
+Medium,Baseline due,G. Duarte,Bronx - Fordham,A00990,P95193,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00987,P19693,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00992,P66656,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00963,P40589,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00962,P94859,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00964,P63307,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,H. Sullivan,Staten Island - New Dorp,A00978,P15776,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00961,P42792,MSK,3,"PI, PF, NRS","Baseline still missing: PI, PF, NRS",2027-02-01,58,0
+Medium,Baseline due,I. Fernandez,Florida - Kendall,A00977,P76633,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00995,P98768,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Baseline due,J. Brooks,Florida - Ocala,A00960,P47448,BH,3,"PHQ9, GAD7","Baseline still missing: PHQ9, GAD7",2027-02-01,58,0
+Medium,Clinical drift,A. Rivera,Brooklyn - Flatbush,A00041,P85638,eCKM,141,BP,Not on pace for target: BP - clinical review,NA,NA,21
+Medium,Clinical drift,A. Rivera,Brooklyn - Flatbush,A00133,P43605,MSK,122,PF,Not on pace for target: PF - clinical review,NA,NA,21
+Medium,Clinical drift,A. Rivera,Brooklyn - Flatbush,A00187,P36668,eCKM,109,LDL,Not on pace for target: LDL - clinical review,NA,NA,14
+Medium,Clinical drift,A. Rivera,Brooklyn - Flatbush,A00200,P44732,BH,107,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,21
+Medium,Clinical drift,A. Rivera,Brooklyn - Flatbush,A00247,P85638,BH,100,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,28
+Medium,Clinical drift,A. Rivera,Brooklyn - Flatbush,A00268,P17765,eCKM,94,BP,Not on pace for target: BP - clinical review,NA,NA,21
+Medium,Clinical drift,A. Rivera,Brooklyn - Flatbush,A00364,P77843,eCKM,75,BP,Not on pace for target: BP - clinical review,NA,NA,0
+Medium,Clinical drift,B. Thompson,Brooklyn - Flatbush,A00039,P73268,eCKM,141,BP,Not on pace for target: BP - clinical review,NA,NA,14
+Medium,Clinical drift,B. Thompson,Brooklyn - Flatbush,A00053,P21589,CKM,139,WT,Not on pace for target: WT - clinical review,NA,NA,63
+Medium,Clinical drift,B. Thompson,Brooklyn - Flatbush,A00084,P23198,CKM,132,BP,Not on pace for target: BP - clinical review,NA,NA,28
+Medium,Clinical drift,B. Thompson,Brooklyn - Flatbush,A00138,P72995,BH,120,GAD7,Not on pace for target: GAD7 - clinical review,NA,NA,14
+Medium,Clinical drift,B. Thompson,Brooklyn - Flatbush,A00147,P78546,CKM,119,BP,Not on pace for target: BP - clinical review,NA,NA,7
+Medium,Clinical drift,B. Thompson,Brooklyn - Flatbush,A00153,P26859,eCKM,118,LDL,Not on pace for target: LDL - clinical review,NA,NA,42
+Medium,Clinical drift,B. Thompson,Brooklyn - Flatbush,A00239,P21589,MSK,101,PI,Not on pace for target: PI - clinical review,NA,NA,0
+Medium,Clinical drift,B. Thompson,Brooklyn - Flatbush,A00275,P92362,eCKM,93,BP,Not on pace for target: BP - clinical review,NA,NA,21
+Medium,Clinical drift,B. Thompson,Brooklyn - Flatbush,A00320,P69963,eCKM,83,"BP, WT","Not on pace for target: BP, WT - clinical review",NA,NA,7
+Medium,Clinical drift,B. Thompson,Brooklyn - Flatbush,A00343,P18232,MSK,78,PF,Not on pace for target: PF - clinical review,NA,NA,7
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00013,P56928,BH,149,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,21
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00052,P65557,BH,139,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,14
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00061,P35896,BH,137,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,63
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00076,P89149,MSK,134,"PI, PF","Not on pace for target: PI, PF - clinical review",NA,NA,63
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00089,P51943,CKM,132,LDL,Not on pace for target: LDL - clinical review,NA,NA,28
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00179,P20306,BH,112,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,35
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00201,P25651,CKM,107,BP,Not on pace for target: BP - clinical review,NA,NA,28
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00217,P27243,MSK,104,PI,Not on pace for target: PI - clinical review,NA,NA,21
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00234,P58112,CKM,102,WT,Not on pace for target: WT - clinical review,NA,NA,28
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00246,P90793,eCKM,100,WT,Not on pace for target: WT - clinical review,NA,NA,28
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00248,P31559,BH,99,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,7
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00255,P83574,eCKM,98,WT,Not on pace for target: WT - clinical review,NA,NA,21
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00266,P37309,CKM,94,WT,Not on pace for target: WT - clinical review,NA,NA,21
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00346,P99917,BH,77,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,0
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00362,P18753,BH,75,"PHQ9, GAD7","Not on pace for target: PHQ9, GAD7 - clinical review",NA,NA,0
+Medium,Clinical drift,C. Nguyen,Brooklyn - Bay Ridge,A00374,P22666,BH,74,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,0
+Medium,Clinical drift,D. Goldberg,Manhattan - Midtown,A00097,P75401,eCKM,128,BP,Not on pace for target: BP - clinical review,NA,NA,42
+Medium,Clinical drift,D. Goldberg,Manhattan - Midtown,A00206,P89902,eCKM,106,WT,Not on pace for target: WT - clinical review,NA,NA,14
+Medium,Clinical drift,D. Goldberg,Manhattan - Midtown,A00233,P78098,eCKM,102,"BP, WT","Not on pace for target: BP, WT - clinical review",NA,NA,0
+Medium,Clinical drift,D. Goldberg,Manhattan - Midtown,A00278,P12841,eCKM,92,WT,Not on pace for target: WT - clinical review,NA,NA,21
+Medium,Clinical drift,E. Mensah,Manhattan - Midtown,A00028,P54148,eCKM,144,WT,Not on pace for target: WT - clinical review,NA,NA,42
+Medium,Clinical drift,E. Mensah,Manhattan - Midtown,A00094,P54199,eCKM,130,WT,Not on pace for target: WT - clinical review,NA,NA,49
+Medium,Clinical drift,E. Mensah,Manhattan - Midtown,A00096,P92459,CKM,129,BP,Not on pace for target: BP - clinical review,NA,NA,7
+Medium,Clinical drift,E. Mensah,Manhattan - Midtown,A00100,P50747,MSK,128,PI,Not on pace for target: PI - clinical review,NA,NA,0
+Medium,Clinical drift,E. Mensah,Manhattan - Midtown,A00110,P61533,eCKM,126,WT,Not on pace for target: WT - clinical review,NA,NA,7
+Medium,Clinical drift,E. Mensah,Manhattan - Midtown,A00127,P63060,BH,122,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,14
+Medium,Clinical drift,E. Mensah,Manhattan - Midtown,A00183,P89204,MSK,110,PI,Not on pace for target: PI - clinical review,NA,NA,35
+Medium,Clinical drift,E. Mensah,Manhattan - Midtown,A00228,P41608,BH,103,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,14
+Medium,Clinical drift,E. Mensah,Manhattan - Midtown,A00257,P52575,eCKM,96,WT,Not on pace for target: WT - clinical review,NA,NA,21
+Medium,Clinical drift,E. Mensah,Manhattan - Midtown,A00301,P54776,MSK,88,PI,Not on pace for target: PI - clinical review,NA,NA,14
+Medium,Clinical drift,E. Mensah,Manhattan - Midtown,A00384,P61277,CKM,73,BP,Not on pace for target: BP - clinical review,NA,NA,0
+Medium,Clinical drift,F. Kowalski,Queens - Astoria,A00159,P54410,MSK,117,"PI, PF","Not on pace for target: PI, PF - clinical review",NA,NA,21
+Medium,Clinical drift,F. Kowalski,Queens - Astoria,A00204,P79082,BH,107,GAD7,Not on pace for target: GAD7 - clinical review,NA,NA,7
+Medium,Clinical drift,F. Kowalski,Queens - Astoria,A00302,P72855,MSK,88,PF,Not on pace for target: PF - clinical review,NA,NA,7
+Medium,Clinical drift,F. Kowalski,Queens - Astoria,A00304,P65682,eCKM,88,BP,Not on pace for target: BP - clinical review,NA,NA,14
+Medium,Clinical drift,F. Kowalski,Queens - Astoria,A00321,P75740,MSK,83,"PI, PF","Not on pace for target: PI, PF - clinical review",NA,NA,7
+Medium,Clinical drift,F. Kowalski,Queens - Astoria,A00326,P40270,CKM,82,WT,Not on pace for target: WT - clinical review,NA,NA,7
+Medium,Clinical drift,F. Kowalski,Queens - Astoria,A00329,P75926,CKM,82,BP,Not on pace for target: BP - clinical review,NA,NA,7
+Medium,Clinical drift,F. Kowalski,Queens - Astoria,A00385,P54113,BH,73,GAD7,Not on pace for target: GAD7 - clinical review,NA,NA,0
+Medium,Clinical drift,F. Kowalski,Queens - Astoria,A00391,P67200,BH,71,GAD7,Not on pace for target: GAD7 - clinical review,NA,NA,0
+Medium,Clinical drift,F. Kowalski,Queens - Astoria,A00393,P65294,CKM,71,BP,Not on pace for target: BP - clinical review,NA,NA,0
+Medium,Clinical drift,G. Duarte,Bronx - Fordham,A00015,P99123,CKM,149,WT,Not on pace for target: WT - clinical review,NA,NA,28
+Medium,Clinical drift,G. Duarte,Bronx - Fordham,A00105,P35106,MSK,128,NRS,Not on pace for target: NRS - clinical review,NA,NA,21
+Medium,Clinical drift,G. Duarte,Bronx - Fordham,A00158,P71884,MSK,117,NRS,Not on pace for target: NRS - clinical review,NA,NA,7
+Medium,Clinical drift,G. Duarte,Bronx - Fordham,A00163,P92241,eCKM,115,WT,Not on pace for target: WT - clinical review,NA,NA,42
+Medium,Clinical drift,G. Duarte,Bronx - Fordham,A00172,P99733,eCKM,113,BP,Not on pace for target: BP - clinical review,NA,NA,0
+Medium,Clinical drift,G. Duarte,Bronx - Fordham,A00390,P44935,MSK,71,PI,Not on pace for target: PI - clinical review,NA,NA,0
+Medium,Clinical drift,H. Sullivan,Staten Island - New Dorp,A00115,P95852,BH,125,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,7
+Medium,Clinical drift,H. Sullivan,Staten Island - New Dorp,A00121,P67561,eCKM,124,"BP, LDL","Not on pace for target: BP, LDL - clinical review",NA,NA,0
+Medium,Clinical drift,H. Sullivan,Staten Island - New Dorp,A00198,P54986,eCKM,107,WT,Not on pace for target: WT - clinical review,NA,NA,28
+Medium,Clinical drift,H. Sullivan,Staten Island - New Dorp,A00250,P77494,MSK,99,PI,Not on pace for target: PI - clinical review,NA,NA,7
+Medium,Clinical drift,H. Sullivan,Staten Island - New Dorp,A00338,P16973,CKM,79,WT,Not on pace for target: WT - clinical review,NA,NA,7
+Medium,Clinical drift,H. Sullivan,Staten Island - New Dorp,A00345,P39879,eCKM,77,BP,Not on pace for target: BP - clinical review,NA,NA,0
+Medium,Clinical drift,H. Sullivan,Staten Island - New Dorp,A00388,P75297,BH,71,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,0
+Medium,Clinical drift,H. Sullivan,Staten Island - New Dorp,A00394,P21201,BH,71,PHQ9,Not on pace for target: PHQ9 - clinical review,NA,NA,0
+Medium,Clinical drift,I. Fernandez,Florida - Kendall,A00065,P68677,MSK,136,"PI, PF","Not on pace for target: PI, PF - clinical review",NA,NA,0
+Medium,Clinical drift,I. Fernandez,Florida - Kendall,A00130,P14574,MSK,122,"PI, PF","Not on pace for target: PI, PF - clinical review",NA,NA,35
+Medium,Clinical drift,I. Fernandez,Florida - Kendall,A00161,P65081,MSK,116,PF,Not on pace for target: PF - clinical review,NA,NA,7
+Medium,Clinical drift,I. Fernandez,Florida - Kendall,A00177,P32631,eCKM,112,BP,Not on pace for target: BP - clinical review,NA,NA,21
+Medium,Clinical drift,I. Fernandez,Florida - Kendall,A00180,P59807,CKM,111,"WT, A1C","Not on pace for target: WT, A1C - clinical review",NA,NA,7
+Medium,Clinical drift,I. Fernandez,Florida - Kendall,A00285,P12427,eCKM,91,WT,Not on pace for target: WT - clinical review,NA,NA,0
+Medium,Clinical drift,I. Fernandez,Florida - Kendall,A00289,P85051,eCKM,90,"BP, WT","Not on pace for target: BP, WT - clinical review",NA,NA,14
+Medium,Clinical drift,I. Fernandez,Florida - Kendall,A00299,P46455,CKM,88,WT,Not on pace for target: WT - clinical review,NA,NA,14
+Medium,Clinical drift,I. Fernandez,Florida - Kendall,A00348,P25296,eCKM,77,BP,Not on pace for target: BP - clinical review,NA,NA,0
+Medium,Clinical drift,J. Brooks,Florida - Ocala,A00006,P89516,eCKM,152,WT,Not on pace for target: WT - clinical review,NA,NA,0
+Medium,Clinical drift,J. Brooks,Florida - Ocala,A00016,P79818,eCKM,149,"BP, WT","Not on pace for target: BP, WT - clinical review",NA,NA,56
+Medium,Clinical drift,J. Brooks,Florida - Ocala,A00202,P36082,eCKM,107,"BP, WT","Not on pace for target: BP, WT - clinical review",NA,NA,35
+Medium,Clinical drift,J. Brooks,Florida - Ocala,A00253,P29521,CKM,98,BP,Not on pace for target: BP - clinical review,NA,NA,21
+Medium,Clinical drift,J. Brooks,Florida - Ocala,A00324,P80401,CKM,83,WT,Not on pace for target: WT - clinical review,NA,NA,7
