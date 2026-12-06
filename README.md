@@ -70,9 +70,10 @@ ACCESS *Request for Applications* (pp. 27–30, Appendix C):
 | On track | Every required measure meets target with valid data |
 | Off track | Data current, ≥ 1 measure not at target |
 | Data gap | Required measure missing, invalid, or > 30 days stale |
+| Cannot be scored | Data gap + missed window + lost to follow-up, as a share of the assessable cohort |
 | Missed window | A quarterly window closed without an accepted submission |
 | Lost to follow-up | No measurement in 45+ days |
-| Clinical rate (mature) | On track ÷ (on track + off track) among patients ≥ 120 days in care. Small groups are shrunk toward the network rate (k = 15). |
-| Projected OAR | Clinical rate × (1 − share of assessable patients lost to data gaps, missed windows or LTFU) |
+| Care quality | On track ÷ (on track + off track) among patients ≥ 120 days in care, shown as n/N with a 95% Wilson interval. Groups are shrunk toward the network rate (k = 15) because per-group denominators are small. |
+| Projected OAR | Care quality × (1 − cannot-be-scored share). Our model, not a CMS figure. Range combines the 95% intervals of both parts. |
 
 See `docs/data_dictionary.md` for every table and field.

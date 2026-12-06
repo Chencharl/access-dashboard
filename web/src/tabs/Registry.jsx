@@ -59,13 +59,13 @@ export default function Registry({ F, exc, meta, openPatient }) {
       <div className="grid g-1-2">
         <div className="card">
           <h3>New alignments by month</h3>
-          <div className="desc">Registry growth since the model launched Jul 5, 2026</div>
+          <div className="desc">New alignments per month since the model began on Jul 5, 2026.</div>
           <Legend items={TRACKS.map((t) => ({ label: t, color: TRACK_COLOR[t] }))} />
           <Columns cats={MONTHS} catFormat={(m) => MLABEL[m]} series={byMonth} height={200} format={fmtInt} />
         </div>
         <div className="card">
           <h3>Registry rules</h3>
-          <div className="desc">What every row below is tracked against</div>
+          <div className="desc">The deadlines every row is tracked against.</div>
           <div className="formula">
             <p style={{ marginTop: 0 }}>Each <b>alignment</b> is one beneficiary in one track with a 12-month care period starting on the alignment date
               (a patient can hold two tracks). For every alignment the engine tracks:</p>
@@ -82,7 +82,7 @@ export default function Registry({ F, exc, meta, openPatient }) {
 
       <div className="card">
         <div className="toolbar">
-          <h3 style={{ marginRight: 'auto' }}>Patient registry <span className="muted" style={{ fontWeight: 400 }}>· {fmtInt(rows.length)} alignments</span></h3>
+          <h3 style={{ marginRight: 'auto' }}>Patient registry <span className="muted" style={{ fontWeight: 400 }}>({fmtInt(rows.length)} alignments)</span></h3>
           <input className="search" placeholder="Search patient ID, coach, site, ICD-10…" value={q} onChange={(e) => { setQ(e.target.value); setPage(0) }} />
           <button className="btn" onClick={exportCSV}>Export CSV</button>
         </div>

@@ -82,7 +82,7 @@ export function summarize(F, prior = null, K = 15) {
   const cm = prior != null ? (mOn + K * prior) / (mature.length + K) : mature.length >= 15 ? mOn / mature.length : cAll
   const g = assess ? (gap + miss + ltfu) / assess : 0
   const proj = cm == null ? null : cm * (1 - g)
-  return { n, assess, on, off, gap, miss, ltfu, cur: assess ? on / assess : null, cAll, cm, cmN: mature.length, g, proj, total: F.length }
+  return { n, assess, on, off, gap, miss, ltfu, cur: assess ? on / assess : null, cAll, cm, cmN: mature.length, mOn, g, proj, total: F.length }
 }
 
 // X = share of data gaps closed, Z = share of LTFU re-engaged, Y = share of off-track patients brought to target
@@ -182,3 +182,15 @@ export function download(name, text) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
+
+// ---------- statistics ----------
+// Wilson 95% interval for k successes out of n
+export function wilson(k, n, z = 1.96) {
+  if (!n) return [null, null]
+  const p = k / n, d = 1 + (z * z) / n
+  const c = (p + (z * z) / (2 * n)) / d
+  const h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d
+  return [Math.max(0, c - h), Math.min(1, c + h)]
+}
+export const fmtCI = ([lo, hi]) => (lo == null ? '' : `${Math.round(lo * 100)}–${Math.round(hi * 100)}%`)
+export const fmtNN = (k, n) => `${fmtInt(k)} / ${fmtInt(n)}`

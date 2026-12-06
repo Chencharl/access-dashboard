@@ -1,23 +1,13 @@
 import React, { useMemo, useState } from 'react'
 import { Columns, Legend, LineChart, TabLead, TipBody } from '../charts.jsx'
-import { CAT, countBy, fmtInt, fmtPct, summarize } from '../lib.js'
+import { CAT, countBy, fmtInt, fmtNN, fmtPct, summarize } from '../lib.js'
 import { groupSummaries } from './Overview.jsx'
 
+const SMALL_N = 30
 const MEASURE_ORDER = ['BP', 'WT', 'A1C', 'LDL', 'PHQ9', 'GAD7', 'PI', 'PF', 'NRS']
 const MSHORT = { BP: 'BP', WT: 'Weight', A1C: 'HbA1c', LDL: 'LDL-C', PHQ9: 'PHQ-9', GAD7: 'GAD-7', PI: 'Pain int.', PF: 'Function', NRS: 'Pain NRS' }
 const MLONG = { BP: 'Blood pressure', WT: 'Weight/BMI', A1C: 'HbA1c', LDL: 'LDL-C', PHQ9: 'PHQ-9', GAD7: 'GAD-7', PI: 'PROMIS pain interference', PF: 'PROMIS physical function', NRS: 'Pain NRS' }
 
-// sequential blue ramp for a 0..1 value; label ink flips on dark steps
-// blue ramp = attainment (more is better); orange ramp = problems (more is worse)
-const BLUE = ['var(--seq-100)', 'var(--seq-200)', 'var(--seq-300)', 'var(--seq-400)', 'var(--seq-500)', 'var(--seq-600)']
-const ORANGE = ['#fde3d3', '#fbc8aa', '#f8a87c', '#f2864d', '#d9652a', '#b04c17']
-const ramp = (R) => (v, lo = 0, hi = 1) => {
-  if (v == null) return {}
-  const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo || 1)))
-  const i = Math.min(R.length - 1, Math.floor(t * R.length))
-  return { background: R[i], color: i >= 3 ? '#fff' : '#0b0b0b' }
-}
-const good = ramp(BLUE), bad = ramp(ORANGE)
 
 export default function Scoreboard({ F, exc, meta, openPatient }) {
   const [dim, setDim] = useState('coach')
@@ -55,30 +45,40 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
     return { a, nm }
   }).sort((x, y) => y.a.day - x.a.day).slice(0, 12), [F])
 
+  const topMiss = [...meas].sort((a, b) => b['Not met'] - a['Not met'])[0]
+  const topWait = [...meas].sort((a, b) => b['Awaiting follow-up'] - a['Awaiting follow-up'])[0]
+  const measTitle = topMiss && topWait ? `${MLONG[topMiss.m]} has the most misses (${topMiss['Not met']}). ${MLONG[topWait.m]} has the most values still pending (${topWait['Awaiting follow-up']}).` : 'Required measures by status'
+  const mv = maturity.filter((m) => m.clin != null)
+  const dir = (a, b) => (b > a ? 'rises' : b < a ? 'falls' : 'holds')
+  const matTitle = mv.length >= 2
+    ? `With time in care, care quality ${dir(mv[0].clin, mv[mv.length - 1].clin)} from ${fmtPct(mv[0].clin)} to ${fmtPct(mv[mv.length - 1].clin)}. The unscoreable share ${dir(mv[0].loss, mv[mv.length - 1].loss)} from ${fmtPct(mv[0].loss)} to ${fmtPct(mv[mv.length - 1].loss)}.`
+    : 'Care quality and unscoreable share by time in care'
+  const cmNs = groups.map((g) => g.s.cmN)
+  const cmMin = Math.min(...cmNs), cmMax = Math.max(...cmNs)
   const lo = groups.find((g) => g.s.proj != null)
   const DIM = { coach: 'coach', site_name: 'site', panel: 'clinician panel', track: 'track' }
   return (
     <div className="grid">
       {lo && <TabLead title={`${lo.key} projects lowest of ${groups.length} at ${fmtPct(lo.s.proj)}, against ${fmtPct(net.proj)} for the network`}
-        sub={`Ranked by ${DIM[dim] || dim}. Groups that lose the most patients to data problems sit at the bottom, even when their care results are close to average.`} />}
+        sub={`Ranked by ${DIM[dim] || dim}, lowest first. Groups under ${SMALL_N} assessable are flagged: with 12 patients, one patient moves the rate 8 points.`} />}
       <div className="grid g2">
         <div className="card">
-          <h3>Attainment by OAP measure</h3>
-          <div className="desc">Patients past day 70 with an accepted baseline. A patient must meet <i>every</i> required measure to count toward OAR.</div>
-          <Legend items={[{ label: 'Met target', color: 'var(--good)' }, { label: 'Not met', color: 'var(--serious)' }, { label: 'Awaiting follow-up / lab due at end', color: 'var(--neutral-2)' }]} />
+          <h3>{measTitle}</h3>
+          <div className="desc">Required measures in the assessable cohort, by status. A beneficiary must meet every required measure to count toward OAR.</div>
+          <Legend items={[{ label: 'Met target', color: 'var(--good)' }, { label: 'Not met', color: 'var(--serious)' }, { label: 'No follow-up value yet', color: 'var(--neutral-2)' }]} />
           <Columns cats={meas.map((x) => x.m)} catFormat={(m) => MSHORT[m]} height={230} format={fmtInt}
             series={[{ name: 'Met target', color: 'var(--good)', values: meas.map((x) => x.Met) },
               { name: 'Not met', color: 'var(--serious)', values: meas.map((x) => x['Not met']) },
               { name: 'Awaiting follow-up', color: 'var(--neutral-2)', values: meas.map((x) => x['Awaiting follow-up']) }]} />
         </div>
         <div className="card">
-          <h3>Clinical attainment vs data loss, by time in care</h3>
-          <div className="desc">By day of care period (groups of 25+ assessable patients). Clinical rate = on track ÷ (on track + off track). Data loss = gap + missed window + lost to follow-up, as a share of assessable patients.</div>
-          <Legend items={[{ label: 'Clinical attainment', color: 'var(--good)', line: true }, { label: 'Lost to data problems', color: 'var(--critical)', line: true }]} />
+          <h3>{matTitle}</h3>
+          <div className="desc">By day of care period, groups of 25+ assessable only. Care quality = meet every target ÷ measured with current data. Cannot be scored = missing, late or stopped data ÷ assessable.</div>
+          <Legend items={[{ label: 'Care quality', color: 'var(--good)', line: true }, { label: 'Cannot be scored', color: 'var(--critical)', line: true }]} />
           <LineChart x={maturity.map((m) => m.label)} xFormat={(v) => `day ${v}`} yFormat={fmtPct} yMax={1} height={230}
-            refLine={{ value: 0.5, label: '50% threshold' }}
-            series={[{ name: 'Clinical attainment', short: 'clinical', color: 'var(--good)', values: maturity.map((m) => m.clin) },
-              { name: 'Lost to data problems', short: 'data loss', color: 'var(--critical)', values: maturity.map((m) => m.loss) }]} />
+            refLine={{ value: 0.5, label: 'CMS target 50%' }}
+            series={[{ name: 'Care quality', short: 'care', color: 'var(--good)', values: maturity.map((m) => m.clin) },
+              { name: 'Cannot be scored', short: 'unscoreable', color: 'var(--critical)', values: maturity.map((m) => m.loss) }]} />
         </div>
       </div>
 
@@ -86,7 +86,8 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
         <div className="toolbar">
           <div style={{ marginRight: 'auto' }}>
             <h3>Scoreboard</h3>
-            <div className="desc" style={{ marginBottom: 0 }}>Sorted worst first by projected OAR. Blue = attainment (darker is better); orange = problems (darker is worse). Small groups' clinical rate is shrunk toward the network rate.</div>
+            <div className="desc" style={{ marginBottom: 0 }}>Lowest projected OAR first. Counts are numerator / denominator; the tick on each bar is the 50% CMS target.
+              {groups.length > 0 && cmMax < SMALL_N && <> Care quality per {DIM[dim] || dim} rests on {cmMin} to {cmMax} beneficiaries so far (greyed), so each projection is pulled toward the network rate of {fmtPct(net.cm)}.</>}</div>
           </div>
           <div className="chips">
             {[['coach', 'By coach'], ['site_name', 'By site'], ['panel', 'By clinician panel'], ['track', 'By track']].map(([k, l]) => (
@@ -98,33 +99,36 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
           <table className="t">
             <thead><tr>
               <th>{{ coach: 'Coach', site_name: 'Site', panel: 'Panel', track: 'Track' }[dim]}</th>
-              <th className="num">Aligned</th><th className="num">Assessable</th><th className="num">Projected OAR</th>
-              <th className="num">On track today</th><th className="num">Clinical (mature)</th><th className="num">Data loss</th>
-              <th className="num">Missed windows</th><th className="num">Baseline on time</th><th className="num">Exceptions / patient</th>
+              <th className="num">Assessable</th><th>Projected OAR</th>
+              <th className="num">Meet every target today</th><th className="num">Care quality, 120+ days</th><th className="num">Cannot be scored</th>
+              <th className="num">Missed windows</th><th className="num">Baselines by day 60</th><th className="num">Open exceptions</th>
             </tr></thead>
             <tbody>
-              {groups.map((g) => (
-                <tr key={g.key}>
-                  <td><b>{g.key}</b>{dim === 'coach' && <div className="muted small">{g.rows[0].site_name}</div>}</td>
-                  <td className="num">{fmtInt(g.rows.length)}</td>
-                  <td className="num">{fmtInt(g.s.assess)}</td>
-                  <td className="num" style={good(g.s.proj, 0.2, 0.6)}><b>{fmtPct(g.s.proj)}</b>{g.s.proj != null && g.s.proj < 0.5 ? ' ▼' : ''}</td>
-                  <td className="num" style={good(g.s.cur, 0.2, 0.6)}>{fmtPct(g.s.cur)}</td>
-                  <td className="num" style={good(g.s.cm, 0.3, 0.8)}>{fmtPct(g.s.cm)}</td>
-                  <td className="num" style={bad(g.s.g, 0.05, 0.45)}>{fmtPct(g.s.g)}</td>
-                  <td className="num">{g.s.miss}</td>
-                  <td className="num" style={good(g.bOn, 0.6, 1)}>{fmtPct(g.bOn)}</td>
-                  <td className="num" style={bad(g.exPer, 0.4, 1.4)}>{g.exPer.toFixed(2)}</td>
-                </tr>
-              ))}
+              {groups.map((g) => {
+                const small = g.s.assess < SMALL_N
+                const lostK = g.s.gap + g.s.miss + g.s.ltfu
+                return (
+                  <tr key={g.key} className={small ? 'smalln' : ''}>
+                    <td><b>{g.key}</b>{small && <span className="flag">small n</span>}{dim === 'coach' && <div className="muted small">{g.rows[0].site_name}</div>}</td>
+                    <td className="num">{fmtInt(g.s.assess)}</td>
+                    <td style={{ whiteSpace: 'nowrap' }}><div className="minibar"><div className="p" style={{ width: `${Math.min(100, (g.s.proj || 0) * 100)}%`, background: (g.s.proj ?? 0) >= 0.5 ? 'var(--ink-mark)' : 'var(--risk)' }} /><i style={{ left: '50%' }} /></div><b className="tnum">{fmtPct(g.s.proj)}</b></td>
+                    <td className="num">{fmtNN(g.s.on, g.s.assess)} <span className="muted">{fmtPct(g.s.cur)}</span></td>
+                    <td className={'num' + (g.s.cmN < SMALL_N ? ' muted' : '')}>{fmtNN(g.s.mOn, g.s.cmN)} <span className="muted">{g.s.cmN ? fmtPct(g.s.mOn / g.s.cmN) : '—'}</span></td>
+                    <td className="num">{fmtNN(lostK, g.s.assess)} <span className={g.s.g >= 0.35 ? 'neg-t' : 'muted'}>{fmtPct(g.s.g)}</span></td>
+                    <td className="num">{g.s.miss}</td>
+                    <td className="num">{fmtPct(g.bOn)}</td>
+                    <td className="num">{fmtInt(g.ex)}</td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>
       </div>
 
       <div className="card">
-        <h3>Drift watchlist</h3>
-        <div className="desc">Patients with current, valid data who are not yet at target, longest in care first. Clinical review candidates.</div>
+        <h3>Clinical review list</h3>
+        <div className="desc">Data is current and valid, but at least one measure is off target. Longest in care first. These go to the clinician panel, not the data team.</div>
         <div className="table-wrap">
           <table className="t">
             <thead><tr><th>Patient</th><th>Track</th><th>Coach</th><th className="num">Day</th><th>Not at target</th></tr></thead>

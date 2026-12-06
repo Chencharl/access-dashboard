@@ -31,9 +31,9 @@ export default function Reconciliation({ F, meta }) {
     { label: 'Medicare portion (80%)', value: base.medicare, color: 'var(--seq-300)' },
     { label: 'Paid in-period (mo 1–6)', value: base.medicare / 2, color: 'var(--seq-500)', tip: <TipBody title="Months 1–6" rows={[{ label: 'Paid to date', value: fmtMoney(base.paid) }]} note="Monthly installments of 1/12; still accruing for recent alignments" /> },
     { label: 'Withheld (mo 7–12)', value: base.withhold, color: 'var(--seq-400)' },
-    { label: 'Expected reduction — today', value: base.reduction, color: 'var(--critical)' },
-    { label: 'Expected reduction — scenario', value: sc.reduction, color: 'var(--serious)' },
-    { label: 'Expected release — scenario', value: sc.release, color: 'var(--good)' },
+    { label: 'Expected cut at today\'s rate', value: base.reduction, color: 'var(--critical)' },
+    { label: 'Expected cut with this plan', value: sc.reduction, color: 'var(--serious)' },
+    { label: 'Returned with this plan', value: sc.release, color: 'var(--good)' },
   ]
 
   const tracks = TRACKS.map((t) => {
@@ -50,8 +50,8 @@ export default function Reconciliation({ F, meta }) {
         sub={`Projected rate moves from ${fmtPct(s.proj)} to ${fmtPct(oar2)}. Move the levers to test other plans; the CMS formula is spelled out below.`} />
       <div className="grid g-1-2">
         <div className="card">
-          <h3>Scenario</h3>
-          <div className="desc">Move the levers the operations team controls. Clinical attainment of recovered patients is assumed equal to today's mature clinical rate ({fmtPct(s.cm)}).</div>
+          <h3>Plan</h3>
+          <div className="desc">Three levers the team controls. We assume recovered beneficiaries reach targets at today's care-quality rate ({fmtPct(s.cm)}).</div>
           <Slider label="Close open data gaps" value={X} set={setX} hint={`${fmtInt(s.gap)} patients with missing, stale or invalid data`} />
           <Slider label="Re-engage lost-to-follow-up patients" value={Z} set={setZ} hint={`${fmtInt(s.ltfu)} patients with no measurement in 45+ days`} />
           <Slider label="Bring off-track patients to target" value={Y} set={setY} max={0.5} hint="Clinical lever: share of the remaining gap to 100% closed" />
@@ -71,7 +71,7 @@ export default function Reconciliation({ F, meta }) {
           </div>
           <div className="card">
             <h3>From allowed amount to reconciliation</h3>
-            <div className="desc">Current filters, annualized for every billable alignment in the panel</div>
+            <div className="desc">Annual amounts for billable alignments under the current filters.</div>
             <HBars rows={flow} labelWidth={190} format={(v) => fmtMoney(v)} />
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function Reconciliation({ F, meta }) {
         </div>
         <div className="card">
           <h3>By track</h3>
-          <div className="desc">Track-level view for prioritizing effort (CMS assesses the participant's panel)</div>
+          <div className="desc">For planning only. CMS scores the participant as a whole, not each track.</div>
           <div className="table-wrap">
             <table className="t">
               <thead><tr><th>Track</th><th className="num">Billable</th><th className="num">Annual Medicare OAP</th><th className="num">Withheld</th><th className="num">Projected OAR</th><th className="num">Exp. reduction</th></tr></thead>

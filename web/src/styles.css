@@ -146,7 +146,32 @@ a { color: var(--accent); }
 .kpis em { font-style: normal; font-size: 13px; color: var(--band-soft); }
 .kpis a { color: var(--band-ink); }
 
+/* decomposition bar in the band */
+.sp-on { background: var(--band-ink); }
+.sp-off { background: var(--band-rule); outline: 1px solid var(--band-rule); }
+.sp-lost { background: var(--risk); }
+.mlegend .soft { color: var(--band-soft); }
+.mlegend span b { font-family: var(--display); font-size: 22px; font-weight: 600; }
+
 /* ---------- overview blocks ---------- */
+.block-sub { font-size: 16px; color: var(--text-secondary); margin: 6px 0 14px; max-width: 46em; line-height: 1.5; }
+table.ws { font-size: 14px; }
+table.ws td { vertical-align: top; padding: 11px 10px; line-height: 1.45; }
+table.ws td:first-child { white-space: nowrap; }
+table.ws td.num { white-space: nowrap; }
+table.ws tr.total td { border-top: 2px solid var(--text-primary); border-bottom: 0; }
+.paybar { margin-top: 26px; }
+.paybar-head { font-family: var(--display); font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+.mbar.thin { height: 22px; }
+.pb-back { background: var(--ink-mark); }
+.pb-rec { background: var(--band); }
+.pb-risk { background: var(--risk); }
+.mlegend.dark { font-size: 14px; }
+.mlegend.dark b { font-family: var(--display); font-size: 20px; }
+.defs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 14px; line-height: 1.45; }
+.defs dt { font-weight: 600; }
+.defs dd { margin: 0; color: var(--text-secondary); }
+
 .block { margin-top: 36px; }
 .block-title { font-family: var(--display); font-size: 24px; letter-spacing: -0.01em; margin-bottom: 4px; }
 .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
@@ -203,6 +228,12 @@ table.t td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-a
 table.t tr.click { cursor: pointer; }
 table.t tr.click:hover td { background: var(--accent-wash); }
 table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.minibar { position: relative; display: inline-block; width: 70px; height: 8px; background: var(--neutral-3); border-radius: 2px; margin-right: 8px; vertical-align: middle; }
+.minibar .p { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
+.minibar i { position: absolute; top: -3px; bottom: -3px; width: 1.5px; background: var(--text-primary); }
+.flag { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--bad-text); border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; }
+tr.smalln td { color: var(--text-secondary); }
+.neg-t { color: var(--bad-text); font-weight: 600; }
 .progress { position: relative; width: 120px; height: 8px; border-radius: 2px; background: var(--neutral-3); }
 .progress .p { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--text-primary); }
 .progress .tick { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--text-secondary); opacity: .7; }
@@ -214,7 +245,7 @@ table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabula
 
 /* ---------- charts ---------- */
 .chart { width: 100%; display: block; overflow: visible; }
-.chart text { font-family: inherit; }
+.chart text { font-family: inherit; paint-order: stroke; stroke: var(--page); stroke-width: 4px; stroke-linejoin: round; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
 .legend .k { display: inline-flex; align-items: center; gap: 6px; }
 .legend .k i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }

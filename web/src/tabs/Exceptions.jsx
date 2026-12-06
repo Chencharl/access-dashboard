@@ -88,13 +88,13 @@ export default function Exceptions({ F, exc, byId, meta, snaps, openPatient }) {
       <div className="grid g3">
         <div className="card">
           <h3>Deadlines in the next 8 weeks</h3>
-          <div className="desc">Alignments whose next CMS deadline falls in each week (week of …)</div>
+          <div className="desc">Alignments with their next CMS deadline in each week.</div>
           <Legend items={due.map((s) => ({ label: s.name, color: s.color }))} />
           <Columns cats={weeks} catFormat={fmtDate} series={due} height={210} format={fmtInt} />
         </div>
         <div className="card">
           <h3>Exceptions opened vs closed</h3>
-          <div className="desc">Per week, from the weekly engine re-runs</div>
+          <div className="desc">Opened and closed each week, from weekly re-runs of the rules engine.</div>
           <Legend items={[{ label: 'Opened', color: 'var(--series-2)', line: true }, { label: 'Closed', color: 'var(--series-1)', line: true }]} />
           <LineChart x={flow.map((f) => f.d)} xFormat={fmtDate} yFormat={fmtInt} height={210} endLabels={false}
             series={[{ name: 'Opened', color: 'var(--series-2)', values: flow.map((f) => f.opened) }, { name: 'Closed', color: 'var(--series-1)', values: flow.map((f) => f.closed) }]} />
@@ -108,7 +108,7 @@ export default function Exceptions({ F, exc, byId, meta, snaps, openPatient }) {
 
       <div className="card">
         <div className="toolbar">
-          <h3 style={{ marginRight: 'auto' }}>Exception worklist <span className="muted" style={{ fontWeight: 400 }}>· {fmtInt(rows.length)} open</span></h3>
+          <h3 style={{ marginRight: 'auto' }}>Exception worklist <span className="muted" style={{ fontWeight: 400 }}>({fmtInt(rows.length)} open)</span></h3>
           <select className="search" style={{ width: 'auto' }} value={type} onChange={(e) => setType(e.target.value)}>
             <option value="">All exception types</option>{EXC_ORDER.map((t) => <option key={t} value={t}>{labels[t]}</option>)}
           </select>
@@ -149,7 +149,7 @@ export default function Exceptions({ F, exc, byId, meta, snaps, openPatient }) {
             </tbody>
           </table>
         </div>
-        {rows.length > 300 && <div className="muted small" style={{ marginTop: 6 }}>Showing first 300 — export for the full list.</div>}
+        {rows.length > 300 && <div className="muted small" style={{ marginTop: 6 }}>Showing the first 300. Export for the full list.</div>}
       </div>
     </div>
   )

@@ -77,10 +77,9 @@ export function Legend({ items }) {
 
 // ---------- horizontal bars ----------
 // rows: [{label, value, color, display, tip}] ; ref: {value, label}
-export function HBars({ rows, max, format = (v) => v, refLine, labelWidth = 150, barH = 18, gap = 12, onClick }) {
+export function HBars({ rows, max, format = (v) => v, refLine, labelWidth = 150, barH = 18, gap = 12, onClick, valueW = 64 }) {
   const [ref, w] = useWidth()
   const tip = useTip()
-  const valueW = 64
   const plotW = Math.max(60, w - labelWidth - valueW)
   const mx = max ?? Math.max(1e-9, ...rows.map((r) => r.value || 0), refLine?.value || 0)
   const h = rows.length * (barH + gap) + (refLine ? 18 : 4)

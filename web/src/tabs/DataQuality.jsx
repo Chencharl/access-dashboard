@@ -7,7 +7,7 @@ const STEPS = [
   ['Source extracts', 'eClinicalWorks registry, cellular BP cuffs, scales, reference labs / HIE, PROM app, CMS eligibility & BCDA claims'],
   ['Clean & standardize', 'IDs, 3 date formats, site/track names, lb↔kg, mmol/L→mg/dL, de-duplication, BP readings → occasions'],
   ['CMS validity checks', 'device-only BP averaged over ≥3 readings, 15-day / lab validity windows, no patient-reported labs, quantitative uACR'],
-  ['Rules engine', 'baseline / quarterly / end-of-period windows, targets per track, OAR, exceptions — re-runnable for any date'],
+  ['Rules engine', 'baseline / quarterly / end-of-period windows, targets per track, OAR and exceptions, re-runnable for any past date'],
   ['Outputs', 'SQL worklists (CSV for Excel), FHIR Observation payloads, this dashboard'],
 ]
 
@@ -29,6 +29,8 @@ export default function DataQuality({ F, subs, meta }) {
     return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: `${k} · ${meta.reject_reasons[k]}`, value: v, color: 'var(--serious)' }))
   }, [S, meta])
   const nRej = S.filter((x) => !x.ok).length
+  const rateOf = (arr) => (arr.length >= 50 ? arr.filter((x) => !x.ok).length / arr.length : null)
+  const rEarly = rateOf(S.filter((x) => x.s < '2026-10-01')), rLate = rateOf(S.filter((x) => x.s >= '2026-10-01'))
 
   const example = useMemo(() => {
     if (!series) return null
@@ -42,11 +44,11 @@ export default function DataQuality({ F, subs, meta }) {
   const dq = meta.dq_log
   return (
     <div className="grid">
-      <TabLead title={`${fmtPct(nRej / (S.length || 1))} of submissions to CMS were rejected, and most could be caught before sending`}
-        sub={`${fmtInt(S.length)} measure submissions in ${weekly.keys.length} weekly batches. The checks below run on every batch before it leaves.`} />
+      <TabLead title={rEarly != null && rLate != null ? `Rejections went from ${fmtPct(rEarly)} to ${fmtPct(rLate)} once quarterly reporting began` : `${fmtPct(nRej / (S.length || 1))} of submissions were rejected`}
+        sub={`${fmtInt(S.length)} measure submissions in ${weekly.keys.length} weekly batches, ${fmtPct(nRej / (S.length || 1))} rejected overall. Most reasons below can be caught before a batch is sent.`} />
       <div className="card">
         <h3>Pipeline</h3>
-        <div className="desc">Every number on this dashboard comes out of a reproducible R pipeline. Each fix and flag is logged (table below).</div>
+        <div className="desc">Raw extracts go in, CMS-ready submissions come out. Every step is code and can be re-run.</div>
         <div className="steps">
           {STEPS.map(([t, d], i) => (
             <div key={t} style={{ border: '1px solid var(--border)', borderRadius: 8, padding: '10px 12px', background: i === 2 ? 'var(--accent-wash)' : 'var(--surface-2)' }}>
@@ -66,7 +68,7 @@ export default function DataQuality({ F, subs, meta }) {
 
       <div className="card">
         <h3>Data-quality log</h3>
-        <div className="desc">Rules applied between source systems and the reported numbers (whole dataset, not filtered)</div>
+        <div className="desc">Each rule, how many rows it checked and how many it changed. Whole dataset; filters do not apply.</div>
         <div className="table-wrap">
           <table className="t">
             <thead><tr><th>Source</th><th>Step</th><th>Rule</th><th className="num">Checked</th><th className="num">Affected</th><th>Share</th><th>Action</th></tr></thead>
@@ -93,21 +95,21 @@ export default function DataQuality({ F, subs, meta }) {
       <div className="grid g2">
         <div className="card">
           <h3>CMS submissions per weekly FHIR batch</h3>
-          <div className="desc">{fmtInt(S.length)} measure submissions to the Data Reporting API · {fmtPct(nRej / (S.length || 1), 1)} rejected</div>
+          <div className="desc">{fmtInt(S.length)} measure submissions to the CMS Data Reporting API. {fmtPct(nRej / (S.length || 1), 1)} rejected.</div>
           <Legend items={[{ label: 'Accepted', color: 'var(--series-1)' }, { label: 'Rejected', color: 'var(--critical)' }]} />
           <Columns cats={weekly.keys} catFormat={fmtDate} height={220} format={fmtInt} maxBarW={16}
             series={[{ name: 'Accepted', color: 'var(--series-1)', values: weekly.ok }, { name: 'Rejected', color: 'var(--critical)', values: weekly.rej }]} />
         </div>
         <div className="card">
           <h3>Why submissions were rejected</h3>
-          <div className="desc">Every one of these can be caught before the file leaves the building — that is exactly what the step-3 validity checks look for.</div>
+          <div className="desc">Each of these can be caught before a batch is sent. Step 3 of the pipeline checks for them.</div>
           <HBars rows={reasons} labelWidth={300} barH={14} gap={10} format={fmtInt} />
         </div>
       </div>
 
       <div className="grid g2">
         <div className="card">
-          <h3>FHIR R4 Observation — example payload</h3>
+          <h3>Example FHIR R4 Observation</h3>
           <div className="desc">
             {example ? <>Accepted {example.sub.t === 'q' ? 'quarterly' : 'baseline'} BP for {example.a.pid}, built from the cleaned occasion. </> : 'Loading… '}
             Illustrative structure; the production profile follows the CMS ACCESS Data Reporting API Implementation Guide.
@@ -120,7 +122,7 @@ export default function DataQuality({ F, subs, meta }) {
             <li><b>Blood pressure</b>: validated upper-arm cuff with timestamped device transmission, <b>no manual entry</b>, average of <b>≥ 3 readings</b>.</li>
             <li><b>Freshness</b>: BP, weight/BMI and PROMs collected ≤ 15 days before submission.</li>
             <li><b>Labs</b>: from an accredited lab, CLIA-compliant POC device or HIE, never patient-reported. HbA1c/LDL valid 1 year (2 years when not the qualifying condition); eGFR/uACR 1 year.</li>
-            <li><b>uACR</b>: quantitative only — dipstick, uPCR and total protein are rejected.</li>
+            <li><b>uACR</b>: quantitative only. Dipstick, uPCR and total protein are rejected.</li>
             <li><b>PROMs</b>: complete instrument; use the same instrument for a patient across the whole period.</li>
             <li><b>Windows</b>: baseline ≤ day 60 · quarterly 70–110 days after the prior accepted submission · end-of-period ≤ day 425.</li>
           </ul>
