@@ -26,12 +26,7 @@ std_id <- function(x) {
 std_date <- function(x) as.Date(parse_date_time(x, orders = c("Ymd", "mdY", "dbY"), quiet = TRUE))
 key <- function(x) toupper(gsub("[^A-Za-z]", "", x))
 
-sites <- tibble::tribble(
-  ~site_id, ~site_name, ~state,
-  "S01", "Brooklyn - Flatbush", "NY", "S02", "Brooklyn - Bay Ridge", "NY",
-  "S03", "Manhattan - Midtown", "NY", "S04", "Queens - Astoria", "NY",
-  "S05", "Bronx - Fordham", "NY", "S06", "Staten Island - New Dorp", "NY",
-  "S07", "Florida - Kendall", "FL", "S08", "Florida - Ocala", "FL") %>% mutate(k = key(site_name))
+sites <- read_csv(file.path(RAW, "site_master.csv"), show_col_types = FALSE) %>% mutate(k = key(site_name))
 track_map <- c(ECKM = "eCKM", EARLYCKM = "eCKM", CKM = "CKM", CARDIOKIDNEYMETABOLIC = "CKM",
                BH = "BH", BEHAVIORALHEALTH = "BH", MSK = "MSK", MUSCULOSKELETAL = "MSK")
 
@@ -54,6 +49,11 @@ reg <- reg %>% mutate(sex = substr(toupper(sex), 1, 1))
 dup_n <- sum(duplicated(reg$alignment_id))
 reg <- reg %>% distinct(alignment_id, .keep_all = TRUE)
 log_dq("EHR registry", "De-duplicate", "Duplicate alignment rows removed", n0, dup_n, "Removed")
+n1 <- nrow(reg)
+reg <- reg %>% mutate(track_std = coalesce(track_std, track)) %>% arrange(pid, track_std, align_date)
+xsite_n <- sum(duplicated(reg[, c("pid", "track_std")]))
+reg <- reg %>% distinct(pid, track_std, .keep_all = TRUE)
+log_dq("EHR registry", "De-duplicate", "Same beneficiary registered at two centers (kept first center)", n1, xsite_n, "Merged")
 
 has <- function(codes, pat) grepl(pat, codes)
 alignments <- reg %>% transmute(

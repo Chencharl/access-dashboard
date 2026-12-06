@@ -46,8 +46,17 @@ export default function App() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    Promise.all(['alignments.json', 'exceptions.json', 'snapshots.json', 'submissions.json', 'meta.json'].map(getJSON))
-      .then(([A, exc, snaps, subs, meta]) => setData({ A, exc, snaps, subs, meta }))
+    // local/site_names.json exists only on a private machine (gitignored): it maps site_id to real center names
+    const local = fetch(`${import.meta.env.BASE_URL}local/site_names.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    Promise.all([...['alignments.json', 'exceptions.json', 'snapshots.json', 'submissions.json', 'meta.json'].map(getJSON), local])
+      .then(([A, exc, snaps, subs, meta, loc]) => {
+        if (loc && loc.sites) {
+          A.forEach((a) => { if (loc.sites[a.site_id]) a.site_name = loc.sites[a.site_id] })
+          meta.sites.forEach((x) => { if (loc.sites[x.site_id]) x.site_name = loc.sites[x.site_id] })
+          meta.org = loc.org
+        }
+        setData({ A, exc, snaps, subs, meta })
+      })
       .catch((e) => setErr(String(e)))
   }, [])
   useEffect(() => { if (location.hash.slice(1) !== tab) location.hash = tab; window.scrollTo(0, 0) }, [tab])
@@ -81,8 +90,8 @@ export default function App() {
       <div className="app">
         <header className="top">
           <div className="brand">
-            <b>ACCESS operations</b>
-            <span>Synthetic demo data, as of {fmtDate(data.meta.asof, true)}</span>
+            <b>{data.meta.org ? `${data.meta.org} ACCESS operations` : 'ACCESS operations'}</b>
+            <span>{data.meta.org ? 'Simulated data for a private demo' : 'Synthetic demo data'}, as of {fmtDate(data.meta.asof, true)}</span>
           </div>
           <nav className="tabs" role="tablist">
             {TABS.map((t) => (

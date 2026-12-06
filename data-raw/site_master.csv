@@ -1,0 +1,21 @@
+site_id,site_name,state,county,region,archetype,mac,hie
+S01,Manhattan A,NY,New York,Manhattan,"Residential, older",JK (NGS),Healthix
+S02,Manhattan B,NY,New York,Manhattan,"Residential, older",JK (NGS),Healthix
+S03,Manhattan C,NY,New York,Manhattan,Commuter,JK (NGS),Healthix
+S04,Manhattan D,NY,New York,Manhattan,Commuter,JK (NGS),Healthix
+S05,Manhattan E,NY,New York,Manhattan,Commuter,JK (NGS),Healthix
+S06,Manhattan F,NY,New York,Manhattan,Commuter,JK (NGS),Healthix
+S07,Manhattan G,NY,New York,Upper Manhattan,"High-need, multilingual",JK (NGS),Healthix
+S08,Manhattan H,NY,New York,Upper Manhattan,"High-need, multilingual",JK (NGS),Healthix
+S09,Brooklyn A,NY,Kings,Brooklyn,Outer borough,JK (NGS),Healthix
+S10,Brooklyn B,NY,Kings,Brooklyn,Outer borough,JK (NGS),Healthix
+S11,Queens A,NY,Queens,Queens,Outer borough,JK (NGS),Healthix
+S12,Queens B,NY,Queens,Queens,"High-need, multilingual",JK (NGS),Healthix
+S13,Hudson Valley,NY,Rockland,NY State,Suburban / upstate,JK (NGS),HealthlinkNY
+S14,Capital Region,NY,Albany,NY State,Suburban / upstate,JK (NGS),Hixny
+S15,New Jersey A,NJ,Union,New Jersey,New Jersey,JL (Novitas),NJHIN
+S16,New Jersey B,NJ,Essex,New Jersey,New Jersey,JL (Novitas),NJHIN
+S17,New Jersey C,NJ,Passaic,New Jersey,"High-need, multilingual",JL (Novitas),NJHIN
+S18,New Jersey D,NJ,Atlantic,New Jersey,Distant from hub,JL (Novitas),NJHIN
+S19,South Florida A,FL,Miami-Dade,Florida,"Florida, high MA",JN (First Coast),Florida HIE
+S20,South Florida B,FL,Miami-Dade,Florida,"Florida, high MA",JN (First Coast),Florida HIE

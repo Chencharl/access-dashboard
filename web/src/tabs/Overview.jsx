@@ -63,8 +63,11 @@ export default function Overview({ F, exc, snaps, subs, meta, setTab }) {
     return { ...x, was: iPre >= 0 && h[iPre].assess >= 20 ? h[iPre].cur : null }
   }).sort((a, b) => a.s.cur - b.s.cur)
   const below = sites.filter((x) => x.s.cur < rules.oat)
+  const smallList = groupSummaries(F, 'site_name').filter((x) => x.s.assess < SMALL_N)
   const windows30 = exc.filter((e) => e.type === 'Q_OPEN' && e.days_left != null && e.days_left <= 30).length
 
+  const nCenters = new Set(F.map((a) => a.site_id)).size
+  const states = [...new Set(F.map((a) => a.state))].sort().join(', ').replace(/, ([^,]*)$/, ' and $1')
   const headline = above
     ? `On track to collect the full ${fmtMoney(mo.medicare)} ACCESS payment this year`
     : `${fmtMoney(mo.reduction)} of this year's ACCESS payment is at risk`
@@ -76,7 +79,7 @@ export default function Overview({ F, exc, snaps, subs, meta, setTab }) {
     <div className="ov">
       <section className="hero2">
         <div className="hero2-text">
-          <p className="meta-line">Performance year 1, as of {fmtDate(meta.asof, true)}. Interim: no care period ends before Jul 2027.</p>
+          <p className="meta-line">Performance year 1, as of {fmtDate(meta.asof, true)}. {nCenters} centers in {states}. Interim: no care period ends before Jul 2027.</p>
           <h1>{headline}</h1>
           <p className="sub">
             If CMS scored today, {fmtPct(oar)} of assessable beneficiaries would meet every target. CMS pays in full at 50%.
@@ -178,14 +181,15 @@ export default function Overview({ F, exc, snaps, subs, meta, setTab }) {
 
       <section className="block">
         <div className="panel">
-          <h3>By site{preOk ? `, and the change since ${fmtDate(pre.date)}` : ''}</h3>
+          <h3>By center{preOk ? `, and the change since ${fmtDate(pre.date)}` : ''}</h3>
+          <p className="note" style={{ marginTop: -6, marginBottom: 10 }}>Centers with {SMALL_N}+ assessable beneficiaries. {smallList.length ? `${smallList.length} smaller centers are left out because one patient moves their rate by more than 3 points.` : ''}</p>
           <div className="table-wrap">
             <table className="t sites">
-              <thead><tr><th>Site</th><th className="num">Assessable</th><th>Interim OAR</th><th className="num">Care quality</th><th className="num">CMS can score</th><th className="num">Change</th></tr></thead>
+              <thead><tr><th>Center</th><th>State</th><th className="num">Assessable</th><th>Interim OAR</th><th className="num">Care quality</th><th className="num">CMS can score</th><th className="num">Change</th></tr></thead>
               <tbody>
                 {sites.map((x) => (
                   <tr key={x.key}>
-                    <td><b>{x.key}</b></td>
+                    <td><b>{x.key}</b></td><td>{x.rows[0].state}</td>
                     <td className="num">{fmtInt(x.s.assess)}</td>
                     <td style={{ whiteSpace: 'nowrap' }}><div className="minibar"><div className="p" style={{ width: pct(x.s.cur), background: x.s.cur >= rules.oat ? 'var(--cash-1)' : 'var(--risk)' }} /><i style={{ left: '50%' }} /></div><b className="tnum">{fmtPct(x.s.cur)}</b> <span className="muted small">{fmtNN(x.s.on, x.s.assess)}</span></td>
                     <td className="num">{fmtPct(x.s.cAll)}</td>

@@ -111,7 +111,10 @@ meta <- list(
   dq_log = read_csv(file.path(CLEAN, "dq_log.csv"), show_col_types = FALSE),
   raw_files = raw_counts,
   sql = list(worklist = sql_worklist, coach = sql_coach),
-  coach_scoreboard_sql_result = coach_sb
+  coach_scoreboard_sql_result = coach_sb,
+  sites = read_csv("data-raw/site_master.csv", show_col_types = FALSE) %>%
+    left_join(read_csv("data-raw/site_enrollment_funnel.csv", show_col_types = FALSE), by = "site_id"),
+  assumptions = read_csv("data-raw/simulation_assumptions.csv", show_col_types = FALSE)
 )
 
 wj <- function(x, f) write_json(x, file.path(WEB, f), auto_unbox = TRUE, na = "null", null = "null", digits = NA, dataframe = "rows")

@@ -235,7 +235,7 @@ table.ws { font-size: 14px; }
 table.ws td { vertical-align: top; padding: 11px 10px; line-height: 1.45; }
 table.ws td:first-child { white-space: nowrap; }
 table.ws td.num { white-space: nowrap; }
-table.ws tr.total td { border-top: 2px solid var(--text-primary); border-bottom: 0; }
+table.t tr.total td { border-top: 2px solid var(--text-primary); border-bottom: 0; }
 .paybar { margin-top: 26px; }
 .paybar-head { font-family: var(--display); font-size: 18px; font-weight: 500; margin-bottom: 10px; }
 .mbar.thin { height: 22px; }

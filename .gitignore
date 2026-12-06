@@ -4,3 +4,6 @@ web/dist/
 .Rhistory
 .RData
 .vercel
+
+# private demo: real center names, never deployed
+web/public/local/

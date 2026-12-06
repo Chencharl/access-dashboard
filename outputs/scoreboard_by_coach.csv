@@ -1,11 +1,13 @@
 coach,site,aligned,assessable,on_track,attainment_rate,data_problems,baseline_on_time_rate,open_exceptions
-J. Brooks,Florida - Ocala,200,104,47,0.452,24,0.902,121
-G. Duarte,Bronx - Fordham,239,111,52,0.468,21,0.853,153
-C. Nguyen,Brooklyn - Bay Ridge,212,118,61,0.517,22,0.949,112
-A. Rivera,Brooklyn - Flatbush,139,83,45,0.542,13,0.931,70
-I. Fernandez,Florida - Kendall,196,91,52,0.571,11,0.902,93
-E. Mensah,Manhattan - Midtown,165,82,48,0.585,16,0.961,73
-F. Kowalski,Queens - Astoria,228,111,69,0.622,16,0.942,96
-H. Sullivan,Staten Island - New Dorp,135,76,48,0.632,6,0.959,65
-B. Thompson,Brooklyn - Flatbush,122,74,47,0.635,10,0.92,55
-D. Goldberg,Manhattan - Midtown,133,62,41,0.661,6,0.911,51
+K. Alvarez,South Florida A,174,91,39,0.429,19,0.905,120
+D. Goldberg,Manhattan G,105,59,27,0.458,9,0.905,66
+L. Park,Brooklyn B,156,97,46,0.474,10,0.944,89
+C. Nguyen,Manhattan C,143,74,37,0.5,13,0.917,75
+E. Mensah,Manhattan G,185,104,56,0.538,24,0.879,103
+J. Brooks,New Jersey C,173,87,47,0.54,18,0.918,92
+G. Duarte,Queens A,119,67,38,0.567,11,0.901,65
+H. Sullivan,Capital Region,148,82,50,0.61,14,0.9,70
+B. Thompson,Manhattan A,166,102,67,0.657,15,0.954,81
+I. Fernandez,New Jersey A,171,101,67,0.663,11,0.932,76
+F. Kowalski,Brooklyn A,116,60,40,0.667,6,0.955,46
+A. Rivera,Manhattan A,129,74,53,0.716,6,0.919,54

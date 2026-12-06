@@ -32,47 +32,73 @@ rint  <- function(n, lo, hi) floor(runif(n, lo, hi + 1))          # integer unif
 traj  <- function(v0, eff, tau, t) v0 - eff * (1 - exp(-pmax(t, 0) / tau))
 
 # ---- reference tables --------------------------------------------------------
+# 20 urgent-care centers in 3 states, grouped into 7 types. Names are generic on purpose;
+# a local-only override file can map site_id to real center names for a private demo.
+#   w      share of ACCESS alignments (Medicare FFS volume)        [assumption]
+#   q      operational reach: device logistics, distance from hub  [assumption]
+#   dual_p share dual-eligible (Medicare + Medicaid)               [assumption]
+#   lang_p share needing non-English PROMs                         [assumption]
+#   subst_p share with substitute services billed elsewhere        [assumption]
+#   ma     Medicare Advantage + other plan share, state level      [KFF, 2024]
 sites <- tibble::tribble(
-  ~site_id, ~site_name,                 ~state, ~q,   ~rural_p, ~kg_p, ~w,
-  "S01",    "Brooklyn - Flatbush",      "NY",   0.97, 0.00,     0.04,  0.16,
-  "S02",    "Brooklyn - Bay Ridge",     "NY",   0.95, 0.00,     0.04,  0.12,
-  "S03",    "Manhattan - Midtown",      "NY",   0.96, 0.00,     0.06,  0.15,
-  "S04",    "Queens - Astoria",         "NY",   0.93, 0.00,     0.10,  0.13,
-  "S05",    "Bronx - Fordham",          "NY",   0.64, 0.00,     0.08,  0.14,
-  "S06",    "Staten Island - New Dorp", "NY",   0.94, 0.00,     0.04,  0.08,
-  "S07",    "Florida - Kendall",        "FL",   0.93, 0.06,     0.03,  0.12,
-  "S08",    "Florida - Ocala",          "FL",   0.76, 0.55,     0.25,  0.10
-)
+  ~site_id, ~site_name,        ~state, ~county,      ~region,          ~archetype,                 ~w,    ~q,   ~dual_p, ~lang_p, ~subst_p, ~kg_p,
+  "S01",    "Manhattan A",     "NY",   "New York",   "Manhattan",      "Residential, older",       .085,  .97,  .12,     .05,     .03,      .04,
+  "S02",    "Manhattan B",     "NY",   "New York",   "Manhattan",      "Residential, older",       .085,  .97,  .10,     .05,     .03,      .04,
+  "S03",    "Manhattan C",     "NY",   "New York",   "Manhattan",      "Commuter",                 .025,  .95,  .10,     .05,     .03,      .04,
+  "S04",    "Manhattan D",     "NY",   "New York",   "Manhattan",      "Commuter",                 .022,  .95,  .08,     .05,     .03,      .04,
+  "S05",    "Manhattan E",     "NY",   "New York",   "Manhattan",      "Commuter",                 .025,  .95,  .10,     .06,     .03,      .04,
+  "S06",    "Manhattan F",     "NY",   "New York",   "Manhattan",      "Commuter",                 .025,  .95,  .12,     .08,     .03,      .04,
+  "S07",    "Manhattan G",     "NY",   "New York",   "Upper Manhattan","High-need, multilingual",  .060,  .80,  .45,     .35,     .03,      .05,
+  "S08",    "Manhattan H",     "NY",   "New York",   "Upper Manhattan","High-need, multilingual",  .060,  .82,  .42,     .35,     .03,      .05,
+  "S09",    "Brooklyn A",      "NY",   "Kings",      "Brooklyn",       "Outer borough",            .050,  .96,  .12,     .05,     .03,      .04,
+  "S10",    "Brooklyn B",      "NY",   "Kings",      "Brooklyn",       "Outer borough",            .045,  .93,  .25,     .08,     .03,      .04,
+  "S11",    "Queens A",        "NY",   "Queens",     "Queens",         "Outer borough",            .055,  .95,  .20,     .15,     .03,      .06,
+  "S12",    "Queens B",        "NY",   "Queens",     "Queens",         "High-need, multilingual",  .070,  .84,  .40,     .25,     .03,      .05,
+  "S13",    "Hudson Valley",   "NY",   "Rockland",   "NY State",       "Suburban / upstate",       .060,  .92,  .25,     .15,     .03,      .04,
+  "S14",    "Capital Region",  "NY",   "Albany",     "NY State",       "Suburban / upstate",       .055,  .88,  .08,     .02,     .03,      .03,
+  "S15",    "New Jersey A",    "NJ",   "Union",      "New Jersey",     "New Jersey",               .045,  .93,  .18,     .12,     .04,      .03,
+  "S16",    "New Jersey B",    "NJ",   "Essex",      "New Jersey",     "New Jersey",               .050,  .95,  .08,     .05,     .04,      .03,
+  "S17",    "New Jersey C",    "NJ",   "Passaic",    "New Jersey",     "High-need, multilingual",  .055,  .82,  .40,     .40,     .04,      .05,
+  "S18",    "New Jersey D",    "NJ",   "Atlantic",   "New Jersey",     "Distant from hub",         .050,  .86,  .12,     .05,     .04,      .03,
+  "S19",    "South Florida A", "FL",   "Miami-Dade", "Florida",        "Florida, high MA",         .045,  .86,  .15,     .30,     .10,      .03,
+  "S20",    "South Florida B", "FL",   "Miami-Dade", "Florida",        "Florida, high MA",         .040,  .84,  .25,     .35,     .10,      .03
+) %>% mutate(rural_p = 0,
+             mac = recode(state, NY = "JK (NGS)", NJ = "JL (Novitas)", FL = "JN (First Coast)"),
+             hie = case_when(county == "Albany" ~ "Hixny", county == "Rockland" ~ "HealthlinkNY",
+                             state == "NY" ~ "Healthix", state == "NJ" ~ "NJHIN", TRUE ~ "Florida HIE"),
+             ma  = recode(state, NY = .522, NJ = .403, FL = .562))
+
+# central care-coach team: each coach covers one or more centers
 coaches <- tibble::tribble(
-  ~coach_id, ~coach_name,     ~site_id, ~cq,
-  "C01",     "A. Rivera",     "S01",    0.98,
-  "C02",     "B. Thompson",   "S01",    0.95,
-  "C03",     "C. Nguyen",     "S02",    0.97,
-  "C04",     "D. Goldberg",   "S03",    0.97,
-  "C05",     "E. Mensah",     "S03",    0.93,
-  "C06",     "F. Kowalski",   "S04",    0.95,
-  "C07",     "G. Duarte",     "S05",    0.80,
-  "C08",     "H. Sullivan",   "S06",    0.96,
-  "C09",     "I. Fernandez",  "S07",    0.95,
-  "C10",     "J. Brooks",     "S08",    0.90
+  ~coach_id, ~coach_name,    ~sites,                    ~cq,
+  "C01",     "A. Rivera",    "S01,S02",                 .98,
+  "C02",     "B. Thompson",  "S01,S02,S03",             .96,
+  "C03",     "C. Nguyen",    "S03,S04,S05,S06",         .96,
+  "C04",     "D. Goldberg",  "S07,S08",                 .95,
+  "C05",     "E. Mensah",    "S07,S08,S12",             .93,
+  "C06",     "F. Kowalski",  "S09,S10",                 .97,
+  "C07",     "G. Duarte",    "S11,S12",                 .92,
+  "C08",     "H. Sullivan",  "S13,S14",                 .94,
+  "C09",     "I. Fernandez", "S15,S16",                 .96,
+  "C10",     "J. Brooks",    "S17,S18",                 .88,
+  "C11",     "K. Alvarez",   "S19,S20",                 .93,
+  "C12",     "L. Park",      "S10,S11,S13",             .95
 )
-panels <- tibble::tribble(
-  ~site_id, ~panel,
-  "S01", "Dr. Okafor",   "S02", "Dr. Okafor",
-  "S03", "Dr. Lindqvist",
-  "S04", "Dr. Ramos",    "S06", "Dr. Ramos",
-  "S05", "Dr. Haddad",
-  "S07", "Dr. Moreau",
-  "S08", "Dr. Nakamura"
-)
+coach_sites <- coaches %>% separate_rows(sites, sep = ",") %>% rename(site_id = sites)
+# clinician panels follow state licensure
+panels <- tibble(site_id = sites$site_id,
+                 panel = case_when(sites$region == "Manhattan" ~ "Dr. Lindqvist", sites$region == "Upper Manhattan" ~ "Dr. Ramos",
+                                   sites$region == "Brooklyn" ~ "Dr. Okafor", sites$region == "Queens" ~ "Dr. Haddad",
+                                   sites$region == "NY State" ~ "Dr. Moreau", sites$state == "NJ" ~ "Dr. Nakamura (NJ)",
+                                   TRUE ~ "Dr. Castillo (FL)"))
 
 # ---- patients ----------------------------------------------------------------
 N <- 1650
 pts <- tibble(pid = sprintf("P%05d", sample(10001:99999, N)),
               site_id = sample(sites$site_id, N, TRUE, sites$w)) %>%
-  left_join(sites, by = "site_id") %>%
+  left_join(select(sites, site_id, site_name, state, q, rural_p, kg_p, dual_p, lang_p, subst_p), by = "site_id") %>%
   mutate(coach_id = map_chr(site_id, function(s) {
-    cs <- coaches$coach_id[coaches$site_id == s]
+    cs <- coach_sites$coach_id[coach_sites$site_id == s]
     if (length(cs) == 1) cs else sample(cs, 1)
   })) %>%
   left_join(select(coaches, coach_id, coach_name, cq), by = "coach_id") %>%
@@ -82,10 +108,11 @@ pts <- tibble(pid = sprintf("P%05d", sample(10001:99999, N)),
     sex       = ifelse(runif(N) < 0.56, "F", "M"),
     race_eth  = sample(c("White NH", "Black NH", "Hispanic", "Asian", "Other/Unknown"), N, TRUE,
                        c(.38, .24, .26, .09, .03)),
-    dual      = runif(N) < 0.22,
+    dual      = runif(N) < dual_p,
+    lang      = runif(N) < lang_p,                                   # needs non-English PROMs
     rural     = runif(N) < rural_p,
     height_in = round(ifelse(sex == "F", rnorm(N, 63.5, 2.6), rnorm(N, 69, 2.8)), 1),
-    e         = clamp(rbeta(N, 5, 1.8) * q * cq, 0.12, 1),          # engagement
+    e         = clamp(rbeta(N, 5, 1.8) * q * cq * (1 - .06 * dual) * (1 - .05 * lang), 0.12, 1),   # engagement
     qq        = q * cq,                                              # operational quality
     ltfu      = runif(N) < (0.015 + 0.09 * (1 - e)),
     dropout_day = ifelse(ltfu, rint(N, 25, 140), NA_integer_)
@@ -264,7 +291,7 @@ for (i in seq_len(nrow(A))) {
     }
   }
 }
-occ  <- bind_rows(occ)  %>% left_join(select(A, aid, align_date, qq), by = "aid") %>% mutate(date = align_date + day,
+occ  <- bind_rows(occ)  %>% left_join(select(A, aid, align_date, qq), by = "aid") %>% left_join(select(pts, pid, lang), by = "pid") %>% mutate(date = align_date + day,
   post = date >= OPS)
 labs <- bind_rows(labs) %>% left_join(select(A, aid, align_date), by = "aid") %>% mutate(date = align_date + day)
 
@@ -275,7 +302,7 @@ occ <- occ %>% mutate(
                           sample(3:6, n(), TRUE, c(.75, .12, .08, .05))), NA),
   bp_src  = ifelse(measure == "BP", ifelse(runif(n()) < (.02 + .20 * (1 - qq)) * ifelse(post, .4, 1), "manual_entry", "cellular_cuff"), NA),
   n_read  = ifelse(bp_src %in% "manual_entry", 1L, n_read),
-  prom_incomplete = measure %in% c("PHQ9", "GAD7") & runif(n()) < (.03 + .10 * (1 - qq)) * ifelse(post, .25, 1),   # app requires every item after launch
+  prom_incomplete = measure %in% c("PHQ9", "GAD7") & runif(n()) < (.03 + .10 * (1 - qq) + .10 * lang) * ifelse(post, .25, 1),   # translated app requires every item after launch
   sim_reason = case_when(
     bp_src %in% "manual_entry" ~ "R01",
     measure == "BP" & n_read < 3 ~ "R02",
@@ -415,6 +442,7 @@ subs <- bind_rows(subs) %>% arrange(submitted_on) %>%
 # =============================================================================
 # Write raw extracts with realistic mess
 # =============================================================================
+std_d <- function(x) as.Date(lubridate::parse_date_time(x, orders = c("Ymd", "mdY", "dbY"), quiet = TRUE))
 mess_id <- function(x) {
   u <- runif(length(x))
   case_when(u < .70 ~ x, u < .80 ~ tolower(x), u < .88 ~ paste0(" ", x, " "),
@@ -450,7 +478,12 @@ registry <- al %>% left_join(pts, by = "pid") %>% left_join(dx, by = "pid") %>%
             height_in, site = site_variants(site_name), care_coach = coach_name, clinician_panel = panel,
             track = pick_variant(track), period_type = period, alignment_date = mess_date(align_date), dx_codes)
 dups <- registry[sample(nrow(registry), round(.025 * nrow(registry))), ] %>% mutate(patient_id = mess_id(sub("^ *[Pp]-?", "P", trimws(patient_id))))
-registry <- bind_rows(registry, dups) %>% slice_sample(prop = 1)
+xsite <- registry %>% filter(!duplicated(sub("^ *[Pp]-?", "", trimws(toupper(patient_id))))) %>%
+  slice_sample(prop = .035) %>%
+  mutate(alignment_id = sprintf("A9%04d", row_number()),
+         site = map_chr(site, function(x) sample(setdiff(sites$site_name, x), 1)),
+         alignment_date = mess_date(std_d(alignment_date) + rint(n(), 3, 40)))
+registry <- bind_rows(registry, dups, xsite) %>% slice_sample(prop = 1)
 write_csv(registry, file.path(OUT, "ehr_registry_export.csv"))
 
 # eligibility / roster checks (CMS eligibility API responses)
@@ -539,7 +572,7 @@ sub_codes <- list(eCKM = c("99454", "Remote physiologic monitoring device supply
                   CKM  = c("99454", "Remote physiologic monitoring device supply (illustrative)"),
                   BH   = c("90791", "Psychiatric diagnostic evaluation"),
                   MSK  = c("97161", "Physical therapy evaluation, low complexity"))
-bcda <- A %>% filter(runif(n()) < .045) %>%
+bcda <- A %>% left_join(select(pts, pid, subst_p), by = "pid") %>% filter(runif(n()) < subst_p) %>%
   mutate(claim_date = align_date + floor(runif(n()) * as.integer(TODAY - align_date))) %>%
   transmute(patient_id = pid, alignment_id = aid, claim_date = format(claim_date),
             hcpcs = map_chr(track, ~ sub_codes[[.x]][1]), description = map_chr(track, ~ sub_codes[[.x]][2]),
@@ -548,3 +581,45 @@ write_csv(bcda, file.path(OUT, "bcda_substitute_claims.csv"))
 
 cat(sprintf("Simulated %d patients, %d alignments, %d BP readings, %d labs, %d PROMs, %d submissions\n",
             N, nrow(A), nrow(bp_raw), nrow(lab_raw), nrow(prom_raw), nrow(subs)))
+
+# =============================================================================
+# Site master, enrollment funnel by center, and the simulation assumptions
+# =============================================================================
+write_csv(select(sites, site_id, site_name, state, county, region, archetype, mac, hie), file.path(OUT, "site_master.csv"))
+
+# funnel: Medicare patients seen -> Original Medicare -> qualifying condition -> offered -> enrolled
+enrolled <- pts %>% count(site_id, name = "enrolled")
+funnel <- sites %>% select(site_id, ma, q) %>% left_join(enrolled, by = "site_id") %>%
+  mutate(enrolled = coalesce(enrolled, 0L),
+         accept = clamp(rnorm(n(), .62, .04), .5, .75),
+         offer  = clamp(.45 + .4 * q + rnorm(n(), 0, .03), .5, .9),
+         qual   = clamp(rnorm(n(), .55, .03), .45, .65),
+         offered = round(enrolled / accept),
+         qualifying = round(offered / offer),
+         original_medicare = round(qualifying / qual),
+         medicare_seen = round(original_medicare / (1 - ma))) %>%
+  select(site_id, medicare_seen, original_medicare, qualifying, offered, enrolled)
+write_csv(funnel, file.path(OUT, "site_enrollment_funnel.csv"))
+
+assumptions <- tibble::tribble(
+  ~area,          ~parameter,                                   ~value,                                    ~basis,
+  "Network",      "Centers",                                    "20 (14 NY, 4 NJ, 2 FL)",                  "Public center list, Dec 2026",
+  "Network",      "Medicare Advantage + other plan share",      "NY 52%, NJ 40%, FL 56%",                  "KFF State Health Facts, 2024",
+  "Network",      "Medicare billing contractor (MAC)",          "NY JK, NJ JL, FL JN",                     "CMS MAC jurisdictions",
+  "Enrollment",   "Beneficiaries / alignments",                 "1,650 / about 1,850",                     "Assumption: year-1 scale",
+  "Enrollment",   "Launch wave in July",                        "32% of beneficiaries",                    "Assumption: existing chronic patients moved in",
+  "Enrollment",   "Qualifying condition among Original Medicare","about 55%",                              "Assumption",
+  "Enrollment",   "Offered, accepted",                          "50–90% offered, about 62% accept",        "Assumption",
+  "Population",   "Dual-eligible share by center",              "8–45%",                                   "Assumption by center type",
+  "Population",   "Non-English questionnaire need",             "2–40%",                                   "Assumption by center type",
+  "Clinical",     "SBP drop at plateau",                        "16–28 mmHg, half-life about 30 days",     "Assumption, in range of RPM trials",
+  "Clinical",     "Weight loss at plateau",                     "4.5–10.5%",                               "Assumption",
+  "Clinical",     "PHQ-9 / GAD-7 improvement",                  "6–10 / 4.5–8.5 points",                   "Assumption, in range of collaborative care",
+  "Operations",   "Data operations launch",                     "Oct 1, 2026",                             "Scenario",
+  "Operations",   "Reading cadence before / after launch",      "7–36 days / 5–14 days",                   "Scenario",
+  "Operations",   "Dropout (no reading for 45+ days)",          "2–10% by engagement; 60% re-engaged",     "Scenario",
+  "Payment",      "Allowed amounts, withhold, adjustment",      "Per CMS ACCESS RFA and payment table",    "CMS",
+  "Payment",      "Substitute services billed elsewhere",       "3–4% NY/NJ, 10% FL",                      "Assumption"
+)
+write_csv(assumptions, file.path(OUT, "simulation_assumptions.csv"))
+

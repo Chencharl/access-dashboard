@@ -66,6 +66,22 @@ export default function DataQuality({ F, subs, meta }) {
         </div>
       </div>
 
+      {meta.assumptions && (
+        <div className="card">
+          <h3>Simulation assumptions and their basis</h3>
+          <div className="desc">Every input the simulated data rests on. Rows marked CMS, KFF or public come from published sources; the rest are assumptions to replace with real figures.</div>
+          <div className="table-wrap">
+            <table className="t">
+              <thead><tr><th>Area</th><th>Parameter</th><th>Value</th><th>Basis</th></tr></thead>
+              <tbody>{meta.assumptions.map((r, i) => (
+                <tr key={i}><td className="small">{r.area}</td><td>{r.parameter}</td><td>{r.value}</td>
+                  <td className="small"><span className={/Assumption|Scenario/.test(r.basis) ? 'muted' : 'pos-t'}>{r.basis}</span></td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
       <div className="card">
         <h3>Data-quality log</h3>
         <div className="desc">Each rule, how many rows it checked and how many it changed. Whole dataset; filters do not apply.</div>
