@@ -110,10 +110,10 @@ export default function Overview({ F, exc, snaps, meta, setTab }) {
               <span><b>{worst.key}</b> loses {fmtPct(worst.s.g)} of assessable patients to data problems (rest of network: {fmtPct(restLoss)}), including {worst.s.miss} missed
                 quarterly windows. This is a process fix (scheduling readings inside the window) before it is a clinical one.</span></li>
           )}
-          <li><span className="ico" style={{ background: 'var(--critical)' }}>3</span>
+          <li><span className="ico" style={{ background: 'var(--critical)' }}>{worst ? 3 : 2}</span>
             <span><b>{base14} baselines are due within 14 days.</b> A baseline that misses day 60 unaligns the patient and forfeits the whole year's OAP —
               {' '}{unal.length} alignments have already been lost this way ({fmtMoney(sum(unal, 'lost_unaligned'))}).</span></li>
-          <li><span className="ico" style={{ background: 'var(--warning)', color: '#0b0b0b' }}>4</span>
+          <li><span className="ico" style={{ background: 'var(--warning)', color: '#0b0b0b' }}>{worst ? 4 : 3}</span>
             <span><b>{staleAll} patients need a fresh reading before their quarterly submission</b> (CMS accepts BP, weight and PROMs only if collected within 15 days
               of submission){staleWT ? `; weight is involved in ${staleWT} of them — weigh at every BP check.` : '.'}</span></li>
         </ul>
