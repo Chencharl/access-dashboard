@@ -10,7 +10,7 @@ export const TRACK_NAME = {
 
 export const CAT = {
   ON: 'On track', OFF: 'Off track', GAP: 'Data gap', MISS: 'Missed window', LTFU: 'Lost to follow-up',
-  EARLY: 'Early (baseline only)', PEND: 'Baseline pending', UNAL: 'Unaligned (baseline missed)', EXCL: 'Excluded (eligibility)',
+  EARLY: 'Early (under 70 days)', PEND: 'Baseline pending', UNAL: 'Unaligned (baseline missed)', EXCL: 'Excluded (eligibility)',
 }
 export const CAT_ORDER = [CAT.ON, CAT.OFF, CAT.GAP, CAT.MISS, CAT.LTFU, CAT.EARLY, CAT.PEND, CAT.UNAL, CAT.EXCL]
 export const ASSESSABLE = [CAT.ON, CAT.OFF, CAT.GAP, CAT.MISS, CAT.LTFU]
@@ -20,7 +20,7 @@ export const CAT_STYLE = {
   [CAT.GAP]: { color: 'var(--warning)', icon: '?', dark: true, help: 'Missing, stale (>30 days) or invalid data on a required measure' },
   [CAT.MISS]: { color: 'var(--critical)', icon: '✕', dark: false, help: 'A quarterly window closed with no accepted submission: cannot count toward OAR this period' },
   [CAT.LTFU]: { color: 'var(--neutral-1)', icon: '…', dark: false, help: 'No measurement for 45+ days' },
-  [CAT.EARLY]: { color: 'var(--neutral-2)', icon: '·', dark: true, help: 'Fewer than 70 days in care, only baseline so far' },
+  [CAT.EARLY]: { color: 'var(--neutral-2)', icon: '·', dark: true, help: 'Fewer than 70 days in care, not yet assessable' },
   [CAT.PEND]: { color: 'var(--neutral-3)', icon: '○', dark: true, help: 'Inside the 60-day baseline window' },
   [CAT.UNAL]: { color: 'var(--critical-deep)', icon: '✕', dark: false, help: 'Baseline not accepted within 60 days: beneficiary unaligned, revenue lost' },
   [CAT.EXCL]: { color: 'var(--neutral-3)', icon: '–', dark: true, help: 'MA enrollment, hospice or moved out of area: excluded from OAR' },
@@ -66,23 +66,24 @@ export const sum = (arr, k) => arr.reduce((s, a) => s + (typeof k === 'function'
 export const countBy = (arr, f) => arr.reduce((m, a) => { const k = f(a); m[k] = (m[k] || 0) + 1; return m }, {})
 
 // ---------- attainment ----------
-// cur  = "OAR if every care period closed today" (on track / assessable)
-// cm   = clinical attainment among mature patients (>=120 days) who have current, valid data
-// g    = share of assessable patients lost to data problems (gap + missed window + LTFU)
-// proj = cm x (1 - g): what we expect at period end if clinical results hold and data losses persist
-// prior: network clinical rate; small groups are shrunk toward it (empirical-Bayes style, K pseudo-patients)
+// Assessable cohort: eligible, baseline accepted, 70+ days in care.
+// cur  = interim OAR, "if CMS scored today" = meets every target / assessable (a measured n/N)
+// cAll = care quality = meets every target / scoreable (current, valid data)
+// g    = unscoreable share = (data gap + missed window + lost to follow-up) / assessable
+// Identity: cur = cAll x (1 - g). For groups, care quality is shrunk toward the network rate
+// (prior, K pseudo-patients) so small panels are not ranked on noise; proj = cm x (1 - g).
+export const OPS_LAUNCH = '2026-10-01'
 export function summarize(F, prior = null, K = 15) {
   const n = Object.fromEntries(CAT_ORDER.map((c) => [c, 0]))
   F.forEach((a) => { n[a.category]++ })
   const on = n[CAT.ON], off = n[CAT.OFF], gap = n[CAT.GAP], miss = n[CAT.MISS], ltfu = n[CAT.LTFU]
   const assess = on + off + gap + miss + ltfu
-  const mature = F.filter((a) => a.day >= 120 && (a.category === CAT.ON || a.category === CAT.OFF))
-  const mOn = mature.filter((a) => a.category === CAT.ON).length
-  const cAll = on + off ? on / (on + off) : null
-  const cm = prior != null ? (mOn + K * prior) / (mature.length + K) : mature.length >= 15 ? mOn / mature.length : cAll
+  const scored = on + off
+  const cAll = scored ? on / scored : null
+  const cm = prior != null ? (on + K * prior) / (scored + K) : cAll
   const g = assess ? (gap + miss + ltfu) / assess : 0
   const proj = cm == null ? null : cm * (1 - g)
-  return { n, assess, on, off, gap, miss, ltfu, cur: assess ? on / assess : null, cAll, cm, cmN: mature.length, mOn, g, proj, total: F.length }
+  return { n, assess, on, off, gap, miss, ltfu, scored, cur: assess ? on / assess : null, cAll, cm, cmN: scored, mOn: on, g, proj, total: F.length }
 }
 
 // X = share of data gaps closed, Z = share of LTFU re-engaged, Y = share of off-track patients brought to target

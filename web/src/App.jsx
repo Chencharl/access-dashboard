@@ -10,12 +10,12 @@ import DataQuality from './tabs/DataQuality.jsx'
 import PatientDrawer from './PatientDrawer.jsx'
 
 const TABS = [
-  { id: 'overview', label: 'Overview', C: Overview },
-  { id: 'registry', label: 'Patient registry', C: Registry },
-  { id: 'exceptions', label: 'Calendar & exceptions', C: Exceptions },
-  { id: 'scoreboard', label: 'Outcome scoreboard', C: Scoreboard },
-  { id: 'recon', label: 'Reconciliation forecast', C: Reconciliation },
-  { id: 'dq', label: 'Data quality & submission', C: DataQuality },
+  { id: 'overview', label: 'Summary', C: Overview },
+  { id: 'recon', label: 'Payment', C: Reconciliation },
+  { id: 'scoreboard', label: 'Outcomes', C: Scoreboard },
+  { id: 'exceptions', label: 'Worklist', C: Exceptions },
+  { id: 'registry', label: 'Registry', C: Registry },
+  { id: 'dq', label: 'Data quality', C: DataQuality },
 ]
 
 const FILTERS = [

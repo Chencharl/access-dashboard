@@ -22,6 +22,8 @@ set.seed(20261205)
 
 TODAY <- as.Date("2026-12-05")   # "as-of" date for the demo
 START <- as.Date("2026-07-06")   # first alignment date (model launched 2026-07-05)
+OPS   <- as.Date("2026-10-01")   # scenario: data operations go live (weekly worklist, day-60 list,
+                                 # pre-submission checks, outreach to lost patients)
 OUT   <- "data-raw"
 dir.create(OUT, showWarnings = FALSE)
 
@@ -65,7 +67,7 @@ panels <- tibble::tribble(
 )
 
 # ---- patients ----------------------------------------------------------------
-N <- 900
+N <- 1650
 pts <- tibble(pid = sprintf("P%05d", sample(10001:99999, N)),
               site_id = sample(sites$site_id, N, TRUE, sites$w)) %>%
   left_join(sites, by = "site_id") %>%
@@ -85,7 +87,7 @@ pts <- tibble(pid = sprintf("P%05d", sample(10001:99999, N)),
     height_in = round(ifelse(sex == "F", rnorm(N, 63.5, 2.6), rnorm(N, 69, 2.8)), 1),
     e         = clamp(rbeta(N, 5, 1.8) * q * cq, 0.12, 1),          # engagement
     qq        = q * cq,                                              # operational quality
-    ltfu      = runif(N) < (0.03 + 0.14 * (1 - e)),
+    ltfu      = runif(N) < (0.015 + 0.09 * (1 - e)),
     dropout_day = ifelse(ltfu, rint(N, 25, 140), NA_integer_)
   )
 
@@ -96,7 +98,9 @@ second <- ifelse(runif(N) < 0.11,
                         ifelse(prim == "BH", "MSK", "BH")),
                  NA)
 day_seq <- seq(START, TODAY - 4, by = "day")
-a1 <- sample(day_seq, N, TRUE, 1 + 2.5 * seq_along(day_seq) / length(day_seq))
+launch <- runif(N) < .32                                   # existing panel moved into ACCESS at launch
+a1 <- sample(day_seq, N, TRUE, 1 + 1.2 * seq_along(day_seq) / length(day_seq))
+a1[launch] <- START + rint(sum(launch), 0, 24)
 
 al <- bind_rows(
   tibble(pid = pts$pid, track = prim, align_date = a1, primary = TRUE),
@@ -115,7 +119,7 @@ ptr <- al %>% group_by(pid) %>%
 
 cond <- pts %>% select(pid) %>% left_join(ptr, by = "pid") %>%
   mutate(
-    htn     = runif(N) < .78, dyslip = runif(N) < .60, prediab = runif(N) < .33, obese = runif(N) < .42,
+    htn     = runif(N) < .78, dyslip = runif(N) < .60, prediab = runif(N) < .33, obese = runif(N) < .34,
     diab    = runif(N) < .62, ckd = sample(c(NA, "3a", "3b"), N, TRUE, c(.65, .22, .13)),
     ascvd   = runif(N) < .30,
     dep     = runif(N) < .72, anx = runif(N) < .55,
@@ -141,15 +145,15 @@ P <- pts %>% select(pid, e, qq, sex, height_in, site_id, kg_p) %>%
   mutate(
     n = n(), hm = height_in * 0.0254,
     sbp0    = case_when(fo ~ rnorm(n, 124, 5), htn ~ rnorm(n, 146, 10), TRUE ~ rnorm(n, 128, 8)),
-    sbp_eff = ifelse(fo, rnorm(n, 1, 4), rnorm(n, 15 + 11 * e, 7)),
+    sbp_eff = ifelse(fo, rnorm(n, 1, 4), rnorm(n, 16 + 12 * e, 7)),
     bmi0    = ifelse(obese, rnorm(n, 32.5, 2.6), rnorm(n, 26.5, 2.4)),
     wt0_lb  = bmi0 * hm^2 * 2.20462,
-    wt_eff  = rnorm(n, 3 + 4.5 * e, 2.6),                       # % loss at plateau
+    wt_eff  = rnorm(n, 4.5 + 6 * e, 2.6),                       # % loss at plateau
     a1c0    = case_when(diab ~ clamp(rnorm(n, 8.0, 1.0), 6.6, 12), prediab ~ clamp(rnorm(n, 6.05, .17), 5.7, 6.4),
                         TRUE ~ rnorm(n, 5.4, .25)),
-    a1c_eff = case_when(diab ~ rnorm(n, .4 + .8 * e, .5), prediab ~ rnorm(n, .1, .15), TRUE ~ 0),
+    a1c_eff = case_when(diab ~ rnorm(n, .55 + .8 * e, .5), prediab ~ rnorm(n, .1, .15), TRUE ~ 0),
     ldl0    = ifelse(dyslip | ascvd, clamp(rnorm(n, 140, 24), 90, 230), rnorm(n, 102, 18)),
-    ldl_eff = rnorm(n, 14 + 22 * e, 15),
+    ldl_eff = rnorm(n, 22 + 24 * e, 14),                         # statin start / titration
     egfr0   = case_when(ckd %in% "3a" ~ clamp(rnorm(n, 52, 4), 45, 59), ckd %in% "3b" ~ clamp(rnorm(n, 38, 4), 30, 44),
                         TRUE ~ clamp(rnorm(n, 80, 12), 60, 120)),
     uacr0   = rlnorm(n, log(45), 1.1),
@@ -157,19 +161,25 @@ P <- pts %>% select(pid, e, qq, sex, height_in, site_id, kg_p) %>%
     phq_eff = rnorm(n, 5.5 + 4.5 * e, 3),
     gad0    = ifelse(anx, clamp(round(rnorm(n, 13, 2.8)), 10, 21), clamp(round(rnorm(n, 6, 2)), 0, 9)),
     gad_eff = rnorm(n, 4.5 + 4 * e, 2.8),
-    pi0     = rnorm(n, 62, 4.5), pi_eff = rnorm(n, 3.6 + 4 * e, 2.5),
-    pf0     = rnorm(n, 38, 4.5), pf_eff = rnorm(n, 3.4 + 4 * e, 2.5),
+    pi0     = rnorm(n, 62, 4.5), pi_eff = rnorm(n, 4.2 + 4 * e, 2.5),
+    pf0     = rnorm(n, 38, 4.5), pf_eff = rnorm(n, 4 + 4 * e, 2.5),
     nrs0    = clamp(round(rnorm(n, 6.2, 1.5)), 2, 10), nrs_eff = rnorm(n, .8 + 1.4 * e, 1.6)
   ) %>% select(-n)
 
 A <- al %>% left_join(select(pts, pid, e, qq, ltfu, dropout_day, kg_p), by = "pid")
 
 # ---- measurement occasions ------------------------------------------------------
-occ_days <- function(b0, end_day, e, cardio) {
+occ_days <- function(b0, end_day, e, cardio, ops_day, pause = NULL) {
   d <- b0; out <- integer(0)
   while (d <= end_day) {
+    if (!is.null(pause) && d > pause[1] && d < pause[2]) { d <- pause[2]; next }
     out <- c(out, d)
-    d <- d + if (cardio) 7 + round(rexp(1, 1 / (6 + 30 * (1 - e)))) else 10 + round(rexp(1, 1 / (10 + 30 * (1 - e))))
+    post <- d >= ops_day
+    d <- d + if (cardio) {
+      if (post) 5 + round(rexp(1, 1 / (3 + 9 * (1 - e)))) else 7 + round(rexp(1, 1 / (6 + 30 * (1 - e))))
+    } else {
+      if (post) 7 + round(rexp(1, 1 / (4 + 10 * (1 - e)))) else 10 + round(rexp(1, 1 / (10 + 30 * (1 - e))))
+    }
   }
   out
 }
@@ -178,17 +188,25 @@ occ <- vector("list", nrow(A)); labs <- vector("list", nrow(A))
 for (i in seq_len(nrow(A))) {
   a <- A[i, ]; p <- P[P$pid == a$pid, ]
   end_day <- as.integer(TODAY - a$align_date)
-  if (isTRUE(a$ltfu)) end_day <- min(end_day, a$dropout_day)
-  late_base <- runif(1) < (0.04 + 0.35 * (1 - a$qq))
+  ops_day <- as.integer(OPS - a$align_date)
+  pause <- NULL
+  if (isTRUE(a$ltfu)) {
+    flag_day <- a$dropout_day + 45                                  # when the worklist would flag them
+    reach <- max(flag_day, ops_day) + rint(1, 3, 14)                 # outreach starts once ops are live
+    if (reach <= end_day && runif(1) < .6) pause <- c(a$dropout_day, reach)    # re-engaged
+    else end_day <- min(end_day, a$dropout_day)
+  }
+  late_p <- (0.02 + 0.18 * (1 - a$qq)) * ifelse(a$align_date + 60 >= OPS, 0.15, 1)   # day-60 list after launch
+  late_base <- runif(1) < late_p
   b0 <- if (late_base) rint(1, 38, 95) else rint(1, 0, 14)
   cardio <- a$track %in% c("eCKM", "CKM")
-  days <- occ_days(b0, end_day, a$e, cardio)
+  days <- occ_days(b0, end_day, a$e, cardio, ops_day, pause)
   if (length(days)) {
     t <- days
     if (cardio) {
       sbp <- traj(p$sbp0, p$sbp_eff, 45, t) + rnorm(length(t), 0, 4)
-      wt  <- p$wt0_lb * (1 - traj(0, -p$wt_eff, 110, t) / 100) * (1 + rnorm(length(t), 0, .008))
-      has_wt <- runif(length(t)) < .78; has_wt[1] <- TRUE
+      wt  <- p$wt0_lb * (1 - traj(0, -p$wt_eff, 90, t) / 100) * (1 + rnorm(length(t), 0, .008))
+      has_wt <- runif(length(t)) < ifelse(t >= ops_day, .97, .78); has_wt[1] <- TRUE   # weigh at every BP check after launch
       occ[[i]] <- bind_rows(
         tibble(aid = a$aid, pid = a$pid, measure = "BP", day = t, value = sbp),
         tibble(aid = a$aid, pid = a$pid, measure = "WT", day = t[has_wt], value = wt[has_wt]))
@@ -246,17 +264,18 @@ for (i in seq_len(nrow(A))) {
     }
   }
 }
-occ  <- bind_rows(occ)  %>% left_join(select(A, aid, align_date, qq), by = "aid") %>% mutate(date = align_date + day)
+occ  <- bind_rows(occ)  %>% left_join(select(A, aid, align_date, qq), by = "aid") %>% mutate(date = align_date + day,
+  post = date >= OPS)
 labs <- bind_rows(labs) %>% left_join(select(A, aid, align_date), by = "aid") %>% mutate(date = align_date + day)
 
 # ---- per-occasion data-quality attributes ----------------------------------------
 occ <- occ %>% mutate(
   n_read  = ifelse(measure == "BP",
-                   ifelse(runif(n()) < (.04 + .25 * (1 - qq)), sample(1:2, n(), TRUE),
+                   ifelse(runif(n()) < (.04 + .25 * (1 - qq)) * ifelse(post, .5, 1), sample(1:2, n(), TRUE),
                           sample(3:6, n(), TRUE, c(.75, .12, .08, .05))), NA),
-  bp_src  = ifelse(measure == "BP", ifelse(runif(n()) < (.02 + .20 * (1 - qq)), "manual_entry", "cellular_cuff"), NA),
+  bp_src  = ifelse(measure == "BP", ifelse(runif(n()) < (.02 + .20 * (1 - qq)) * ifelse(post, .4, 1), "manual_entry", "cellular_cuff"), NA),
   n_read  = ifelse(bp_src %in% "manual_entry", 1L, n_read),
-  prom_incomplete = measure %in% c("PHQ9", "GAD7") & runif(n()) < (.03 + .10 * (1 - qq)),
+  prom_incomplete = measure %in% c("PHQ9", "GAD7") & runif(n()) < (.03 + .10 * (1 - qq)) * ifelse(post, .25, 1),   # app requires every item after launch
   sim_reason = case_when(
     bp_src %in% "manual_entry" ~ "R01",
     measure == "BP" & n_read < 3 ~ "R02",
@@ -299,6 +318,11 @@ add_sub <- function(aid, pid, track, m, type, cdate, sdate, val, reason) {
                        collected_on = cdate, submitted_on = sdate, value = val,
                        status = ifelse(is.na(reason), "ACCEPTED", "REJECTED"), reject_code = reason)
 }
+would_fail <- function(m, cand, sdate, c) {
+  if (!is.na(cand$sim_reason)) return(TRUE)
+  age <- as.integer(sdate - cand$date)
+  if (m %in% c("A1C", "LDL", "EGFR", "UACR")) age > lab_valid_days(m, c) else age > 15
+}
 check <- function(m, cand, sdate, c) {
   r <- cand$sim_reason
   if (is.na(r)) {
@@ -306,24 +330,30 @@ check <- function(m, cand, sdate, c) {
     if (m %in% c("A1C", "LDL", "EGFR", "UACR")) { if (age > lab_valid_days(m, c)) r <- "R05" }
     else if (age > 15) r <- "R03"
   }
-  if (is.na(r) && runif(1) < .015) r <- sample(c("R08", "R09"), 1)
+  if (is.na(r) && runif(1) < ifelse(sdate >= OPS, .004, .02)) r <- sample(c("R08", "R09"), 1)
   r
 }
 
+occ_by  <- split(occ, occ$aid)
+labs_by <- split(labs, labs$aid)
+empty_occ <- occ[0, ]; empty_lab <- labs[0, ]
 for (i in seq_len(nrow(A))) {
   a <- A[i, ]; c <- cond_of[cond_of$pid == a$pid, ]
-  lag_mean <- 2 + 9 * (1 - a$qq)
+  O  <- occ_by[[a$aid]];  if (is.null(O)) O <- empty_occ
+  LB <- labs_by[[a$aid]]; if (is.null(LB)) LB <- empty_lab
+  lag_mean <- if (a$align_date + 30 >= OPS) 1.5 + 3 * (1 - a$qq) else 2 + 9 * (1 - a$qq)
   bm <- base_measures(a$track, c)
   base_ok <- list()
   for (m in bm) {
-    cands <- if (m %in% c("A1C", "LDL", "EGFR", "UACR")) filter(labs, aid == a$aid, measure == m, kind != "follow-up")
-             else filter(occ, aid == a$aid, measure == m)
+    cands <- if (m %in% c("A1C", "LDL", "EGFR", "UACR")) filter(LB, measure == m, kind != "follow-up")
+             else filter(O, measure == m)
     cands <- arrange(cands, date)
     j <- 1; tries <- 0
     while (j <= nrow(cands) && tries < 3) {
       cand <- cands[j, ]
       sdate <- max(cand$date, a$align_date) + round(rexp(1, 1 / lag_mean))
       if (sdate > TODAY) break
+      if (sdate >= OPS && would_fail(m, cand, sdate, c) && runif(1) < .9 && j < nrow(cands)) { j <- j + 1; next }
       r <- check(m, cand, sdate, c); tries <- tries + 1
       add_sub(a$aid, a$pid, a$track, m, "baseline", cand$date, sdate, cand$value, r)
       if (is.na(r)) { base_ok[[m]] <- sdate; break }
@@ -333,26 +363,38 @@ for (i in seq_len(nrow(A))) {
     }
   }
   # quarterly submissions (70-110 days after the prior accepted submission, per measure)
-  pa <- .72 + .27 * a$qq * sqrt(a$e)
+  pa_pre <- .72 + .27 * a$qq * sqrt(a$e)
+  pa_post <- .93 + .065 * a$qq
   for (m in intersect(q_measures(a$track), names(base_ok))) {
     L <- base_ok[[m]]
     for (qn in 1:3) {
       open <- L + 70; close <- L + 110
       if (open > TODAY) break
-      if (runif(1) > pa) break                                   # window never worked -> missed
-      inwin <- filter(occ, aid == a$aid, measure == m, date >= open, date <= close, date <= TODAY) %>% arrange(date)
-      if (nrow(inwin) && runif(1) < (.55 + .4 * a$qq)) {      # coach schedules a fresh reading in the window
+      live <- close >= OPS + 7                                   # window worked from the weekly worklist
+      if (runif(1) > ifelse(live, pa_post, pa_pre)) break        # window never worked -> missed
+      inwin <- filter(O, measure == m, date >= open, date <= close, date <= TODAY) %>% arrange(date)
+      if (nrow(inwin) && runif(1) < ifelse(live, .86 + .13 * a$qq, .55 + .4 * a$qq)) {   # fresh reading booked in the window
         att <- min(inwin$date[1] + rint(1, 0, 5), close)
       } else {
         att <- min(open + rint(1, 0, 25 + round(20 * (1 - a$qq))), close)
       }
       if (att > TODAY) break
-      cands <- filter(occ, aid == a$aid, measure == m, date <= att) %>% arrange(desc(date))
+      cands <- filter(O, measure == m, date <= att) %>% arrange(desc(date))
       if (!nrow(cands)) break
+      if (att >= OPS && would_fail(m, cands[1, ], att, c) && runif(1) < .95) {   # caught before sending
+        ok <- which(map_lgl(seq_len(nrow(cands)), ~ !would_fail(m, cands[.x, ], att, c)))
+        if (length(ok)) {
+          cands <- cands[c(ok[1], setdiff(seq_len(nrow(cands)), ok[1])), ]
+        } else {                                             # no valid reading: coach books one, submit after it
+          nv <- filter(O, measure == m, date > att, date <= close, date <= TODAY, is.na(sim_reason)) %>% arrange(date)
+          if (nrow(nv) && nv$date[1] + 2 <= min(close, TODAY)) { att <- nv$date[1] + 2; cands <- nv[1, ] }
+          else break                                       # check blocks a stale submission
+        }
+      }
       r <- check(m, cands[1, ], att, c)
       add_sub(a$aid, a$pid, a$track, m, "quarterly", cands$date[1], att, cands$value[1], r)
       if (is.na(r)) { L <- att; next }
-      nx <- filter(occ, aid == a$aid, measure == m, date > att, date <= close, date <= TODAY) %>% arrange(date)
+      nx <- filter(O, measure == m, date > att, date <= close, date <= TODAY) %>% arrange(date)
       if (nrow(nx) && runif(1) < .7) {
         s2 <- nx$date[1] + rint(1, 0, 4)
         if (s2 <= close && s2 <= TODAY) {

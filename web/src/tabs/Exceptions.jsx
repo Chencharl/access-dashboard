@@ -72,8 +72,8 @@ export default function Exceptions({ F, exc, byId, meta, snaps, openPatient }) {
   const due14 = exc.filter((e) => e.days_left != null && e.days_left >= 0 && e.days_left <= 14).length
   return (
     <div className="grid">
-      <TabLead title={`${fmtInt(crit)} critical exceptions need action before their CMS deadline`}
-        sub={`${fmtInt(exc.length)} open in total, ${fmtInt(due14)} due within 14 days.${top ? ` ${top.label} owns the most, with ${fmtInt(top.value)} open.` : ''}`} />
+      <TabLead title={`${fmtInt(due14)} worklist items are due in the next 14 days`}
+        sub={`${fmtInt(exc.length)} open in total. ${fmtInt(crit)} are already past their CMS deadline, mostly from before Oct 1: re-align the beneficiary or accept the loss for this care period.${top ? ` ${top.label} owns the most open items (${fmtInt(top.value)}).` : ''}`} />
       <div className="tiles" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))' }}>
         {EXC_ORDER.map((t) => (
           <button key={t} className={'tile' + (type === t ? ' sel' : '')} style={{ textAlign: 'left', cursor: 'pointer', paddingLeft: 8 }}

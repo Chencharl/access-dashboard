@@ -113,7 +113,7 @@ export function HBars({ rows, max, format = (v) => v, refLine, labelWidth = 150,
 
 // ---------- line chart with crosshair ----------
 // series: [{name, color, values: [number|null]}], x: [labels]
-export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, yMin = 0, refLine, xFormat = (v) => v, endLabels = true }) {
+export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, yMin = 0, refLine, xFormat = (v) => v, endLabels = true, vmarks = [], xStep }) {
   const [ref, w] = useWidth()
   const tip = useTip()
   const [hover, setHover] = useState(null)
@@ -124,7 +124,7 @@ export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, y
   const X = (i) => m.l + (x.length === 1 ? pw / 2 : (i / (x.length - 1)) * pw)
   const Y = (v) => m.t + ph - ((v - yMin) / (ymx - yMin)) * ph
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => yMin + f * (ymx - yMin))
-  const step = Math.ceil(x.length / Math.max(2, Math.floor(pw / 70)))
+  const step = xStep || Math.ceil(x.length / Math.max(2, Math.floor(pw / 70)))
   const onMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect()
     const px = e.clientX - r.left
@@ -150,6 +150,12 @@ export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, y
             <text x={m.l + 4} y={Y(refLine.value) - 5} fontSize="11" fill="var(--text-secondary)">{refLine.label}</text>
           </g>
         )}
+        {vmarks.map((vm) => (
+          <g key={vm.label}>
+            <line x1={X(vm.i)} x2={X(vm.i)} y1={m.t} y2={m.t + ph} stroke="var(--text-secondary)" strokeDasharray="3 3" />
+            <text x={X(vm.i) + 6} y={m.t + 12} fontSize="12" fill="var(--text-primary)" fontWeight="600">{vm.label}</text>
+          </g>
+        ))}
         {series.map((s) => {
           let d = '', pen = false
           s.values.forEach((v, i) => {

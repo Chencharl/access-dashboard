@@ -1,76 +1,97 @@
 import React, { useMemo, useState } from 'react'
-import { HBars, TabLead, TipBody } from '../charts.jsx'
-import { ALLOWED, TRACKS, TRACK_COLOR, fmtInt, fmtMoney, fmtPct, money, scenarioOAR, sum, summarize } from '../lib.js'
+import { HBars, LineChart, TabLead, TipBody } from '../charts.jsx'
+import { ALLOWED, OPS_LAUNCH, TRACKS, TRACK_COLOR, fmtDate, fmtInt, fmtMoney, fmtPct, history, money, sum, summarize } from '../lib.js'
 
-function Slider({ label, value, set, max = 1, hint }) {
+function Slider({ label, value, set, min = 0, max = 1, hint }) {
   return (
     <div className="slider">
       <label>{label}</label>
       <output>{Math.round(value * 100)}%</output>
-      <input type="range" min="0" max={max} step="0.05" value={value} onChange={(e) => set(+e.target.value)} />
+      <input type="range" min={min} max={max} step="0.01" value={value} onChange={(e) => set(+e.target.value)} />
       {hint && <div className="hint">{hint}</div>}
     </div>
   )
 }
 
-export default function Reconciliation({ F, meta }) {
+export default function Reconciliation({ F, meta, snaps }) {
   const rules = meta.rules
-  const [X, setX] = useState(0.8)
-  const [Z, setZ] = useState(0.5)
-  const [Y, setY] = useState(0)
   const s = useMemo(() => summarize(F), [F])
-  const base = money(F, s.proj, rules)
-  const oar2 = scenarioOAR(s, { X, Y, Z })
+  const hist = useMemo(() => history(F, snaps, Object.keys(meta.exc_types)), [F, snaps, meta])
+  const iPre = hist.reduce((k, h, i) => (h.date < OPS_LAUNCH ? i : k), -1)
+  const pre = iPre >= 0 && hist[iPre].assess >= 50 ? hist[iPre] : null
+  const today = { care: s.cAll ?? 0, score: 1 - s.g }
+  const sept = pre ? { care: pre.cur / Math.max(0.01, 1 - pre.loss), score: 1 - pre.loss } : null
+  const [care, setCare] = useState(today.care)
+  const [score, setScore] = useState(today.score)
+  const oar2 = care * score
+  const base = money(F, s.cur, rules)
   const sc = money(F, oar2, rules)
   const bill = F.filter((a) => a.billable)
   const allowed = sum(bill, 'allowed')
-  const recovered = base.reduction - sc.reduction
+  const scheduled = Math.max(0, base.medicare - base.withhold - base.paid)
 
   const flow = [
-    { label: 'Annual OAP allowed', value: allowed, color: 'var(--neutral-2)', tip: <TipBody title="Annual allowed amount" rows={[{ label: 'Billable alignments', value: fmtInt(bill.length) }]} note="Includes the 20% beneficiary coinsurance, rural add-on and multi-track discount" /> },
-    { label: 'Medicare portion (80%)', value: base.medicare, color: 'var(--seq-300)' },
-    { label: 'Paid in-period (mo 1–6)', value: base.medicare / 2, color: 'var(--seq-500)', tip: <TipBody title="Months 1–6" rows={[{ label: 'Paid to date', value: fmtMoney(base.paid) }]} note="Monthly installments of 1/12; still accruing for recent alignments" /> },
-    { label: 'Withheld (mo 7–12)', value: base.withhold, color: 'var(--seq-400)' },
-    { label: 'Expected cut at today\'s rate', value: base.reduction, color: 'var(--critical)' },
-    { label: 'Expected cut with this plan', value: sc.reduction, color: 'var(--serious)' },
-    { label: 'Returned with this plan', value: sc.release, color: 'var(--good)' },
+    { label: 'Annual allowed amount', value: allowed, color: 'var(--neutral-2)', tip: <TipBody title="Annual allowed amount" rows={[{ label: 'Billable alignments', value: fmtInt(bill.length) }]} note="Medicare 80% plus beneficiary coinsurance 20%, with rural add-on and multi-track discount" /> },
+    { label: 'Medicare share (80%)', value: base.medicare, color: 'var(--cash-1)' },
+    { label: 'Received so far', value: base.paid, color: 'var(--cash-1)' },
+    { label: 'Monthly still to come', value: scheduled, color: 'var(--cash-2)' },
+    { label: 'Withheld (months 7–12)', value: base.withhold, color: 'var(--cash-3)' },
+    { label: 'Cut in this scenario', value: sc.reduction, color: 'var(--cash-4)' },
+    { label: 'Returned in this scenario', value: sc.release, color: 'var(--cash-2)' },
+  ]
+
+  // payment curve: cut as a function of OAR
+  const xs = Array.from({ length: 41 }, (_, i) => 0.3 + i * 0.01)
+  const cut = (o) => Math.min(rules.coa_cap, Math.max(0, 1 - o / rules.oat)) * base.medicare
+  const idx = (o) => Math.max(0, Math.min(xs.length - 1, Math.round((o - 0.3) / 0.01)))
+  const marks = [
+    ...(pre ? [{ i: idx(pre.cur), label: `${fmtDate(pre.date)} ${fmtPct(pre.cur)}` }] : []),
+    { i: idx(s.cur), label: `Today ${fmtPct(s.cur)}` },
+    ...(Math.abs(oar2 - s.cur) > 0.015 && (!pre || Math.abs(oar2 - pre.cur) > 0.015) ? [{ i: idx(oar2), label: `Scenario ${fmtPct(oar2)}` }] : []),
   ]
 
   const tracks = TRACKS.map((t) => {
     const r = F.filter((a) => a.track === t)
     if (!r.length) return null
-    const ts = summarize(r, s.cm)
-    const m = money(r, ts.proj, rules)
-    return { t, n: m.nBill, med: m.medicare, wh: m.withhold, proj: ts.proj, red: m.reduction }
+    const ts = summarize(r)
+    const m = money(r, ts.cur, rules)
+    return { t, n: m.nBill, med: m.medicare, wh: m.withhold, oar: ts.cur, on: ts.on, assess: ts.assess }
   }).filter(Boolean)
+
+  const lead = sc.reduction > 0
+    ? `In this scenario CMS cuts ${fmtMoney(sc.reduction)} from the ${fmtMoney(base.withhold)} withheld`
+    : `The full ${fmtMoney(base.withhold)} withheld comes back${Math.abs(oar2 - s.cur) > 0.005 ? ' in this scenario too' : ' at today\'s rate'}`
 
   return (
     <div className="grid">
-      <TabLead title={recovered > 0 ? `This plan wins back ${fmtMoney(recovered)} of the ${fmtMoney(base.reduction)} payment cut` : `Expected payment cut: ${fmtMoney(base.reduction)}`}
-        sub={`Projected rate moves from ${fmtPct(s.proj)} to ${fmtPct(oar2)}. Move the levers to test other plans; the CMS formula is spelled out below.`} />
+      <TabLead title={lead}
+        sub={`OAR = care quality × data CMS can score. Today: ${fmtPct(today.care)} × ${fmtPct(today.score)} = ${fmtPct(s.cur)}. Move either lever to see what a slip would cost.`} />
       <div className="grid g-1-2">
         <div className="card">
-          <h3>Plan</h3>
-          <div className="desc">Three levers the team controls. We assume recovered beneficiaries reach targets at today's care-quality rate ({fmtPct(s.cm)}).</div>
-          <Slider label="Close open data gaps" value={X} set={setX} hint={`${fmtInt(s.gap)} patients with missing, stale or invalid data`} />
-          <Slider label="Re-engage lost-to-follow-up patients" value={Z} set={setZ} hint={`${fmtInt(s.ltfu)} patients with no measurement in 45+ days`} />
-          <Slider label="Bring off-track patients to target" value={Y} set={setY} max={0.5} hint="Clinical lever: share of the remaining gap to 100% closed" />
-          <div className="muted small">{fmtInt(s.miss)} patients with a missed quarterly window cannot be recovered this care period.</div>
+          <h3>Stress test</h3>
+          <div className="desc">Start from today and move one lever at a time.</div>
+          <Slider label="Care quality" value={care} set={setCare} min={0.3} max={0.9} hint="Share of scoreable beneficiaries meeting every target" />
+          <Slider label="Data CMS can score" value={score} set={setScore} min={0.4} max={1} hint="Share of the assessable cohort without a gap, missed window or 45 days of silence" />
+          <div className="presets">
+            <button className="btn" onClick={() => { setCare(today.care); setScore(today.score) }}>Today</button>
+            {sept && <button className="btn" onClick={() => { setCare(today.care); setScore(sept.score) }}>Data back to {fmtDate(pre.date)}</button>}
+            {sept && <button className="btn" onClick={() => { setCare(sept.care); setScore(sept.score) }}>All back to {fmtDate(pre.date)}</button>}
+          </div>
+          <div className="stress-out">
+            <div><span>OAR</span><b className={oar2 >= rules.oat ? 'pos-t' : 'neg-t'}>{fmtPct(oar2)}</b></div>
+            <div><span>Payment cut</span><b className={sc.reduction > 0 ? 'neg-t' : ''}>{fmtMoney(sc.reduction)}</b></div>
+            <div><span>Withheld returned</span><b>{fmtMoney(sc.release)}</b></div>
+          </div>
         </div>
         <div className="grid">
-          <div className="tiles">
-            <div className="tile"><div className="label">Projected OAR</div>
-              <div className="value">{fmtPct(s.proj)} → <span style={{ color: (oar2 ?? 0) >= rules.oat ? 'var(--good-text)' : 'var(--bad-text)' }}>{fmtPct(oar2)}</span></div>
-              <div className="foot">threshold for full payment: 50%</div></div>
-            <div className="tile"><div className="label">Payment adjustment</div>
-              <div className="value">{fmtPct(base.adj)} → {fmtPct(sc.adj)}</div>
-              <div className="foot">binding: {sc.binding}</div></div>
-            <div className="tile"><div className="label">Withheld dollars recovered</div>
-              <div className="value delta-good">{fmtMoney(recovered)}</div>
-              <div className="foot">expected release {fmtMoney(base.release)} → {fmtMoney(sc.release)}</div></div>
+          <div className="card">
+            <h3>Below 50%, every point of OAR costs {fmtMoney(0.01 / rules.oat * base.medicare)}</h3>
+            <div className="desc">Payment cut by OAR for this year's {fmtMoney(base.medicare)} Medicare payment. The cut is capped at the 50% withheld.</div>
+            <LineChart x={xs} xStep={10} xFormat={(v) => fmtPct(v)} yFormat={(v) => fmtMoney(v)} height={220} endLabels={false} vmarks={marks}
+              series={[{ name: 'Payment cut', color: 'var(--cash-4)', values: xs.map(cut) }]} />
           </div>
           <div className="card">
-            <h3>From allowed amount to reconciliation</h3>
+            <h3>From allowed amount to what comes back</h3>
             <div className="desc">Annual amounts for billable alignments under the current filters.</div>
             <HBars rows={flow} labelWidth={190} format={(v) => fmtMoney(v)} />
           </div>
@@ -83,24 +104,24 @@ export default function Reconciliation({ F, meta }) {
           <ol style={{ paddingLeft: 18, lineHeight: 1.7 }}>
             <li>CMS pays monthly installments for months 1–6 (50% of the annual Medicare OAP). Months 7–12 (<b>{fmtMoney(base.withhold)}</b>) are withheld.</li>
             <li>Twice a year CMS assesses every beneficiary whose care period ended in the prior six months.</li>
-            <li><b>Clinical Outcome Adjustment</b> = <code>1 − OAR ÷ 50%</code>, capped at 50%. At projected OAR {fmtPct(s.proj)}: <b>{fmtPct(base.coa, 1)}</b>.</li>
+            <li><b>Clinical Outcome Adjustment</b> = <code>1 − OAR ÷ 50%</code>, capped at 50%. At today's interim OAR of {fmtPct(s.cur)}: <b>{fmtPct(base.coa, 1)}</b>.</li>
             <li><b>Substitute Spend Adjustment</b> = <code>1 − SSR ÷ 90%</code>, capped at 25%. SSR (patients with no substitute service billed by another provider, from BCDA claims) = {fmtPct(base.ssr, 1)} → <b>{fmtPct(base.ssa, 1)}</b>.</li>
             <li>Only the <b>larger</b> applies ({base.binding}). Reduction = {fmtPct(base.adj, 1)} × {fmtMoney(base.medicare)} = <b>{fmtMoney(base.reduction)}</b>, netted against the withhold.</li>
           </ol>
-          <div className="callout">First reconciliation: care periods that end Jul–Dec 2027, i.e. everyone aligned Jul–Dec 2026. What the team does in the next quarterly windows decides it.</div>
+          <div className="callout">First reconciliation: care periods that end Jul–Dec 2027, i.e. everyone aligned Jul–Dec 2026. The quarterly windows between now and then decide it.</div>
         </div>
         <div className="card">
           <h3>By track</h3>
           <div className="desc">For planning only. CMS scores the participant as a whole, not each track.</div>
           <div className="table-wrap">
             <table className="t">
-              <thead><tr><th>Track</th><th className="num">Billable</th><th className="num">Annual Medicare OAP</th><th className="num">Withheld</th><th className="num">Projected OAR</th><th className="num">Exp. reduction</th></tr></thead>
+              <thead><tr><th>Track</th><th className="num">Billable</th><th className="num">Annual Medicare OAP</th><th className="num">Withheld</th><th className="num">Interim OAR</th></tr></thead>
               <tbody>
                 {tracks.map((r) => (
                   <tr key={r.t}>
                     <td><span className="pill"><span className="dot" style={{ background: TRACK_COLOR[r.t] }} />{r.t}</span></td>
                     <td className="num">{fmtInt(r.n)}</td><td className="num">{fmtMoney(r.med, false)}</td><td className="num">{fmtMoney(r.wh, false)}</td>
-                    <td className="num">{fmtPct(r.proj)}</td><td className="num">{fmtMoney(r.red, false)}</td>
+                    <td className="num">{fmtPct(r.oar)} <span className="muted small">{r.on}/{r.assess}</span></td>
                   </tr>
                 ))}
               </tbody>

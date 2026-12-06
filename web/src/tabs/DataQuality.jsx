@@ -44,7 +44,7 @@ export default function DataQuality({ F, subs, meta }) {
   const dq = meta.dq_log
   return (
     <div className="grid">
-      <TabLead title={rEarly != null && rLate != null ? `Rejections went from ${fmtPct(rEarly)} to ${fmtPct(rLate)} once quarterly reporting began` : `${fmtPct(nRej / (S.length || 1))} of submissions were rejected`}
+      <TabLead title={rEarly != null && rLate != null ? `Rejections ${rLate < rEarly ? 'fell' : 'rose'} from ${fmtPct(rEarly)} to ${fmtPct(rLate)} after pre-submission checks started on Oct 1` : `${fmtPct(nRej / (S.length || 1))} of submissions were rejected`}
         sub={`${fmtInt(S.length)} measure submissions in ${weekly.keys.length} weekly batches, ${fmtPct(nRej / (S.length || 1))} rejected overall. Most reasons below can be caught before a batch is sent.`} />
       <div className="card">
         <h3>Pipeline</h3>

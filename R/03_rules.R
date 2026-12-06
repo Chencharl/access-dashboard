@@ -101,7 +101,7 @@ target_text <- function(measure, track, b, ascvd) {
 }
 
 CATS <- c("On track", "Off track", "Data gap", "Missed window", "Lost to follow-up",
-          "Early (baseline only)", "Baseline pending", "Unaligned (baseline missed)", "Excluded (eligibility)")
+          "Early (under 70 days)", "Baseline pending", "Unaligned (baseline missed)", "Excluded (eligibility)")
 EXC <- c(BASE_PENDING = "Baseline due", BASE_OVERDUE = "Baseline overdue", Q_OPEN = "Quarterly window open",
          Q_MISSED = "Quarterly window missed", STALE = "Needs fresh reading", INVALID = "Invalid measurement",
          DRIFT = "Clinical drift", LTFU = "Lost to follow-up", ELIG = "Eligibility change")
@@ -195,11 +195,10 @@ run_engine <- function(D, asof, detail = TRUE) {
         !is.na(elig_result) ~ CATS[9],
         baseline_status %in% c("Late (unaligned)", "Overdue (unaligned)") ~ CATS[8],
         baseline_status == "Pending" ~ CATS[7],
+        day < 70 ~ CATS[6],                                   # not yet assessable
         any_missed ~ CATS[4],
-        day > 60 & (is.na(days_since_contact) | days_since_contact > 45) ~ CATS[5],
-        day >= 70 & any_gap ~ CATS[3],
-        any_notmet & day >= 70 ~ CATS[2],
-        day < 70 & any_await ~ CATS[6],
+        is.na(days_since_contact) | days_since_contact > 45 ~ CATS[5],
+        any_gap ~ CATS[3],
         any_notmet ~ CATS[2],
         TRUE ~ CATS[1]),
       next_due = pmin(if_else(baseline_status == "Pending", base_due, as.Date(NA)), next_q_close, na.rm = TRUE)

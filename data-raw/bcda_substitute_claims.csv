@@ -1,53 +1,83 @@
 patient_id,alignment_id,claim_date,hcpcs,description,rendering_provider
-P75262,A00004,2026-07-09,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P11786,A00023,2026-10-05,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P55554,A00055,2026-11-02,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
-P68561,A00057,2026-09-30,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P84670,A00098,2026-10-19,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P61533,A00110,2026-08-14,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P34213,A00131,2026-11-16,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
-P43605,A00133,2026-10-24,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
-P44033,A00148,2026-08-14,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P33042,A00173,2026-11-14,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P94660,A00176,2026-10-13,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P20306,A00179,2026-09-19,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
-P84329,A00265,2026-10-12,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
-P13858,A00288,2026-11-09,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P47882,A00309,2026-11-26,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P69963,A00320,2026-09-22,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P19590,A00369,2026-11-19,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
-P76537,A00399,2026-10-06,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P93359,A00401,2026-10-31,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P80977,A00408,2026-10-29,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P65763,A00411,2026-10-22,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
-P19983,A00455,2026-11-11,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P46828,A00471,2026-10-11,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P22107,A00477,2026-10-17,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P61708,A00483,2026-11-09,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P40805,A00514,2026-11-21,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P22575,A00524,2026-10-21,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
-P91427,A00528,2026-10-29,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
-P52178,A00558,2026-10-30,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P77302,A00564,2026-11-18,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P76858,A00565,2026-10-30,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P46303,A00568,2026-10-30,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P93461,A00571,2026-11-29,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P50487,A00579,2026-11-13,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P84747,A00581,2026-11-19,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P78167,A00589,2026-12-02,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P15718,A00611,2026-11-29,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P69701,A00622,2026-10-29,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
-P67739,A00624,2026-11-03,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P51341,A00677,2026-12-04,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P79846,A00687,2026-11-12,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P83365,A00696,2026-11-29,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P44774,A00746,2026-11-14,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
-P13074,A00831,2026-12-01,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P60864,A00839,2026-11-23,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P77611,A00859,2026-11-30,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P17234,A00869,2026-11-30,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P22086,A00872,2026-11-25,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P66630,A00882,2026-11-27,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
-P67015,A00909,2026-12-01,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P48336,A00953,2026-12-02,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
-P96252,A00986,2026-12-03,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P59685,A00005,2026-08-24,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P77278,A00029,2026-10-09,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P88168,A00038,2026-08-12,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P47655,A00056,2026-09-21,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P92723,A00061,2026-11-13,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P90070,A00071,2026-11-08,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P59579,A00096,2026-07-11,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P87371,A00104,2026-10-19,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P12841,A00114,2026-11-16,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P13705,A00131,2026-09-10,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P12911,A00180,2026-08-10,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P10698,A00236,2026-08-31,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P92126,A00265,2026-07-27,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P69972,A00286,2026-11-19,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P93481,A00288,2026-09-18,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P38305,A00308,2026-10-29,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P42792,A00316,2026-08-15,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P99733,A00318,2026-08-29,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P61394,A00321,2026-08-16,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P26869,A00343,2026-11-16,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P46828,A00344,2026-11-04,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P18753,A00345,2026-11-30,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P46982,A00390,2026-08-31,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P48473,A00424,2026-09-13,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P76487,A00466,2026-10-16,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P89149,A00467,2026-09-05,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P76537,A00468,2026-11-02,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P48541,A00484,2026-10-26,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P11199,A00541,2026-08-21,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P79282,A00624,2026-08-07,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P40258,A00646,2026-10-26,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P64732,A00654,2026-08-21,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P91063,A00724,2026-09-13,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P79818,A00805,2026-11-14,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P77852,A00815,2026-08-26,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P42998,A00849,2026-09-14,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P13728,A00851,2026-10-29,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P26836,A00854,2026-09-29,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P77843,A00903,2026-10-07,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P81312,A00927,2026-12-04,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P71884,A00935,2026-11-10,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P60057,A00951,2026-11-21,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P70548,A00953,2026-11-22,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P42208,A00956,2026-10-03,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P65763,A00968,2026-11-27,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P20566,A00978,2026-10-13,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P69623,A01027,2026-10-08,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P28015,A01044,2026-11-10,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P19867,A01066,2026-10-28,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P69705,A01137,2026-10-26,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P23415,A01141,2026-11-12,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P44897,A01155,2026-10-26,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P99613,A01193,2026-11-11,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P28743,A01296,2026-10-22,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P58449,A01331,2026-10-30,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P14861,A01338,2026-11-13,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P31061,A01339,2026-11-06,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P17583,A01340,2026-11-26,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P14257,A01386,2026-10-29,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P68561,A01390,2026-11-27,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P46445,A01396,2026-11-05,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P39032,A01401,2026-11-23,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P84213,A01410,2026-11-09,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P88996,A01446,2026-11-10,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P57366,A01456,2026-11-17,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P42927,A01459,2026-11-29,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P31345,A01523,2026-11-24,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P17408,A01524,2026-11-27,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P41465,A01527,2026-11-21,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P84670,A01539,2026-11-10,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P63589,A01603,2026-11-16,97161,"Physical therapy evaluation, low complexity",non-ACCESS Medicare provider
+P44935,A01657,2026-12-04,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P85619,A01658,2026-11-26,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P46366,A01669,2026-12-04,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P59084,A01671,2026-11-24,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P59124,A01697,2026-11-24,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P68677,A01728,2026-12-01,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P73188,A01749,2026-12-04,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P93043,A01753,2026-12-02,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P98774,A01759,2026-12-02,99454,Remote physiologic monitoring device supply (illustrative),non-ACCESS Medicare provider
+P18020,A01769,2026-12-01,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider
+P94807,A01818,2026-12-04,90791,Psychiatric diagnostic evaluation,non-ACCESS Medicare provider

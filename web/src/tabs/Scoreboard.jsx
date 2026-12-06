@@ -29,7 +29,7 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
     const bOn = done.length ? done.filter((a) => a.baseline_status === 'Complete').length / done.length : null
     const ex = g.rows.reduce((s, a) => s + (excN[a.aid] || 0), 0)
     return { ...g, bOn, ex, exPer: g.rows.length ? ex / g.rows.length : 0 }
-  }).sort((a, b) => (a.s.proj ?? 1) - (b.s.proj ?? 1)), [F, dim, excN, net])
+  }).sort((a, b) => (a.s.cur ?? 1) - (b.s.cur ?? 1)), [F, dim, excN, net])
 
   // attainment by time in care: clinical rate rises, data loss rises
   const buckets = [[70, 95], [95, 120], [120, 145], [145, 175]]
@@ -53,13 +53,12 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
   const matTitle = mv.length >= 2
     ? `With time in care, care quality ${dir(mv[0].clin, mv[mv.length - 1].clin)} from ${fmtPct(mv[0].clin)} to ${fmtPct(mv[mv.length - 1].clin)}. The unscoreable share ${dir(mv[0].loss, mv[mv.length - 1].loss)} from ${fmtPct(mv[0].loss)} to ${fmtPct(mv[mv.length - 1].loss)}.`
     : 'Care quality and unscoreable share by time in care'
-  const cmNs = groups.map((g) => g.s.cmN)
-  const cmMin = Math.min(...cmNs), cmMax = Math.max(...cmNs)
-  const lo = groups.find((g) => g.s.proj != null)
+  const lo = groups.find((g) => g.s.cur != null && g.s.assess >= SMALL_N)
+  const nBelow = groups.filter((g) => g.s.cur != null && g.s.cur < 0.5 && g.s.assess >= SMALL_N).length
   const DIM = { coach: 'coach', site_name: 'site', panel: 'clinician panel', track: 'track' }
   return (
     <div className="grid">
-      {lo && <TabLead title={`${lo.key} projects lowest of ${groups.length} at ${fmtPct(lo.s.proj)}, against ${fmtPct(net.proj)} for the network`}
+      {lo && <TabLead title={`${lo.key} is lowest at ${fmtPct(lo.s.cur)}, against ${fmtPct(net.cur)} for the network. ${nBelow} of ${groups.length} ${nBelow === 1 ? 'is' : 'are'} below 50%.`}
         sub={`Ranked by ${DIM[dim] || dim}, lowest first. Groups under ${SMALL_N} assessable are flagged: with 12 patients, one patient moves the rate 8 points.`} />}
       <div className="grid g2">
         <div className="card">
@@ -86,8 +85,7 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
         <div className="toolbar">
           <div style={{ marginRight: 'auto' }}>
             <h3>Scoreboard</h3>
-            <div className="desc" style={{ marginBottom: 0 }}>Lowest projected OAR first. Counts are numerator / denominator; the tick on each bar is the 50% CMS target.
-              {groups.length > 0 && cmMax < SMALL_N && <> Care quality per {DIM[dim] || dim} rests on {cmMin} to {cmMax} beneficiaries so far (greyed), so each projection is pulled toward the network rate of {fmtPct(net.cm)}.</>}</div>
+            <div className="desc" style={{ marginBottom: 0 }}>Lowest interim OAR first. Counts are numerator / denominator; the tick on each bar is the 50% CMS target. Interim OAR = care quality × data CMS can score.</div>
           </div>
           <div className="chips">
             {[['coach', 'By coach'], ['site_name', 'By site'], ['panel', 'By clinician panel'], ['track', 'By track']].map(([k, l]) => (
@@ -99,8 +97,8 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
           <table className="t">
             <thead><tr>
               <th>{{ coach: 'Coach', site_name: 'Site', panel: 'Panel', track: 'Track' }[dim]}</th>
-              <th className="num">Assessable</th><th>Projected OAR</th>
-              <th className="num">Meet every target today</th><th className="num">Care quality, 120+ days</th><th className="num">Cannot be scored</th>
+              <th className="num">Assessable</th><th>Interim OAR</th>
+              <th className="num">Care quality</th><th className="num">CMS can score</th>
               <th className="num">Missed windows</th><th className="num">Baselines by day 60</th><th className="num">Open exceptions</th>
             </tr></thead>
             <tbody>
@@ -111,10 +109,9 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
                   <tr key={g.key} className={small ? 'smalln' : ''}>
                     <td><b>{g.key}</b>{small && <span className="flag">small n</span>}{dim === 'coach' && <div className="muted small">{g.rows[0].site_name}</div>}</td>
                     <td className="num">{fmtInt(g.s.assess)}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}><div className="minibar"><div className="p" style={{ width: `${Math.min(100, (g.s.proj || 0) * 100)}%`, background: (g.s.proj ?? 0) >= 0.5 ? 'var(--ink-mark)' : 'var(--risk)' }} /><i style={{ left: '50%' }} /></div><b className="tnum">{fmtPct(g.s.proj)}</b></td>
-                    <td className="num">{fmtNN(g.s.on, g.s.assess)} <span className="muted">{fmtPct(g.s.cur)}</span></td>
-                    <td className={'num' + (g.s.cmN < SMALL_N ? ' muted' : '')}>{fmtNN(g.s.mOn, g.s.cmN)} <span className="muted">{g.s.cmN ? fmtPct(g.s.mOn / g.s.cmN) : '—'}</span></td>
-                    <td className="num">{fmtNN(lostK, g.s.assess)} <span className={g.s.g >= 0.35 ? 'neg-t' : 'muted'}>{fmtPct(g.s.g)}</span></td>
+                    <td style={{ whiteSpace: 'nowrap' }}><div className="minibar"><div className="p" style={{ width: `${Math.min(100, (g.s.cur || 0) * 100)}%`, background: (g.s.cur ?? 0) >= 0.5 ? 'var(--cash-1)' : 'var(--risk)' }} /><i style={{ left: '50%' }} /></div><b className="tnum">{fmtPct(g.s.cur)}</b> <span className="muted small">{fmtNN(g.s.on, g.s.assess)}</span></td>
+                    <td className="num">{fmtPct(g.s.cAll)} <span className="muted small">{fmtNN(g.s.on, g.s.scored)}</span></td>
+                    <td className="num"><span className={g.s.g >= 0.25 ? 'neg-t' : ''}>{fmtPct(1 - g.s.g)}</span> <span className="muted small">{fmtNN(g.s.scored, g.s.assess)}</span></td>
                     <td className="num">{g.s.miss}</td>
                     <td className="num">{fmtPct(g.bOn)}</td>
                     <td className="num">{fmtInt(g.ex)}</td>
