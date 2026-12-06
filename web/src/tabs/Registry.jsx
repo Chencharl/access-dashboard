@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
-import { Columns, Legend, Pill } from '../charts.jsx'
-import { CAT_STYLE, TRACKS, TRACK_COLOR, countBy, daysBetween, download, fmtDate, fmtInt, toCSV } from '../lib.js'
+import { Columns, Legend, Pill, TabLead } from '../charts.jsx'
+import { CAT, CAT_STYLE, TRACKS, TRACK_COLOR, countBy, daysBetween, download, fmtDate, fmtInt, toCSV } from '../lib.js'
 
 const PAGE = 40
 const MONTHS = ['2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12']
@@ -49,8 +49,13 @@ export default function Registry({ F, exc, meta, openPatient }) {
     { label: 'open_exceptions', get: (a) => excN[a.aid] || 0 }, { label: 'eligibility_flag', get: (a) => a.elig_result || '' },
     { label: 'dx_codes', get: (a) => a.dx_codes }]))
 
+  const soon = F.filter((a) => a.next_due && !a.elig_result && a.category !== CAT.UNAL && daysBetween(asof, a.next_due) >= 0 && daysBetween(asof, a.next_due) <= 14).length
+  const unal = F.filter((a) => a.category === CAT.UNAL).length
+  const nSites = new Set(F.map((a) => a.site_name)).size
   return (
     <div className="grid">
+      <TabLead title={`${fmtInt(soon)} patients have a CMS reporting deadline in the next 14 days`}
+        sub={`${fmtInt(F.length)} alignments across ${nSites} sites. ${fmtInt(unal)} were unaligned after missing the 60-day baseline. Click any row for the patient's readings and submissions.`} />
       <div className="grid g-1-2">
         <div className="card">
           <h3>New alignments by month</h3>

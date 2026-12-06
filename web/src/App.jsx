@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { TooltipProvider } from './charts.jsx'
-import { TRACKS, TRACK_COLOR, fmtDate, fmtInt } from './lib.js'
+import { TRACKS, fmtDate, fmtInt } from './lib.js'
 import Overview from './tabs/Overview.jsx'
 import Registry from './tabs/Registry.jsx'
 import Exceptions from './tabs/Exceptions.jsx'
@@ -43,7 +43,7 @@ export default function App() {
   const [tracks, setTracks] = useState([])
   const [f, setF] = useState({})
   const [patient, setPatient] = useState(null)
-  const [theme, setTheme] = useState(null)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     Promise.all(['alignments.json', 'exceptions.json', 'snapshots.json', 'submissions.json', 'meta.json'].map(getJSON))
@@ -56,9 +56,6 @@ export default function App() {
     window.addEventListener('hashchange', h)
     return () => window.removeEventListener('hashchange', h)
   }, [])
-  useEffect(() => {
-    if (theme) document.documentElement.setAttribute('data-theme', theme)
-  }, [theme])
 
   const F = useMemo(() => {
     if (!data) return []
@@ -75,61 +72,62 @@ export default function App() {
   const options = (key) => [...new Set(data.A.map((a) => String(a[key])))].filter((v) => v !== 'null').sort()
   const active = TABS.find((t) => t.id === tab) || TABS[0]
   const Tab = active.C
-  const nFilters = tracks.length + Object.values(f).filter((v) => v).length
+  const nSelect = Object.values(f).filter((v) => v).length
+  const nFilters = tracks.length + nSelect
   const ctx = { ...data, F, exc, byId, openPatient: setPatient, setTab, setFilter: (k, v) => setF((o) => ({ ...o, [k]: v })) }
 
   return (
-    <TooltipProvider>
+    <TooltipProvider resetKey={active.id}>
       <div className="app">
-        <div className="header">
-          <div>
-            <h1>ACCESS Model Operations Dashboard <span className="badge-demo">DEMO · SYNTHETIC DATA</span></h1>
-            <div className="sub">
-              CMS ACCESS Model (Advancing Chronic Care with Effective, Scalable Solutions) · Data as of {fmtDate(data.meta.asof, true)} ·
-              Rules: CMS Effective Period Jul 5, 2026 – Dec 31, 2027
-            </div>
+        <header className="top">
+          <div className="brand">
+            <b>ACCESS operations</b>
+            <span>Synthetic demo data, as of {fmtDate(data.meta.asof, true)}</span>
           </div>
-          <button className="theme-btn" onClick={() => setTheme((t) => (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches) ? 'light' : 'dark'))}>
-            ◐ Theme
-          </button>
-        </div>
-
-        <nav className="tabs" role="tablist">
-          {TABS.map((t, i) => (
-            <button key={t.id} role="tab" aria-selected={t.id === active.id} className={'tab' + (t.id === active.id ? ' active' : '')} onClick={() => setTab(t.id)}>
-              <span className="num">{i + 1}</span>{t.label}
-            </button>
-          ))}
-        </nav>
-
-        <div className="filters">
-          <div className="chips" role="group" aria-label="Track">
-            {TRACKS.map((t) => (
-              <button key={t} className={'chip' + (tracks.includes(t) ? ' on' : '')}
-                onClick={() => setTracks((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]))}>
-                <span className="sw" style={{ background: TRACK_COLOR[t] }} />{t}
+          <nav className="tabs" role="tablist">
+            {TABS.map((t) => (
+              <button key={t.id} role="tab" aria-selected={t.id === active.id} className={'tab' + (t.id === active.id ? ' active' : '')} onClick={() => setTab(t.id)}>
+                {t.label}
               </button>
             ))}
-          </div>
-          {FILTERS.map(({ key, label, fmt }) => (
-            <label key={key}>{label}
-              <select value={f[key] ?? ''} onChange={(e) => setF((o) => ({ ...o, [key]: e.target.value }))}>
-                <option value="">All</option>
-                {options(key).map((v) => <option key={v} value={v}>{fmt ? fmt(v === 'true') : v}</option>)}
-              </select>
-            </label>
-          ))}
-          {nFilters > 0 && <button className="link-btn" onClick={() => { setTracks([]); setF({}) }}>Reset</button>}
-          <span className="count tnum">{fmtInt(F.length)} of {fmtInt(data.A.length)} alignments</span>
-        </div>
+          </nav>
+        </header>
 
-        <Tab {...ctx} />
+        <div className="filterbar">
+          <div className="seg" role="group" aria-label="Track">
+            <button className={!tracks.length ? 'on' : ''} onClick={() => setTracks([])}>All tracks</button>
+            {TRACKS.map((t) => (
+              <button key={t} className={tracks.includes(t) ? 'on' : ''}
+                onClick={() => setTracks((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]))}>{t}</button>
+            ))}
+          </div>
+          <button className={'fbtn' + (open ? ' on' : '')} onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+            Filters{nSelect ? ` (${nSelect})` : ''}
+          </button>
+          {nFilters > 0 && <button className="link-btn" onClick={() => { setTracks([]); setF({}) }}>Clear</button>}
+          <span className="count">{fmtInt(F.length)} of {fmtInt(data.A.length)} patient alignments</span>
+        </div>
+        {open && (
+          <div className="fpanel">
+            {FILTERS.map(({ key, label, fmt }) => (
+              <label key={key}><span>{label}</span>
+                <select value={f[key] ?? ''} onChange={(e) => setF((o) => ({ ...o, [key]: e.target.value }))}>
+                  <option value="">All</option>
+                  {options(key).map((v) => <option key={v} value={v}>{fmt ? fmt(v === 'true') : v}</option>)}
+                </select>
+              </label>
+            ))}
+          </div>
+        )}
+
+        <main className={active.id === 'overview' ? 'main-ov' : 'main'}>
+          <Tab {...ctx} />
+        </main>
 
         <div className="footer">
-          All patients, sites, staff and results are synthetic, generated to mirror the CMS ACCESS Model rules. Measure targets, validity and
-          reporting windows: CMS <i>ACCESS Model Payment Amounts and Performance Targets</i>; payment, withhold and reconciliation
-          formulas: ACCESS Request for Applications (pp. 27–30, Appendix C). Pipeline: R (simulate → clean → rules engine → SQL worklists) →
-          JSON → this static React app.
+          All patients, sites, staff and results are synthetic, generated to follow the CMS ACCESS Model rules. Not affiliated with CMS or any
+          provider. Targets, validity and reporting windows: CMS <i>ACCESS Model Payment Amounts and Performance Targets</i>. Payment, withhold and
+          reconciliation: ACCESS Request for Applications, pp. 27–30 and Appendix C. Built with R and SQL, shown in React.
         </div>
       </div>
       {patient && <PatientDrawer aid={patient} a={byId[patient]} subs={data.subs} exc={data.exc} meta={data.meta} onClose={() => setPatient(null)} />}

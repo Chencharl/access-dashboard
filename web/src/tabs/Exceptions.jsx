@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Columns, HBars, Legend, LineChart, Sev, TipBody } from '../charts.jsx'
+import { Columns, HBars, Legend, LineChart, Sev, TabLead, TipBody } from '../charts.jsx'
 import { EXC_ORDER, SEV_STYLE, TRACK_COLOR, addDays, daysBetween, download, fmtDate, fmtInt, toCSV } from '../lib.js'
 
 const SEV_RANK = { Critical: 0, High: 1, Medium: 2 }
@@ -67,11 +67,16 @@ export default function Exceptions({ F, exc, byId, meta, snaps, openPatient }) {
     { label: 'track', get: (e) => byId[e.aid].track }, { label: 'measure', get: (e) => e.measure }, { label: 'detail', get: (e) => e.detail },
     { label: 'due_date', get: (e) => e.due_date }, { label: 'days_left', get: (e) => e.days_left }, { label: 'days_open', get: (e) => e.days_open }]))
 
+  const crit = exc.filter((e) => e.severity === 'Critical').length
+  const top = byCoach.length ? [...byCoach].sort((a, b) => b.value - a.value)[0] : null
+  const due14 = exc.filter((e) => e.days_left != null && e.days_left >= 0 && e.days_left <= 14).length
   return (
     <div className="grid">
-      <div className="tiles" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
+      <TabLead title={`${fmtInt(crit)} critical exceptions need action before their CMS deadline`}
+        sub={`${fmtInt(exc.length)} open in total, ${fmtInt(due14)} due within 14 days.${top ? ` ${top.label} owns the most, with ${fmtInt(top.value)} open.` : ''}`} />
+      <div className="tiles" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))' }}>
         {EXC_ORDER.map((t) => (
-          <button key={t} className="tile" style={{ textAlign: 'left', cursor: 'pointer', outline: type === t ? '2px solid var(--accent)' : 'none' }}
+          <button key={t} className={'tile' + (type === t ? ' sel' : '')} style={{ textAlign: 'left', cursor: 'pointer', paddingLeft: 8 }}
             onClick={() => setType(type === t ? '' : t)}>
             <div className="label">{labels[t]}</div>
             <div className="value tnum">{fmtInt(counts[t].n)}</div>

@@ -5,8 +5,9 @@ import React, { createContext, useContext, useEffect, useLayoutEffect, useRef, u
 
 // ---------- tooltip ----------
 const TipCtx = createContext(null)
-export function TooltipProvider({ children }) {
+export function TooltipProvider({ children, resetKey }) {
   const [tip, setTip] = useState(null)
+  useEffect(() => setTip(null), [resetKey])
   const api = useRef({
     show: (content, e) => setTip({ content, x: e.clientX, y: e.clientY }),
     hide: () => setTip(null),
@@ -318,4 +319,8 @@ export function Pill({ cat, style }) {
 export function Sev({ s, styles }) {
   const st = styles[s]
   return <span className="sev"><span className="dot" style={{ width: 9, height: 9, borderRadius: 3, background: st.color, display: 'inline-block' }} />{s}</span>
+}
+
+export function TabLead({ title, sub }) {
+  return <div className="tab-lead"><h2>{title}</h2>{sub && <p>{sub}</p>}</div>
 }

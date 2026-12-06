@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { HBars, TipBody } from '../charts.jsx'
+import { HBars, TabLead, TipBody } from '../charts.jsx'
 import { ALLOWED, TRACKS, TRACK_COLOR, fmtInt, fmtMoney, fmtPct, money, scenarioOAR, sum, summarize } from '../lib.js'
 
 function Slider({ label, value, set, max = 1, hint }) {
@@ -46,6 +46,8 @@ export default function Reconciliation({ F, meta }) {
 
   return (
     <div className="grid">
+      <TabLead title={recovered > 0 ? `This plan wins back ${fmtMoney(recovered)} of the ${fmtMoney(base.reduction)} payment cut` : `Expected payment cut: ${fmtMoney(base.reduction)}`}
+        sub={`Projected rate moves from ${fmtPct(s.proj)} to ${fmtPct(oar2)}. Move the levers to test other plans; the CMS formula is spelled out below.`} />
       <div className="grid g-1-2">
         <div className="card">
           <h3>Scenario</h3>

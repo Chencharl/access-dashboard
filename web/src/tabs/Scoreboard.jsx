@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react'
-import { Columns, Legend, LineChart, TipBody } from '../charts.jsx'
+import { Columns, Legend, LineChart, TabLead, TipBody } from '../charts.jsx'
 import { CAT, countBy, fmtInt, fmtPct, summarize } from '../lib.js'
 import { groupSummaries } from './Overview.jsx'
 
 const MEASURE_ORDER = ['BP', 'WT', 'A1C', 'LDL', 'PHQ9', 'GAD7', 'PI', 'PF', 'NRS']
-const MSHORT = { BP: 'BP', WT: 'Weight', A1C: 'HbA1c', LDL: 'LDL-C', PHQ9: 'PHQ-9', GAD7: 'GAD-7', PI: 'PROMIS-PI', PF: 'PROMIS-PF', NRS: 'Pain NRS' }
+const MSHORT = { BP: 'BP', WT: 'Weight', A1C: 'HbA1c', LDL: 'LDL-C', PHQ9: 'PHQ-9', GAD7: 'GAD-7', PI: 'Pain int.', PF: 'Function', NRS: 'Pain NRS' }
 const MLONG = { BP: 'Blood pressure', WT: 'Weight/BMI', A1C: 'HbA1c', LDL: 'LDL-C', PHQ9: 'PHQ-9', GAD7: 'GAD-7', PI: 'PROMIS pain interference', PF: 'PROMIS physical function', NRS: 'Pain NRS' }
 
 // sequential blue ramp for a 0..1 value; label ink flips on dark steps
@@ -55,8 +55,12 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
     return { a, nm }
   }).sort((x, y) => y.a.day - x.a.day).slice(0, 12), [F])
 
+  const lo = groups.find((g) => g.s.proj != null)
+  const DIM = { coach: 'coach', site_name: 'site', panel: 'clinician panel', track: 'track' }
   return (
     <div className="grid">
+      {lo && <TabLead title={`${lo.key} projects lowest of ${groups.length} at ${fmtPct(lo.s.proj)}, against ${fmtPct(net.proj)} for the network`}
+        sub={`Ranked by ${DIM[dim] || dim}. Groups that lose the most patients to data problems sit at the bottom, even when their care results are close to average.`} />}
       <div className="grid g2">
         <div className="card">
           <h3>Attainment by OAP measure</h3>

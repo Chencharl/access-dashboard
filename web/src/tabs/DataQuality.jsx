@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Columns, HBars, Legend, LineChart } from '../charts.jsx'
+import { Columns, HBars, Legend, LineChart, TabLead } from '../charts.jsx'
 import { fhirObservation, fmtDate, fmtInt, fmtPct } from '../lib.js'
 import { loadSeries } from '../PatientDrawer.jsx'
 
@@ -42,6 +42,8 @@ export default function DataQuality({ F, subs, meta }) {
   const dq = meta.dq_log
   return (
     <div className="grid">
+      <TabLead title={`${fmtPct(nRej / (S.length || 1))} of submissions to CMS were rejected, and most could be caught before sending`}
+        sub={`${fmtInt(S.length)} measure submissions in ${weekly.keys.length} weekly batches. The checks below run on every batch before it leaves.`} />
       <div className="card">
         <h3>Pipeline</h3>
         <div className="desc">Every number on this dashboard comes out of a reproducible R pipeline. Each fix and flag is logged (table below).</div>
