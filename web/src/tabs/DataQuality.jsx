@@ -45,7 +45,7 @@ export default function DataQuality({ F, subs, meta }) {
       <div className="card">
         <h3>Pipeline</h3>
         <div className="desc">Every number on this dashboard comes out of a reproducible R pipeline. Each fix and flag is logged (table below).</div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 10 }}>
+        <div className="steps">
           {STEPS.map(([t, d], i) => (
             <div key={t} style={{ border: '1px solid var(--border)', borderRadius: 8, padding: '10px 12px', background: i === 2 ? 'var(--accent-wash)' : 'var(--surface-2)' }}>
               <div className="small muted">Step {i + 1}</div>
