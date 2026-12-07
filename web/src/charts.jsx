@@ -114,7 +114,7 @@ export function HBars({ rows, max, format = (v) => v, refLine, labelWidth = 150,
 
 // ---------- line chart with crosshair ----------
 // series: [{name, color, values: [number|null]}], x: [labels]
-export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, yMin = 0, refLine, xFormat = (v) => v, endLabels = true, vmarks = [], xStep, bands = [] }) {
+export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, yMin = 0, refLine, xFormat = (v) => v, endLabels = true, vmarks = [], xStep, bands = [], ranges = [] }) {
   const [ref, w] = useWidth()
   const tip = useTip()
   const [hover, setHover] = useState(null)
@@ -155,6 +155,14 @@ export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, y
           <g key={b.label}>
             <rect x={X(b.from)} y={m.t} width={Math.max(0, X(b.to) - X(b.from))} height={ph} fill={b.fill} opacity={b.opacity ?? 0.07} />
             <text x={(X(b.from) + X(b.to)) / 2} y={m.t + ph - 8} textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--text-secondary)">{b.label}</text>
+          </g>
+        ))}
+        {ranges.map((r) => (
+          <g key={r.label}>
+            <rect x={X(r.from)} y={Y(r.hi)} width={Math.max(0, X(r.to) - X(r.from))} height={Math.max(0, Y(r.lo) - Y(r.hi))} fill={r.fill} opacity={r.opacity ?? 0.22} />
+            <line x1={X(r.from)} x2={X(r.to)} y1={Y(r.hi)} y2={Y(r.hi)} stroke={r.fill} strokeOpacity="0.8" strokeDasharray="3 3" />
+            <line x1={X(r.from)} x2={X(r.to)} y1={Y(r.lo)} y2={Y(r.lo)} stroke={r.fill} strokeOpacity="0.8" strokeDasharray="3 3" />
+            <text x={X(r.to)} y={Y(r.hi) - 6} textAnchor="end" fontSize="11.5" fontWeight="600" fill="var(--text-secondary)">{r.label}</text>
           </g>
         ))}
         {vmarks.map((vm) => {

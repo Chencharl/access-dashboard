@@ -21,11 +21,25 @@ export default function Overview({ F, exc, snaps, subs, meta, setTab, tourOn, se
   const { close, safe, needNet, nBetter, s, hist, mo, oar, oarCI, above, cushion, perPoint, pre, preOk, preCut, expectedBack, scheduled, expected,
     rejAfter, rate, bAfter, onTime, ops, sites, below, smallList, windows30, nCenters, states, headline, series, lossSeries, iLaunch } = X
   const tiers = [['below', below], ['close', close], ['safe', safe]]
+  // Normal range: today's likely range drawn over the recent weeks that stayed inside it
+  const [rLo, rHi] = oarCI
+  const lastI = series.reduce((k, v, i) => (v == null ? k : i), -1)
+  let fromI = lastI
+  if (rLo != null) while (fromI > 0 && series[fromI - 1] != null && series[fromI - 1] >= rLo && series[fromI - 1] <= rHi) fromI--
+  const nIn = lastI - fromI + 1
+  if (nIn < 3) fromI = Math.max(series.findIndex((v) => v != null), lastI - 3)
+  const i0 = Math.max(0, series.findIndex((v) => v != null))   // start the chart at the first scored week
+  const range = rLo != null && lastI > 0 ? { from: fromI - i0, to: lastI - i0, lo: rLo, hi: rHi, label: `Normal range ${fmtCI(oarCI)}`, fill: 'var(--cash-1)' } : null
+  const halfPts = rLo != null ? Math.round(((rHi - rLo) / 2) * 100) : null
+  const rangeNote = !range ? '' : (nIn >= 3
+    ? `Shaded: the normal range, ${fmtCI(oarCI)}. Every week since ${fmtDate(hist[fromI].date)} is inside it, so the ups and downs are noise, not a trend.`
+    : `Shaded: the normal range for today's score, ${fmtCI(oarCI)}. A week outside it is a real change, not noise.`)
+    + (rLo >= rules.oat ? ' All of it is above 50%.' : ' Its low end is below 50%, so an ordinary week could fall under the line.')
   const steps = [
     { sel: '[data-tour="headline"]', title: 'The bottom line', text: `How much of this year's Medicare payment we expect to collect, and the one score that decides it. CMS pays in full when at least half of our patients meet all their health goals.` },
     { sel: '[data-tour="money"]', title: 'Where the money is', text: 'Paid so far, still to come, held back by CMS until the year ends, and what is already lost.' },
     { sel: '[data-tour="why"]', title: 'Why the score is what it is', text: 'Two things make the score: patients who are on target, and patients whose data is complete. A patient with missing data counts as a miss.' },
-    { sel: '[data-tour="trend"]', title: 'What changed', text: 'The score week by week. On Oct 1 we started four weekly routines, marked by the dashed line.' },
+    { sel: '[data-tour="trend"]', title: 'What changed', text: 'The score week by week. On Oct 1 we started four weekly routines, marked by the dashed line. The shaded band is the normal range: moves inside it are noise.' },
     { sel: '[data-tour="fix"]', title: 'What we did', text: `The four routines, before and after. ${nBetter === ops.length ? 'All of them' : `${nBetter} of ${ops.length}`} improved.` },
     { sel: '[data-tour="risk"]', title: 'What could still go wrong', text: 'Every center measured against the same line. Red is below it, amber is close to it, green is safe.' },
     { sel: '[data-tour="centers"]', title: 'Every center', text: 'The detail behind the risk view. Switch between table, bar and scatter, or download it as an image or CSV.' },
@@ -102,7 +116,7 @@ export default function Overview({ F, exc, snaps, subs, meta, setTab, tourOn, se
       </div>
 
       <section className="block grid g-3-2">
-        <ChartFrame className="panel" tour="trend" info={<Info title="How the weekly line is built">Each week is scored using only the data we had that week, so past points never change. Weeks with fewer than 50 patients being scored are left out.</Info>}
+        <ChartFrame className="panel" tour="trend" info={<Info title="Reading this chart">Each week is scored using only the data we had that week, so past points never change. Weeks with fewer than 50 patients being scored are left out.{range && <><br /><br />The shaded band is the normal range. With {fmtInt(s.assess)} patients scored, chance alone moves the score about {halfPts} points either way; it is the same likely range shown at the top. A week inside the band needs no action. A week outside it, or several weeks moving the same way, is a real change.</>}</Info>}
           title={preOk ? `The score rose from ${fmtPct(pre.cur)} to ${fmtPct(oar)} after our data work started` : 'Score, week by week'}
           filename="patients_meeting_goals_weekly" views={['line', 'table']} note="Synthetic ACCESS demo data."
           rows={hist.filter((h) => h.assess >= 50).map((h) => ({ date: h.date, oar: h.cur, loss: h.loss, assess: h.assess }))}
@@ -110,11 +124,11 @@ export default function Overview({ F, exc, snaps, subs, meta, setTab, tourOn, se
             { key: 'loss', label: 'Missing data', num: true, fmt: (v) => fmtPct(v, 1) }, { key: 'assess', label: 'Patients scored', num: true }]}
           render={{ line: () => (<>
             <Legend items={[{ label: 'Patients meeting all goals', color: 'var(--cash-1)', line: true }, { label: 'Patients with missing data', color: 'var(--risk)', line: true }]} />
-            <LineChart x={hist.map((h) => h.date)} xFormat={fmtDate} yFormat={(v) => fmtPct(v)} yMax={1} height={400} endLabels={false}
-              refLine={{ value: rules.oat, label: '50%: full payment' }} vmarks={iLaunch > 0 ? [{ i: iLaunch, label: 'Data work starts' }] : []}
-              series={[{ name: 'Meeting all goals', color: 'var(--cash-1)', values: series }, { name: 'Missing data', color: 'var(--risk)', values: lossSeries }]} />
+            <LineChart x={hist.slice(i0).map((h) => h.date)} xFormat={fmtDate} yFormat={(v) => fmtPct(v)} yMax={1} height={400} endLabels={false}
+              refLine={{ value: rules.oat, label: '50%: full payment' }} vmarks={iLaunch > i0 ? [{ i: iLaunch - i0, label: 'Data work starts' }] : []} ranges={range ? [range] : []}
+              series={[{ name: 'Meeting all goals', color: 'var(--cash-1)', values: series.slice(i0) }, { name: 'Missing data', color: 'var(--risk)', values: lossSeries.slice(i0) }]} />
           </>) }}>
-          <p className="note">Each week is scored with only the data we had that week.</p>
+          <p className="note">{rangeNote} Each week uses only the data we had that week.</p>
         </ChartFrame>
         <div className="panel" data-tour="fix">
           <h3>{nBetter === ops.length ? `What we changed on Oct 1: all ${ops.length} measures improved` : `What we changed on Oct 1: ${nBetter} of ${ops.length} measures improved`}
