@@ -12,7 +12,7 @@ export default function Overview({ F, exc, snaps, subs, meta, setTab }) {
   const rules = meta.rules
   const go = (t) => (e) => { e.preventDefault(); setTab(t) }
   const X = useMemo(() => computeSummary({ F, exc, snaps, subs, meta }), [F, exc, snaps, subs, meta])
-  const { s, hist, mo, oar, oarCI, above, cushion, perPoint, iPre, pre, preOk, preCut, expectedBack, scheduled, expected,
+  const { nBetter, s, hist, mo, oar, oarCI, above, cushion, perPoint, iPre, pre, preOk, preCut, expectedBack, scheduled, expected,
     rejAfter, rate, bAfter, onTime, ops, sites, below, smallList, windows30, nCenters, states, headline, series, lossSeries, iLaunch } = X
   return (
     <div className="ov">
@@ -75,29 +75,41 @@ export default function Overview({ F, exc, snaps, subs, meta, setTab }) {
             { key: 'loss', label: 'Cannot be scored', num: true, fmt: (v) => fmtPct(v, 1) }, { key: 'assess', label: 'Assessable', num: true }]}
           render={{ line: () => (<>
             <Legend items={[{ label: 'Interim OAR', color: 'var(--cash-1)', line: true }, { label: 'Assessable cohort CMS cannot score', color: 'var(--risk)', line: true }]} />
-            <LineChart x={hist.map((h) => h.date)} xFormat={fmtDate} yFormat={(v) => fmtPct(v)} yMax={1} height={260} endLabels={false}
+            <LineChart x={hist.map((h) => h.date)} xFormat={fmtDate} yFormat={(v) => fmtPct(v)} yMax={1} height={400} endLabels={false}
               refLine={{ value: rules.oat, label: 'CMS target 50%' }} vmarks={iLaunch > 0 ? [{ i: iLaunch, label: 'Data operations start' }] : []}
               series={[{ name: 'Interim OAR', color: 'var(--cash-1)', values: series }, { name: 'Cannot be scored', color: 'var(--risk)', values: lossSeries }]} />
           </>) }}>
           <p className="note">Rules engine re-run on the data available each week. Weeks with fewer than 50 assessable beneficiaries are left out.</p>
         </ChartFrame>
         <div className="panel">
-          <h3>What we changed on Oct 1, and what moved</h3>
+          <h3>{nBetter === ops.length ? `All ${ops.length} measures moved the right way after Oct 1` : `${nBetter} of ${ops.length} measures moved the right way after Oct 1`}</h3>
           <div className="ops">
             {ops.map((o) => {
-              const better = o.before != null && o.after != null && (o.good === 'up' ? o.after > o.before : o.after < o.before)
+              const lo = Math.min(o.before ?? 0, o.after ?? 0), hi = Math.max(o.before ?? 0, o.after ?? 0)
+              const tone = o.better ? 'good' : 'bad'
               return (
                 <div className="op" key={o.what}>
-                  <div className="op-t"><b>{o.what}</b><span>{o.how}</span></div>
-                  <div className="op-m">
-                    <span className="op-metric">{o.metric}</span>
-                    <span className="op-nums"><span className="was">{fmtPct(o.before)}</span><span className="arrow">→</span><b className={better ? 'up' : ''}>{fmtPct(o.after)}</b></span>
+                  <div className="op-top">
+                    <div className="op-t"><b>{o.what}</b><span>{o.how}</span></div>
+                    {o.ok && <span className={'verdict ' + tone}>{o.better ? '✓ Better' : '✕ Worse'}</span>}
                   </div>
+                  <div className="op-m">
+                    <span className="op-metric">{o.metric} <em>{o.good === 'up' ? '↑ higher is better' : '↓ lower is better'}</em></span>
+                    <span className={'op-delta ' + tone}>{o.change}</span>
+                  </div>
+                  {o.ok && (
+                    <div className="db" role="img" aria-label={`${o.metric}: ${fmtPct(o.before)} before, ${fmtPct(o.after)} after, ${o.better ? 'better' : 'worse'}`}>
+                      <div className="db-track" />
+                      <div className={'db-seg ' + tone} style={{ left: pct(lo), width: `${(hi - lo) * 100}%` }} />
+                      <div className="db-dot was" style={{ left: pct(o.before) }}><span>{fmtPct(o.before)}</span></div>
+                      <div className={'db-dot now ' + tone} style={{ left: pct(o.after) }}><span>{fmtPct(o.after)}</span></div>
+                    </div>
+                  )}
                 </div>
               )
             })}
           </div>
-          <p className="note">Before: the week before Oct 1, or deadlines before Oct 1. After: today, or deadlines since Oct 1.</p>
+          <p className="note">Hollow dot = before Oct 1 (the week before launch, or deadlines before it). Solid dot = now. Scale 0–100%.</p>
         </div>
       </section>
 

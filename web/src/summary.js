@@ -54,6 +54,16 @@ export function computeSummary({ F, exc, snaps, subs, meta }) {
       metric: 'Assessable cohort lost to follow-up', before: preOk ? ltfuShare(pre) : null, after: s.assess ? s.ltfu / s.assess : null, good: 'down' },
   ]
 
+  ops.forEach((o) => {
+    o.ok = o.before != null && o.after != null
+    o.better = o.ok && (o.good === 'up' ? o.after > o.before : o.after < o.before)
+    o.pts = o.ok ? Math.round((o.after - o.before) * 100) : null
+    o.rel = o.ok && o.before ? (o.after - o.before) / o.before : null
+    o.change = !o.ok ? '' : `${o.pts > 0 ? '+' : o.pts < 0 ? '−' : ''}${Math.abs(o.pts)} pts` +
+      (o.good === 'down' && o.rel <= -0.3 ? `, ${Math.round(-o.rel * 100)}% fewer` : '')
+  })
+  const nBetter = ops.filter((o) => o.better).length
+
   // ---- remaining risk ----
   const sites = groupSummaries(F, 'site_name').filter((x) => x.s.assess >= SMALL_N).map((x) => {
     const h = history(x.rows, snaps, Object.keys(meta.exc_types))
@@ -72,7 +82,7 @@ export function computeSummary({ F, exc, snaps, subs, meta }) {
   const lossSeries = hist.map((h) => (h.assess >= 50 ? h.loss : null))
   const iLaunch = hist.findIndex((h) => h.date >= OPS_LAUNCH)
 
-  return { rules, s, hist, mo, oar, oarCI, above, cushion, perPoint, iPre, pre, preOk, preCut, expectedBack, scheduled, expected,
+  return { nBetter, rules, s, hist, mo, oar, oarCI, above, cushion, perPoint, iPre, pre, preOk, preCut, expectedBack, scheduled, expected,
     rejBefore, rejAfter, rate, bBefore, bAfter, onTime, ops, sites, below, smallList, windows30, nCenters, states, headline, series, lossSeries, iLaunch }
 }
 
@@ -105,9 +115,11 @@ export function summaryMarkdown(X, meta, filterText) {
   L.push('')
   L.push('## What changed on Oct 1')
   L.push('')
-  L.push('| Workstream | Measure | Before | After |')
-  L.push('|---|---|---:|---:|')
-  ops.forEach((o) => L.push(`| ${o.what} | ${o.metric} | ${fmtPct(o.before)} | ${fmtPct(o.after)} |`))
+  L.push(`${X.nBetter} of ${ops.length} measures moved the right way.`)
+  L.push('')
+  L.push('| Workstream | Measure | Better if | Before | After | Result |')
+  L.push('|---|---|---|---:|---:|---|')
+  ops.forEach((o) => L.push(`| ${o.what} | ${o.metric} | ${o.good === 'up' ? 'higher' : 'lower'} | ${fmtPct(o.before)} | ${fmtPct(o.after)} | ${o.better ? 'Better' : 'Worse'} (${o.change}) |`))
   L.push('')
   L.push('## Remaining risk')
   L.push('')
