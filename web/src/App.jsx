@@ -49,6 +49,7 @@ export default function App() {
   const [dataOpen, setDataOpen] = useState(false)
   const [viewFile, setViewFile] = useState(null)
   const [menu, setMenu] = useState(false)
+  const [tourOn, setTourOn] = useState(false)
 
   useEffect(() => {
     // local/site_names.json exists only on a private machine (gitignored): it maps site_id to real center names
@@ -88,7 +89,7 @@ export default function App() {
   const Tab = active.C
   const nSelect = Object.values(f).filter((v) => v).length
   const nFilters = tracks.length + nSelect
-  const ctx = { ...data, F, exc, byId, openPatient: setPatient, setTab, setFilter: (k, v) => setF((o) => ({ ...o, [k]: v })), openFile: setViewFile }
+  const ctx = { ...data, F, exc, byId, openPatient: setPatient, setTab, setFilter: (k, v) => setF((o) => ({ ...o, [k]: v })), openFile: setViewFile, tourOn, setTourOn }
   const filterText = [tracks.length ? `track ${tracks.join(', ')}` : '', ...FILTERS.filter(({ key }) => f[key]).map(({ key, label, fmt }) => `${label} ${fmt ? fmt(f[key] === 'true') : f[key]}`)].filter(Boolean).join('; ')
   const stamp = `${data.meta.asof}${filterText ? '_filtered' : ''}`
   const exportMd = () => download(`ACCESS_summary_${stamp}.md`, summaryMarkdown(computeSummary({ F, exc, snaps: data.snaps, subs: data.subs, meta: data.meta }), data.meta, filterText))
@@ -111,7 +112,8 @@ export default function App() {
               </button>
             ))}
           </nav>
-          <div className="head-tools no-print">
+          <div className="head-tools no-print" data-tour="tools">
+            <button className="tool-btn" onClick={() => { setTab('overview'); setTimeout(() => setTourOn(true), 150) }}>Guide</button>
             <button className="tool-btn" onClick={() => setDataOpen(true)}>Raw data</button>
             <div className="menu-wrap">
               <button className="tool-btn primary" onClick={() => setMenu((m) => !m)} aria-expanded={menu}>Export</button>

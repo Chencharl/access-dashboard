@@ -172,7 +172,7 @@ export function ScatterChart({ rows, xLabel, yLabel, xFormat = (v) => v, yFormat
 
 // ---------- chart frame: view switcher + export ----------
 // views: array of keys; render: { [key]: () => element } (bar/pie/table get defaults from rows/columns)
-export function ChartFrame({ title, desc, note, filename, rows = [], columns, views = ['bar', 'table'], render = {}, format = fmtInt, initial, children, className = 'card' }) {
+export function ChartFrame({ title, desc, note, filename, rows = [], columns, views = ['bar', 'table'], render = {}, format = fmtInt, initial, children, className = 'card', tour, info }) {
   const [view, setView] = useState(initial || views[0])
   const body = useRef(null)
   const cols = columns || [{ key: 'label', label: 'Item' }, { key: 'value', label: 'Value', num: true, fmt: (v) => format(v) }]
@@ -188,9 +188,9 @@ export function ChartFrame({ title, desc, note, filename, rows = [], columns, vi
           : null
   const hasSvg = view !== 'table'
   return (
-    <div className={className + ' frame'}>
+    <div className={className + ' frame'} data-tour={tour}>
       <div className="frame-head">
-        <h3>{title}</h3>
+        <h3>{title}{info}</h3>
         <div className="frame-tools no-print">
           {views.length > 1 && (
             <div className="seg sm" role="group" aria-label="Chart type">
@@ -295,6 +295,92 @@ export function DatasetList({ files, onOpen }) {
           ))}
         </div>
       ))}
+    </div>
+  )
+}
+
+// ---------- "i" info popover: a short plain explanation on demand ----------
+export function Info({ title, children, align = 'left' }) {
+  const [open, setOpen] = useState(false)
+  const [side, setSide] = useState(align)
+  const ref = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    const r = ref.current?.getBoundingClientRect()
+    if (r) setSide(r.left + 340 > window.innerWidth ? 'right' : 'left')
+    const out = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
+    const esc = (e) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('mousedown', out); document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('mousedown', out); document.removeEventListener('keydown', esc) }
+  }, [open])
+  return (
+    <span className="info-wrap no-print" ref={ref}>
+      <button type="button" className={'info-btn' + (open ? ' on' : '')} aria-expanded={open} aria-label={`What is ${title}?`}
+        onClick={(e) => { e.stopPropagation(); setOpen((o) => !o) }}>i</button>
+      {open && (
+        <span className={'info-pop ' + side} role="note">
+          <b>{title}</b>
+          <span>{children}</span>
+        </span>
+      )}
+    </span>
+  )
+}
+
+// ---------- guided tour: dim the page, light up one section at a time ----------
+export function Tour({ steps, onClose }) {
+  const [i, setI] = useState(0)
+  const [rect, setRect] = useState(null)
+  const step = steps[i]
+  useEffect(() => {
+    const el = document.querySelector(step.sel)
+    if (!el) { setRect(null); return }
+    const vh = window.innerHeight
+    const r0 = el.getBoundingClientRect()
+    el.scrollIntoView({ block: r0.height > vh * 0.62 ? 'start' : 'center', behavior: 'smooth' })
+    const upd = () => { const r = el.getBoundingClientRect(); setRect({ top: r.top, left: r.left, width: r.width, height: r.height }) }
+    upd()
+    const t = setInterval(upd, 60)
+    const stop = setTimeout(() => clearInterval(t), 900)
+    window.addEventListener('scroll', upd); window.addEventListener('resize', upd)
+    return () => { clearInterval(t); clearTimeout(stop); window.removeEventListener('scroll', upd); window.removeEventListener('resize', upd) }
+  }, [i, step.sel])
+  useEffect(() => {
+    const k = (e) => {
+      if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowRight' || e.key === 'Enter') setI((v) => (v < steps.length - 1 ? v + 1 : (onClose(), v)))
+      else if (e.key === 'ArrowLeft') setI((v) => Math.max(0, v - 1))
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [steps.length, onClose])
+  const pad = 10, vw = window.innerWidth, vh = window.innerHeight
+  let cap = { left: 24, bottom: 24 }
+  if (rect) {
+    const w = Math.min(420, vw - 32)
+    const left = Math.max(16, Math.min(rect.left, vw - w - 16))
+    const below = vh - (rect.top + rect.height + pad)
+    if (below > 200) cap = { left, top: rect.top + rect.height + pad + 12 }
+    else if (rect.top - pad > 200) cap = { left, bottom: vh - rect.top + pad + 12 }
+    else cap = { right: 24, bottom: 24 }
+  }
+  return (
+    <div className="tour no-print" role="dialog" aria-label="Guided tour">
+      <div className="tour-block" onClick={onClose} />
+      {rect && <div className="tour-hole" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }} />}
+      <div className="tour-card" style={cap}>
+        <div className="tour-step">{i + 1} of {steps.length}</div>
+        <h4>{step.title}</h4>
+        <p>{step.text}</p>
+        <div className="tour-dots">{steps.map((_, k) => <i key={k} className={k === i ? 'on' : ''} />)}</div>
+        <div className="tour-nav">
+          <button className="link-btn" onClick={onClose}>Exit</button>
+          <span>
+            <button className="tool-btn" disabled={i === 0} onClick={() => setI(i - 1)}>Back</button>
+            <button className="tool-btn primary" onClick={() => (i < steps.length - 1 ? setI(i + 1) : onClose())}>{i < steps.length - 1 ? 'Next' : 'Done'}</button>
+          </span>
+        </div>
+      </div>
     </div>
   )
 }
