@@ -328,7 +328,8 @@ export function Info({ title, children, align = 'left' }) {
 }
 
 // ---------- guided tour: dim the page, light up one section at a time ----------
-export function Tour({ steps, onClose }) {
+export function Tour({ steps: all, onClose }) {
+  const [steps] = useState(() => { const live = all.filter((x) => document.querySelector(x.sel)); return live.length ? live : all })
   const [i, setI] = useState(0)
   const [rect, setRect] = useState(null)
   const step = steps[i]

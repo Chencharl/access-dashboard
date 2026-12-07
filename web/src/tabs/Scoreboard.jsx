@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { Columns, Legend, LineChart, TabLead, TipBody } from '../charts.jsx'
-import { ChartFrame } from '../tools.jsx'
+import { ChartFrame, Info, Tour } from '../tools.jsx'
 import { CAT, countBy, fmtInt, fmtNN, fmtPct, summarize } from '../lib.js'
 import { groupSummaries } from './Overview.jsx'
 
@@ -10,7 +10,7 @@ const MSHORT = { BP: 'BP', WT: 'Weight', A1C: 'HbA1c', LDL: 'LDL-C', PHQ9: 'PHQ-
 const MLONG = { BP: 'Blood pressure', WT: 'Weight/BMI', A1C: 'HbA1c', LDL: 'LDL-C', PHQ9: 'PHQ-9', GAD7: 'GAD-7', PI: 'PROMIS pain interference', PF: 'PROMIS physical function', NRS: 'Pain NRS' }
 
 
-export default function Scoreboard({ F, exc, meta, openPatient }) {
+export default function Scoreboard({ F, exc, meta, openPatient, tourOn, setTourOn }) {
   const [dim, setDim] = useState('coach')
   const excN = useMemo(() => countBy(exc, (e) => e.aid), [exc])
 
@@ -57,12 +57,21 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
   const lo = groups.find((g) => g.s.cur != null && g.s.assess >= SMALL_N)
   const nBelow = groups.filter((g) => g.s.cur != null && g.s.cur < 0.5 && g.s.assess >= SMALL_N).length
   const DIM = { coach: 'coach', site_name: 'site', panel: 'clinician panel', track: 'track' }
+  const steps = [
+    { sel: '[data-tour="out-lead"]', title: 'Who needs help first', text: 'The lowest group, compared with the whole network, and how many groups are below the 50% line.' },
+    { sel: '[data-tour="out-measures"]', title: 'Which health measure holds patients back', text: 'For each measure: met, not met, or no follow-up value yet. A patient has to meet every one of their measures to count.' },
+    { sel: '[data-tour="out-time"]', title: 'Time in the program', text: 'Patients who stay longer reach their goals more often, but more of them also stop sending data. Both lines matter.' },
+    { sel: '[data-tour="out-board"]', title: 'The scoreboard', text: 'Every coach, center, clinician panel or track, lowest first. Switch the grouping with the buttons on the right.' },
+    { sel: '[data-tour="out-review"]', title: 'For the clinicians', text: 'Patients whose data is fine but who are not at goal yet. This is a care question, so the list goes to the clinician panel.' },
+  ]
   return (
     <div className="grid">
-      {lo && <TabLead title={`${lo.key} is lowest at ${fmtPct(lo.s.cur)}, against ${fmtPct(net.cur)} for the network. ${nBelow} of ${groups.length} ${nBelow === 1 ? 'is' : 'are'} below 50%.`}
+      {tourOn && <Tour steps={steps} onClose={() => setTourOn(false)} />}
+      {lo && <TabLead tour="out-lead" info={<Info title="Why small groups are flagged">A rate from a small group jumps around: with 12 patients, one patient moves it 8 points. Groups with fewer than 30 patients being scored are marked "small n" so nobody over-reads them.</Info>} title={`${lo.key} is lowest at ${fmtPct(lo.s.cur)}, against ${fmtPct(net.cur)} for the network. ${nBelow} of ${groups.length} ${nBelow === 1 ? 'is' : 'are'} below 50%.`}
         sub={`Ranked by ${DIM[dim] || dim}, lowest first. Groups under ${SMALL_N} patients being scored are flagged: with 12 patients, one patient moves the rate 8 points.`} />}
       <div className="grid g2">
-        <ChartFrame title={measTitle}
+        <ChartFrame title={measTitle} tour="out-measures"
+          info={<Info title="Reading the measures">Each patient has two to four required measures depending on their track, for example blood pressure and weight. Met: at goal. Not met: measured but not at goal. No follow-up yet: the first value is in, the next one is not due or not sent yet.</Info>}
           filename="measures_by_status"
           views={['columns', 'table']}
           rows={meas.map((x) => ({ measure: MLONG[x.m] || x.m, met: x.Met, notmet: x['Not met'], wait: x['Awaiting follow-up'] }))}
@@ -76,7 +85,8 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
               { name: 'Not met', color: 'var(--serious)', values: meas.map((x) => x['Not met']) },
               { name: 'Awaiting follow-up', color: 'var(--neutral-2)', values: meas.map((x) => x['Awaiting follow-up']) }]} />
           </>) }} />
-        <ChartFrame title={matTitle}
+        <ChartFrame title={matTitle} tour="out-time"
+          info={<Info title="Why both lines rise" align="right">Care takes time to work, so the longer patients stay, the more reach their goals. But the longer they stay, the more chances they have to miss a check-in or go quiet. That is why keeping data complete matters more later in the year.</Info>}
           filename="care_quality_by_time_in_care"
           views={['line', 'table']}
           rows={maturity.map((m) => ({ days: m.label, care: m.clin, loss: m.loss, n: m.n }))}
@@ -92,10 +102,10 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
           </>) }} />
       </div>
 
-      <div className="card">
+      <div className="card" data-tour="out-board">
         <div className="toolbar">
           <div style={{ marginRight: 'auto' }}>
-            <h3>Scoreboard</h3>
+            <h3>Scoreboard<Info title="The columns">Meeting all goals is the CMS score; the tick on each bar is the 50% line. On target and Complete data are its two parts. Missed windows: quarterly check-ins already missed. Baselines by day 60: first measurements sent on time. Open exceptions: items on the worklist.</Info></h3>
             <div className="desc" style={{ marginBottom: 0 }}>Lowest first. Counts are patients meeting all goals / patients being scored; the tick on each bar is the 50% full-payment line. Meeting all goals = on target × complete data.</div>
           </div>
           <div className="chips">
@@ -134,8 +144,8 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
         </div>
       </div>
 
-      <div className="card">
-        <h3>Clinical review list</h3>
+      <div className="card" data-tour="out-review">
+        <h3>Clinical review list<Info title="Why a separate list">The data team can fix late or missing data. It cannot fix a blood pressure that is still high. These patients need a clinician to adjust their care plan.</Info></h3>
         <div className="desc">Data is current and valid, but at least one measure is off target. Longest in care first. These go to the clinician panel, not the data team.</div>
         <div className="table-wrap">
           <table className="t">

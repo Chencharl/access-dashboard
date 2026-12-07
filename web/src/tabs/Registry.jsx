@@ -1,13 +1,13 @@
 import React, { useMemo, useState } from 'react'
 import { Columns, Legend, Pill, TabLead } from '../charts.jsx'
-import { ChartFrame } from '../tools.jsx'
+import { ChartFrame, Info, Tour } from '../tools.jsx'
 import { CAT, CAT_STYLE, TRACKS, TRACK_COLOR, countBy, daysBetween, download, fmtDate, fmtInt, fmtPct, toCSV } from '../lib.js'
 
 const PAGE = 40
 const MONTHS = ['2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12']
 const MLABEL = { '2026-07': 'Jul', '2026-08': 'Aug', '2026-09': 'Sep', '2026-10': 'Oct', '2026-11': 'Nov', '2026-12': 'Dec 1–5' }
 
-export default function Registry({ F, exc, meta, openPatient }) {
+export default function Registry({ F, exc, meta, openPatient, tourOn, setTourOn }) {
   const [showAll, setShowAll] = useState(false)
   const [q, setQ] = useState('')
   const [sort, setSort] = useState({ k: 'next_due', dir: 1 })
@@ -59,12 +59,20 @@ export default function Registry({ F, exc, meta, openPatient }) {
     .sort((a, b) => b.enrolled - a.enrolled)
   const tot = funnel.reduce((t, x) => { ['medicare_seen', 'original_medicare', 'qualifying', 'offered', 'consented', 'control', 'enrolled'].forEach((k) => { t[k] = (t[k] || 0) + x[k] }); return t }, {})
   const funnelTitle = tot.medicare_seen ? `${fmtInt(tot.medicare_seen)} Medicare patients seen, ${fmtInt(tot.enrolled)} enrolled: ${fmtPct(tot.enrolled / tot.medicare_seen)} of the visit base` : 'Enrollment funnel by center'
+  const steps = [
+    { sel: '[data-tour="reg-lead"]', title: 'Who is due soon', text: 'Patients with a CMS reporting deadline in the next two weeks, and how many were dropped for missing the first deadline.' },
+    { sel: '[data-tour="reg-funnel"]', title: 'From visits to enrollments', text: 'For each center: Medicare patients seen, how many could join, were offered, agreed, and enrolled. Most cannot join because they are on Medicare Advantage.' },
+    { sel: '[data-tour="reg-month"]', title: 'Enrollments by month', text: 'New enrollments each month since the program began, by track. Switch to a pie for the track mix.' },
+    { sel: '[data-tour="reg-rules"]', title: 'The deadlines', text: 'The CMS deadlines every patient is tracked against: first measurements, quarterly check-ins, year-end measurements.' },
+    { sel: '[data-tour="reg-table"]', title: 'Every patient', text: 'One row per enrollment. Search, sort by any column, export to CSV, or click a row to see every reading for that patient.' },
+  ]
   return (
     <div className="grid">
-      <TabLead title={`${fmtInt(soon)} patients have a CMS reporting deadline in the next 14 days`}
+      {tourOn && <Tour steps={steps} onClose={() => setTourOn(false)} />}
+      <TabLead tour="reg-lead" info={<Info title="Patients and enrollments">An enrollment is one patient in one track. A patient in two tracks, say blood pressure and depression, counts as two enrollments, each with its own deadlines.</Info>} title={`${fmtInt(soon)} patients have a CMS reporting deadline in the next 14 days`}
         sub={`${fmtInt(F.length)} enrollments across ${nSites} centers. ${fmtInt(unal)} were dropped after missing the 60-day deadline for first measurements. Click any row for the patient's readings.`} />
-      <div className="card">
-        <h3>{funnelTitle}</h3>
+      <div className="card" data-tour="reg-funnel">
+        <h3>{funnelTitle}<Info title="Reading the funnel">Original Medicare: not on Medicare Advantage, so they can join. Qualifying condition: has a condition one of the tracks covers. CMS control: CMS randomly holds back 10% of patients who agree, to compare results; we cannot enroll them. Seen → enrolled: enrolled as a share of everyone seen.</Info></h3>
         <div className="desc">Medicare patients seen at each center since Jul 6, 2026, and how many enrolled in ACCESS. About half of Medicare patients are on Medicare Advantage and cannot join (KFF 2024: NY 52%, NJ 40%, FL 56%). CMS randomly puts 10% of patients who agree into a comparison group in year 1 (RFA p.39); they cannot join.</div>
         <div className="table-wrap">
           <table className="t funnel">
@@ -88,7 +96,8 @@ export default function Registry({ F, exc, meta, openPatient }) {
         {funnel.length > 8 && <button className="link-btn" onClick={() => setShowAll((v) => !v)}>{showAll ? 'Show fewer' : `Show all ${funnel.length} centers`}</button>}
       </div>
       <div className="grid g-1-2">
-        <ChartFrame title="New enrollments by month"
+        <ChartFrame title="New enrollments by month" tour="reg-month"
+          info={<Info title="Why December is short">December covers only Dec 1 to 5, the date of this data.</Info>}
           filename="alignments_by_month"
           views={['columns', 'pie', 'table']}
           rows={TRACKS.map((t) => ({ label: t, value: F.filter((a) => a.track === t).length, color: TRACK_COLOR[t], ...Object.fromEntries(MONTHS.map((m, i) => [m, byMonth.find((x) => x.name === t)?.values[i] ?? 0])) }))}
@@ -99,8 +108,8 @@ export default function Registry({ F, exc, meta, openPatient }) {
           <Legend items={TRACKS.map((t) => ({ label: t, color: TRACK_COLOR[t] }))} />
           <Columns cats={MONTHS} catFormat={(m) => MLABEL[m]} series={byMonth} height={200} format={fmtInt} />
           </>) }} />
-        <div className="card">
-          <h3>Registry rules</h3>
+        <div className="card" data-tour="reg-rules">
+          <h3>Registry rules<Info title="Where these come from" align="right">The CMS ACCESS rules (RFA and the Payment Amounts and Performance Targets). The Data quality tab lists every rule with its page number.</Info></h3>
           <div className="desc">The deadlines every row is tracked against.</div>
           <div className="formula">
             <p style={{ marginTop: 0 }}>Each <b>enrollment</b> is one patient in one track, with a 12-month program year starting on the enrollment date (a patient can be in two tracks). For every enrollment we track:</p>
@@ -115,9 +124,9 @@ export default function Registry({ F, exc, meta, openPatient }) {
         </div>
       </div>
 
-      <div className="card">
+      <div className="card" data-tour="reg-table">
         <div className="toolbar">
-          <h3 style={{ marginRight: 'auto' }}>Patient registry <span className="muted" style={{ fontWeight: 400 }}>({fmtInt(rows.length)} enrollments)</span></h3>
+          <h3 style={{ marginRight: 'auto' }}>Patient registry <span className="muted" style={{ fontWeight: 400 }}>({fmtInt(rows.length)} enrollments)</span><Info title="Reading the table">Care period: how far into the 12-month year the patient is; the ticks mark day 60 (first measurements due) and day 275 (year-end reporting can start). Status: where the patient stands for the CMS score today.</Info></h3>
           <input className="search" placeholder="Search patient ID, coach, site, ICD-10…" value={q} onChange={(e) => { setQ(e.target.value); setPage(0) }} />
           <button className="btn" onClick={exportCSV}>Export CSV</button>
         </div>

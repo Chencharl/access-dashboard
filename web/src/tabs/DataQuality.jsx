@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Columns, HBars, Legend, LineChart, TabLead } from '../charts.jsx'
-import { ChartFrame, DatasetList } from '../tools.jsx'
+import { ChartFrame, DatasetList, Info, Tour } from '../tools.jsx'
 import { fhirObservation, fmtDate, fmtInt, fmtPct } from '../lib.js'
 import { loadSeries } from '../PatientDrawer.jsx'
 
@@ -12,7 +12,7 @@ const STEPS = [
   ['Outputs', 'SQL worklists (CSV for Excel), FHIR Observation payloads, this dashboard'],
 ]
 
-export default function DataQuality({ F, subs, meta, openFile }) {
+export default function DataQuality({ F, subs, meta, openFile, tourOn, setTourOn }) {
   const ids = useMemo(() => new Set(F.map((a) => a.aid)), [F])
   const S = useMemo(() => subs.filter((x) => ids.has(x.aid)), [subs, ids])
   const [series, setSeries] = useState(null)
@@ -45,24 +45,37 @@ export default function DataQuality({ F, subs, meta, openFile }) {
 
   const dq = meta.dq_log
   const ruleCounts = (meta.rule_checklist || []).reduce((m, r) => { m[r.status] = (m[r.status] || 0) + 1; return m }, {})
+  const steps = [
+    { sel: '[data-tour="dq-lead"]', title: 'Fewer rejections', text: 'How often CMS rejected our submissions before and after we started checking every batch before sending it.' },
+    { sel: '[data-tour="dq-rules"]', title: 'Every CMS rule, checked', text: `Each rule from the official CMS documents, with its page number and whether this build follows it: ${ruleCounts.Implemented || 0} implemented, ${ruleCounts.Simplified || 0} simplified, ${ruleCounts['Not modeled'] || 0} not modeled.` },
+    { sel: '[data-tour="dq-checks"]', title: 'Checks on today\'s data', text: 'The pipeline tests the data against the rules every run. Review items are things to fix before CMS settles the year.' },
+    { sel: '[data-tour="dq-pipe"]', title: 'From raw data to CMS', text: 'The five steps from raw extracts to what we send CMS. Every data file behind this dashboard can be opened or downloaded here.' },
+    { sel: '[data-tour="dq-assume"]', title: 'What the simulation assumes', text: 'Every input the simulated data rests on, and where each number comes from. Green means a published source.' },
+    { sel: '[data-tour="dq-log"]', title: 'What cleaning changed', text: 'Each cleaning rule, how many rows it checked and how many it changed.' },
+    { sel: '[data-tour="dq-subs"]', title: 'Submissions and rejections', text: 'Every weekly batch sent to CMS, and why rejected values were rejected. All of these reasons can be caught before sending.' },
+  ]
   return (
     <div className="grid">
-      <TabLead title={rEarly != null && rLate != null ? `Rejections ${rLate < rEarly ? 'fell' : 'rose'} from ${fmtPct(rEarly)} to ${fmtPct(rLate)} after pre-submission checks started on Oct 1` : `${fmtPct(nRej / (S.length || 1))} of submissions were rejected`}
+      {tourOn && <Tour steps={steps} onClose={() => setTourOn(false)} />}
+      <TabLead tour="dq-lead" info={<Info title="What a rejection costs">A rejected value does not count. If it is not fixed and re-sent inside the CMS window, the patient misses the check-in and cannot count toward the score this year.</Info>} title={rEarly != null && rLate != null ? `Rejections ${rLate < rEarly ? 'fell' : 'rose'} from ${fmtPct(rEarly)} to ${fmtPct(rLate)} after pre-submission checks started on Oct 1` : `${fmtPct(nRej / (S.length || 1))} of submissions were rejected`}
         sub={`${fmtInt(S.length)} measure submissions in ${weekly.keys.length} weekly batches, ${fmtPct(nRej / (S.length || 1))} rejected overall. Most reasons below can be caught before a batch is sent.`} />
       <div className="grid">
-        <ChartFrame title={`ACCESS rule coverage: ${ruleCounts.Implemented || 0} implemented, ${ruleCounts.Simplified || 0} simplified, ${ruleCounts['Not modeled'] || 0} not modeled`}
+        <ChartFrame title={`ACCESS rule coverage: ${ruleCounts.Implemented || 0} implemented, ${ruleCounts.Simplified || 0} simplified, ${ruleCounts['Not modeled'] || 0} not modeled`} tour="dq-rules"
+          info={<Info title="The three statuses">Implemented: the code follows the rule. Simplified: followed in a simpler form, noted in the row. Not modeled: outside this demo, for example claims we do not have yet.</Info>}
           filename="access_rule_checklist" views={['table']} rows={meta.rule_checklist || []}
           desc={<>Every rule from the CMS ACCESS Request for Applications and the Payment Amounts and Performance Targets (v10), checked against this build.</>}
           columns={[{ key: 'area', label: 'Area' }, { key: 'rule', label: 'CMS rule' }, { key: 'source', label: 'Source' }, { key: 'implementation', label: 'In this build' },
             { key: 'status', label: 'Status', fmt: (v) => <span className={'status-chip ' + (v === 'Implemented' ? 'ok' : v === 'Simplified' ? 'part' : 'no')}>{v}</span> }]} />
-        <ChartFrame title="Compliance checks on today's data" filename="access_compliance_checks" views={['table']} rows={meta.compliance || []}
+        <ChartFrame title="Compliance checks on today's data" tour="dq-checks"
+          info={<Info title="Pass, Fail, Review">Pass: the check found nothing. Fail: something breaks a CMS rule and must be fixed. Review: a finding to look at with the clinical and billing teams before CMS settles the year.</Info>}
+          filename="access_compliance_checks" views={['table']} rows={meta.compliance || []}
           desc={<>Run by the pipeline against the CMS rules. Items marked Review are audit findings to resolve before reconciliation.</>}
           columns={[{ key: 'check', label: 'Check' }, { key: 'source', label: 'Source' }, { key: 'count', label: 'Count', num: true },
             { key: 'expect', label: 'Expected', fmt: (v, r) => <span className={'status-chip ' + (v === '0' ? (r.count === 0 ? 'ok' : 'part') : v === 'Review' ? 'part' : 'no')}>{v === '0' ? (r.count === 0 ? 'Pass' : 'Fail') : v}</span> }]} />
       </div>
 
-      <div className="card">
-        <h3>Pipeline</h3>
+      <div className="card" data-tour="dq-pipe">
+        <h3>Pipeline<Info title="Why code, not spreadsheets">Every step is a script that can be re-run for any past date. That is how the weekly history on the Summary is built, and how anyone can check a number.</Info></h3>
         <div className="desc">Raw extracts go in, CMS-ready submissions come out. Every step is code and can be re-run.</div>
         <div className="steps">
           {STEPS.map(([t, d], i) => (
@@ -80,8 +93,8 @@ export default function DataQuality({ F, subs, meta, openFile }) {
       </div>
 
       {meta.assumptions && (
-        <div className="card">
-          <h3>Simulation assumptions and their basis</h3>
+        <div className="card" data-tour="dq-assume">
+          <h3>Simulation assumptions and their basis<Info title="Simulated, not real">This dashboard runs on simulated patients. The rules and prices come from CMS; rates such as how many patients reach goal are assumptions, to be replaced with real data.</Info></h3>
           <div className="desc">Every input the simulated data rests on. Rows marked CMS, KFF or public come from published sources; the rest are assumptions to replace with real figures.</div>
           <div className="table-wrap">
             <table className="t">
@@ -95,7 +108,7 @@ export default function DataQuality({ F, subs, meta, openFile }) {
         </div>
       )}
 
-      <div className="card">
+      <div className="card" data-tour="dq-log">
         <h3>Data-quality log</h3>
         <div className="desc">Each rule, how many rows it checked and how many it changed. Whole dataset; filters do not apply.</div>
         <div className="table-wrap">
@@ -121,8 +134,9 @@ export default function DataQuality({ F, subs, meta, openFile }) {
         </div>
       </div>
 
-      <div className="grid g2">
+      <div className="grid g2" data-tour="dq-subs">
         <ChartFrame title="CMS submissions per weekly FHIR batch"
+          info={<Info title="FHIR">FHIR is the standard health-data format CMS accepts. Each week we send one batch with every new measurement.</Info>}
           filename="submissions_by_batch"
           views={['columns', 'table']}
           rows={weekly.keys.map((k, i) => ({ week: k, ok: weekly.ok[i], rej: weekly.rej[i], rate: weekly.rej[i] / ((weekly.ok[i] + weekly.rej[i]) || 1) }))}

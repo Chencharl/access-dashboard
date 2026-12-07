@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { HBars, LineChart, TabLead, TipBody } from '../charts.jsx'
-import { ChartFrame } from '../tools.jsx'
+import { ChartFrame, Info, Tour } from '../tools.jsx'
 import { ALLOWED, OPS_LAUNCH, TRACKS, TRACK_COLOR, fmtDate, fmtInt, fmtMoney, fmtPct, history, money, sum, summarize } from '../lib.js'
 
 function Slider({ label, value, set, min = 0, max = 1, hint }) {
@@ -14,7 +14,7 @@ function Slider({ label, value, set, min = 0, max = 1, hint }) {
   )
 }
 
-export default function Reconciliation({ F, meta, snaps }) {
+export default function Reconciliation({ F, meta, snaps, tourOn, setTourOn }) {
   const rules = meta.rules
   const s = useMemo(() => summarize(F), [F])
   const hist = useMemo(() => history(F, snaps, Object.keys(meta.exc_types)), [F, snaps, meta])
@@ -42,14 +42,33 @@ export default function Reconciliation({ F, meta, snaps }) {
     { label: 'Returned in this scenario', value: sc.release, color: 'var(--cash-2)' },
   ]
 
-  // payment curve: cut as a function of OAR
+  // payback curve: what CMS returns from the withhold at each score (up = better)
   const xs = Array.from({ length: 41 }, (_, i) => 0.3 + i * 0.01)
-  const cut = (o) => Math.min(rules.coa_cap, Math.max(0, 1 - o / rules.oat)) * base.medicare
+  const back = (o) => money(F, o, rules).release
+  const backs = xs.map(back)
   const idx = (o) => Math.max(0, Math.min(xs.length - 1, Math.round((o - 0.3) / 0.01)))
+  const perPoint = 0.01 / rules.oat * (base.medicare - base.lostPaused)   // same base money() adjusts
+  const full = (v) => v >= base.withhold - 1
+  const backTxt = (v) => (full(v) ? `${fmtMoney(v)} back ✓` : `${fmtMoney(v)} back`)
+  const preBack = pre ? back(pre.cur) : null
   const marks = [
-    ...(pre ? [{ i: idx(pre.cur), label: `${fmtDate(pre.date)} ${fmtPct(pre.cur)}` }] : []),
-    { i: idx(s.cur), label: `Today ${fmtPct(s.cur)}` },
-    ...(Math.abs(oar2 - s.cur) > 0.015 && (!pre || Math.abs(oar2 - pre.cur) > 0.015) ? [{ i: idx(oar2), label: `Scenario ${fmtPct(oar2)}` }] : []),
+    ...(pre ? [{ i: idx(pre.cur), y: backs[idx(pre.cur)], label: `${fmtDate(pre.date)} · ${fmtPct(pre.cur)}`, sub: backTxt(preBack), color: 'var(--text-secondary)' }] : []),
+    { i: idx(s.cur), y: backs[idx(s.cur)], label: `Today · ${fmtPct(s.cur)}`, sub: backTxt(base.release), color: 'var(--cash-1)' },
+    ...(Math.abs(oar2 - s.cur) > 0.015 && (!pre || Math.abs(oar2 - pre.cur) > 0.015) ? [{ i: idx(oar2), y: backs[idx(oar2)], label: `Scenario · ${fmtPct(oar2)}`, sub: backTxt(sc.release), color: 'var(--cash-4)' }] : []),
+  ]
+  const niceUp = (v) => { const p = 10 ** Math.floor(Math.log10(v || 1)); return ([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((k) => k * p >= v) || 10) * p }
+  const yTop = 4 * niceUp((base.withhold * 1.3) / 4)
+  const curveTitle = pre && preBack < base.release - 1
+    ? `Since ${fmtDate(pre.date)}, what CMS pays back rose from ${fmtMoney(preBack)} to ${full(base.release) ? 'the full ' : ''}${fmtMoney(base.release)}`
+    : `What CMS pays back at each score`
+
+  const steps = [
+    { sel: '[data-tour="pay-lead"]', title: 'The answer', text: `How much of the ${fmtMoney(base.withhold)} CMS holds back we get back after the year, at today's score.` },
+    { sel: '[data-tour="pay-stress"]', title: 'What if the score slips?', text: 'The score is on target × complete data. Drag either slider to see the cost. The buttons jump to today or back to before our data work.' },
+    { sel: '[data-tour="pay-curve"]', title: 'Higher score, more money back', text: `Read left to right: the higher the score, the more CMS pays back. Below 50% CMS cuts ${fmtMoney(perPoint)} for every point; from 50% up it pays everything back. The dots mark ${pre ? `${fmtDate(pre.date)} and ` : ''}today.` },
+    { sel: '[data-tour="pay-flow"]', title: 'Where the money stands', text: 'From the full yearly amount to what we have received, what is still coming each month, and what CMS holds back until the year ends.' },
+    { sel: '[data-tour="pay-rule"]', title: 'The CMS rule', text: 'How CMS settles the held-back money, in five lines, with the page numbers from the official rules.' },
+    { sel: '[data-tour="pay-track"]', title: 'By track', text: 'The same money split by track, plus what CMS pays per patient per year.' },
   ]
 
   const tracks = TRACKS.map((t) => {
@@ -66,11 +85,13 @@ export default function Reconciliation({ F, meta, snaps }) {
 
   return (
     <div className="grid">
-      <TabLead title={lead}
+      {tourOn && <Tour steps={steps} onClose={() => setTourOn(false)} />}
+      <TabLead title={lead} tour="pay-lead"
+        info={<Info title="Held back">CMS pays the first 6 months of each patient's yearly payment monthly and holds back the other 6 months. After the year it pays that back in full if at least half of patients meet all their goals, and less if not.</Info>}
         sub={`Patients meeting all goals = on target × complete data. Today: ${fmtPct(today.care)} × ${fmtPct(today.score)} = ${fmtPct(s.cur)}. Move either slider to see what a slip would cost.`} />
       <div className="grid g-1-2">
-        <div className="card">
-          <h3>Stress test</h3>
+        <div className="card" data-tour="pay-stress">
+          <h3>Stress test<Info title="How the stress test works">The score is two numbers multiplied: on target × complete data. Each slider moves one of them while the other stays put, so you can see which slip would hurt more. The buttons reset to today, or put one or both back where they were before our data work.</Info></h3>
           <div className="desc">Start from today and move one lever at a time.</div>
           <Slider label="On target" value={care} set={setCare} min={0.3} max={0.9} hint="Of patients with complete data, the share meeting all goals" />
           <Slider label="Complete data" value={score} set={setScore} min={0.4} max={1} hint="Share of patients being scored with no missing data, missed check-in or 45-day silence" />
@@ -86,18 +107,22 @@ export default function Reconciliation({ F, meta, snaps }) {
           </div>
         </div>
         <div className="grid">
-          <ChartFrame title={`Below 50%, every point of OAR costs ${fmtMoney(0.01 / rules.oat * base.medicare)}`}
-            filename="payment_cut_by_oar"
+          <ChartFrame title={curveTitle} tour="pay-curve"
+            info={<Info title="How the cut works" align="right">Below 50%, CMS cuts 2% of the Medicare payment we billed for every point the score is short ({fmtMoney(perPoint)} a point here), up to a cut of half. From 50% up there is no cut, so the line goes flat at the full amount held back.</Info>}
+            filename="payback_by_score"
             views={['line', 'table']}
-            rows={xs.filter((_, i) => i % 2 === 0).map((o) => ({ oar: o, cut: cut(o) }))}
-            columns={[{ key: 'oar', label: 'OAR', num: true, fmt: (v) => fmtPct(v) }, { key: 'cut', label: 'Payment cut', num: true, fmt: (v) => fmtMoney(v, false) }]}
-            desc={<>Payment cut by score for this year's {fmtMoney(base.medicare)} Medicare payment. The cut cannot exceed the half CMS holds back.</>}
+            rows={xs.filter((_, i) => i % 2 === 0).map((o) => ({ oar: o, back: back(o), cut: base.withhold - back(o) }))}
+            columns={[{ key: 'oar', label: 'Patients meeting all goals', num: true, fmt: (v) => fmtPct(v) }, { key: 'back', label: 'Paid back by CMS', num: true, fmt: (v) => fmtMoney(v, false) }, { key: 'cut', label: 'Cut', num: true, fmt: (v) => fmtMoney(v, false) }]}
+            desc={<>Of the {fmtMoney(base.withhold)} CMS holds back this year, how much it pays back at each score. Higher is better.</>}
             note="Synthetic ACCESS demo data"
             render={{ line: () => (<>
-            <LineChart x={xs} xStep={10} xFormat={(v) => fmtPct(v)} yFormat={(v) => fmtMoney(v)} height={220} endLabels={false} vmarks={marks}
-              series={[{ name: 'Payment cut', color: 'var(--cash-4)', values: xs.map(cut) }]} />
+            <LineChart x={xs} xStep={10} xFormat={(v) => fmtPct(v)} yFormat={(v) => fmtMoney(v)} height={240} endLabels={false} vmarks={marks} yMax={yTop}
+              bands={[{ from: 0, to: idx(rules.oat), label: 'CMS cuts', fill: 'var(--critical)', opacity: 0.06 }, { from: idx(rules.oat), to: xs.length - 1, label: 'Paid back in full', fill: 'var(--good)', opacity: 0.07 }]}
+              refLine={{ value: base.withhold, label: `Full amount held back: ${fmtMoney(base.withhold)}` }}
+              series={[{ name: 'Paid back by CMS', color: 'var(--cash-1)', values: backs, endDot: false }]} />
             </>) }} />
-          <ChartFrame title="From allowed amount to what comes back"
+          <ChartFrame title="From allowed amount to what comes back" tour="pay-flow"
+            info={<Info title="Reading the bars" align="right">Allowed amount is the CMS price for all our patients. Medicare pays 80%; the patient owes the rest. Of the Medicare share, some is paid, some is still coming monthly, and half is held back. Lost means billing stopped after a missed check-in or an opt-out.</Info>}
             filename="payment_flow"
             views={['bar', 'table']}
             rows={flow}
@@ -111,8 +136,8 @@ export default function Reconciliation({ F, meta, snaps }) {
       </div>
 
       <div className="grid g2">
-        <div className="card formula">
-          <h3>How CMS reconciles the withhold (RFA pp. 27–30)</h3>
+        <div className="card formula" data-tour="pay-rule">
+          <h3>How CMS settles the held-back money (RFA pp. 27–30)<Info title="Two possible cuts">CMS checks two things and applies only the bigger cut: how many patients met their goals, and whether patients got the same kind of care billed by another provider (substitute spend). {base.ssa > 0 ? ` Under the current filters the substitute-spend cut would be ${fmtPct(base.ssa, 1)}.` : ' Today the substitute-spend cut is zero.'}</Info></h3>
           <ol style={{ paddingLeft: 18, lineHeight: 1.7 }}>
             <li>CMS pays monthly for months 1–6, half of the annual Medicare payment. Months 7–12 (<b>{fmtMoney(base.withhold)}</b>) are held back.</li>
             <li>Twice a year CMS scores every patient whose program year ended in the previous six months.</li>
@@ -122,8 +147,8 @@ export default function Reconciliation({ F, meta, snaps }) {
           </ol>
           <div className="callout">First settlement: program years that end Jul–Dec 2027, that is everyone enrolled Jul–Dec 2026. The quarterly check-ins between now and then decide it.</div>
         </div>
-        <div className="card">
-          <h3>By track</h3>
+        <div className="card" data-tour="pay-track">
+          <h3>By track<Info title="Tracks" align="right">eCKM and CKM: heart, kidney and metabolic conditions such as high blood pressure. BH: depression and anxiety. MSK: chronic pain. Initial is the standard rate. Follow-On is a lower rate for patients who are already at goal, for example after their first year.</Info></h3>
           <div className="desc">For planning only. CMS scores the participant as a whole, not each track.</div>
           <div className="table-wrap">
             <table className="t">

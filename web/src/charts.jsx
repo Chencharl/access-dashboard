@@ -114,7 +114,7 @@ export function HBars({ rows, max, format = (v) => v, refLine, labelWidth = 150,
 
 // ---------- line chart with crosshair ----------
 // series: [{name, color, values: [number|null]}], x: [labels]
-export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, yMin = 0, refLine, xFormat = (v) => v, endLabels = true, vmarks = [], xStep }) {
+export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, yMin = 0, refLine, xFormat = (v) => v, endLabels = true, vmarks = [], xStep, bands = [] }) {
   const [ref, w] = useWidth()
   const tip = useTip()
   const [hover, setHover] = useState(null)
@@ -151,12 +151,23 @@ export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, y
             <text x={m.l + 4} y={Y(refLine.value) - 5} fontSize="11" fill="var(--text-secondary)">{refLine.label}</text>
           </g>
         )}
-        {vmarks.map((vm) => (
-          <g key={vm.label}>
-            <line x1={X(vm.i)} x2={X(vm.i)} y1={m.t} y2={m.t + ph} stroke="var(--text-secondary)" strokeDasharray="3 3" />
-            <text x={X(vm.i) + 6} y={m.t + 12} fontSize="12" fill="var(--text-primary)" fontWeight="600">{vm.label}</text>
+        {bands.map((b) => (
+          <g key={b.label}>
+            <rect x={X(b.from)} y={m.t} width={Math.max(0, X(b.to) - X(b.from))} height={ph} fill={b.fill} opacity={b.opacity ?? 0.07} />
+            <text x={(X(b.from) + X(b.to)) / 2} y={m.t + ph - 8} textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--text-secondary)">{b.label}</text>
           </g>
         ))}
+        {vmarks.map((vm) => {
+          const end = X(vm.i) > m.l + pw * 0.8
+          const tx = end ? X(vm.i) - 6 : X(vm.i) + 6, anchor = end ? 'end' : 'start'
+          return (
+            <g key={vm.label}>
+              <line x1={X(vm.i)} x2={X(vm.i)} y1={m.t} y2={m.t + ph} stroke="var(--text-secondary)" strokeDasharray="3 3" />
+              <text x={tx} y={m.t + 12} textAnchor={anchor} fontSize="12" fill="var(--text-primary)" fontWeight="600">{vm.label}</text>
+              {vm.sub && <text x={tx} y={m.t + 27} textAnchor={anchor} fontSize="12" fill="var(--text-secondary)">{vm.sub}</text>}
+            </g>
+          )
+        })}
         {series.map((s) => {
           let d = '', pen = false
           s.values.forEach((v, i) => {
@@ -167,7 +178,7 @@ export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, y
           return (
             <g key={s.name}>
               <path d={d} fill="none" stroke={s.color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" strokeDasharray={s.dash ? '5 4' : undefined} />
-              {li != null && li >= 0 && <circle cx={X(li)} cy={Y(s.values[li])} r="4" fill={s.color} stroke="var(--surface-1)" strokeWidth="2" />}
+              {li != null && li >= 0 && s.endDot !== false && <circle cx={X(li)} cy={Y(s.values[li])} r="4" fill={s.color} stroke="var(--surface-1)" strokeWidth="2" />}
               {endLabels && li != null && li >= 0 && (
                 <text x={X(li) + 9} y={Y(s.values[li]) + 4 + (s.labelDy || 0)} fontSize="12" fill="var(--text-primary)">
                   {yFormat(s.values[li])} <tspan fill="var(--text-secondary)">{s.short || ''}</tspan>
@@ -176,6 +187,9 @@ export function LineChart({ x, series, height = 220, yFormat = (v) => v, yMax, y
             </g>
           )
         })}
+        {vmarks.filter((vm) => vm.y != null).map((vm) => (
+          <circle key={vm.label + 'dot'} cx={X(vm.i)} cy={Y(vm.y)} r="5.5" fill={vm.color || 'var(--text-primary)'} stroke="var(--surface-1)" strokeWidth="2" />
+        ))}
         {hover != null && (
           <g pointerEvents="none">
             <line x1={X(hover)} x2={X(hover)} y1={m.t} y2={m.t + ph} stroke="var(--axis)" />
@@ -327,6 +341,6 @@ export function Sev({ s, styles }) {
   return <span className="sev"><span className="dot" style={{ width: 9, height: 9, borderRadius: 3, background: st.color, display: 'inline-block' }} />{s}</span>
 }
 
-export function TabLead({ title, sub }) {
-  return <div className="tab-lead"><h2>{title}</h2>{sub && <p>{sub}</p>}</div>
+export function TabLead({ title, sub, tour, info }) {
+  return <div className="tab-lead" data-tour={tour}><h2>{title}{info}</h2>{sub && <p>{sub}</p>}</div>
 }

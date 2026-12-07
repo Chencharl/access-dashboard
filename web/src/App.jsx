@@ -65,7 +65,7 @@ export default function App() {
       })
       .catch((e) => setErr(String(e)))
   }, [])
-  useEffect(() => { if (location.hash.slice(1) !== tab) location.hash = tab; window.scrollTo(0, 0) }, [tab])
+  useEffect(() => { if (location.hash.slice(1) !== tab) location.hash = tab; window.scrollTo(0, 0); setTourOn(false) }, [tab])
   useEffect(() => {
     const h = () => setTab((location.hash || '#overview').slice(1))
     window.addEventListener('hashchange', h)
@@ -113,7 +113,7 @@ export default function App() {
             ))}
           </nav>
           <div className="head-tools no-print" data-tour="tools">
-            <button className="tool-btn" onClick={() => { setTab('overview'); setTimeout(() => setTourOn(true), 150) }}>Guide</button>
+            <button className="tool-btn" title="A short tour of this tab" onClick={() => { window.scrollTo(0, 0); setTimeout(() => setTourOn(true), 50) }}>Guide</button>
             <button className="tool-btn" onClick={() => setDataOpen(true)}>Raw data</button>
             <div className="menu-wrap">
               <button className="tool-btn primary" onClick={() => setMenu((m) => !m)} aria-expanded={menu}>Export</button>

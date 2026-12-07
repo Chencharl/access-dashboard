@@ -21,7 +21,7 @@ export function computeSummary({ F, exc, snaps, subs, meta }) {
   const oarCI = wilson(s.on, s.assess)
   const above = oar != null && oar >= rules.oat
   const cushion = Math.round(s.on - rules.oat * s.assess)            // beneficiaries above the line
-  const perPoint = 0.01 / rules.oat * mo.medicare                      // payment cut per OAR point below 50%
+  const perPoint = 0.01 / rules.oat * (mo.medicare - mo.lostPaused)                      // payment cut per OAR point below 50%
 
   // ---- before the Oct 1 launch (last weekly snapshot before it) ----
   const iPre = hist.reduce((k, h, i) => (h.date < OPS_LAUNCH ? i : k), -1)
