@@ -105,9 +105,9 @@ target_text <- function(measure, track, b, ascvd) {
 
 CATS <- c("On track", "Off track", "Data gap", "Missed window", "Lost to follow-up or opted out",
           "Early (under 70 days)", "Baseline pending", "Unaligned (baseline missed)", "Excluded (eligibility)")
-EXC <- c(BASE_PENDING = "Baseline due", BASE_OVERDUE = "Baseline overdue", Q_OPEN = "Quarterly window open",
-         Q_MISSED = "Quarterly window missed", STALE = "Needs fresh reading", INVALID = "Invalid measurement",
-         DRIFT = "Clinical drift", LTFU = "Lost to follow-up", ELIG = "Eligibility change")
+EXC <- c(BASE_PENDING = "First measurements due", BASE_OVERDUE = "First measurements late", Q_OPEN = "Quarterly check-in open",
+         Q_MISSED = "Quarterly check-in missed", STALE = "Needs a fresh reading", INVALID = "Reading not valid",
+         DRIFT = "Not at goal yet", LTFU = "Stopped measuring", ELIG = "No longer eligible")
 
 # =============================================================================
 run_engine <- function(D, asof, detail = TRUE) {
@@ -222,40 +222,40 @@ run_engine <- function(D, asof, detail = TRUE) {
   }
   x <- filter(st, baseline_status == "Pending")
   add(x, "BASE_PENDING", ifelse(as.integer(x$base_due - asof) <= 14, "High", "Medium"), x$base_missing,
-      paste0("Baseline still missing: ", x$base_missing), x$base_due)
+      paste0("First measurements still missing: ", x$base_missing), x$base_due)
   x <- filter(st, baseline_status == "Overdue (unaligned)", is.na(elig_result))
   add(x, "BASE_OVERDUE", "Critical", x$base_missing,
-      paste0("Baseline not submitted within 60 days - beneficiary unaligned; re-align via Alignment API. Missing: ", x$base_missing), x$base_due)
+      paste0("First measurements not sent within 60 days: patient dropped for the year. Re-enroll through the CMS Alignment API. Missing: ", x$base_missing), x$base_due)
   qm <- req %>% filter(q_status %in% c("Open", "Missed")) %>% semi_join(filter(st, is.na(elig_result)), by = "aid")
   x <- qm %>% filter(q_status == "Open") %>% group_by(aid) %>%
     summarise(measure = paste(measure, collapse = ", "), due = suppressWarnings(min(q_close)), .groups = "drop")
   add(x, "Q_OPEN", ifelse(as.integer(x$due - asof) <= 14, "High", "Medium"), x$measure,
-      paste0("Quarterly submission window open for ", x$measure), x$due)
+      paste0("Quarterly check-in open for ", x$measure), x$due)
   x <- qm %>% filter(q_status == "Missed") %>% group_by(aid) %>%
     summarise(measure = paste(measure, collapse = ", "), due = suppressWarnings(min(q_close)), .groups = "drop")
   add(x, "Q_MISSED", "Critical", x$measure,
-      paste0("Quarterly window closed without an accepted submission (", x$measure, ") - beneficiary cannot count toward OAR this care period"), x$due)
+      paste0("Quarterly check-in missed (", x$measure, "): patient cannot count this year"), x$due)
   x <- req %>% filter(q, q_status %in% c("Open", "Upcoming"), !is_lab,
                       q_status == "Open" | as.integer(q_open - asof) <= 14,
                       is.na(last_valid_date) | as.integer(asof - last_valid_date) > RULES$validity_device_prom) %>%
     semi_join(filter(st, is.na(elig_result)), by = "aid") %>%
     group_by(aid) %>% summarise(measure = paste(measure, collapse = ", "), due = suppressWarnings(min(q_close)), .groups = "drop")
   add(x, "STALE", "High", x$measure,
-      paste0("No valid reading in last 15 days for ", x$measure, " - collect before submitting"), x$due)
+      paste0("No valid reading in the last 15 days for ", x$measure, ": book one before sending"), x$due)
   x <- req %>% filter(!is.na(last_valid), !last_valid, as.integer(asof - last_date) <= 30) %>%
     semi_join(filter(st, is.na(elig_result)), by = "aid") %>%
     group_by(aid) %>% summarise(measure = paste(measure, collapse = ", "),
                                 why = paste(unique(last_reason), collapse = ","), .groups = "drop")
-  add(x, "INVALID", "Medium", x$measure, paste0("Latest ", x$measure, " not CMS-valid (", x$why, ") - re-collect"), asof + 14)
+  add(x, "INVALID", "Medium", x$measure, paste0("Latest ", x$measure, " not valid for CMS (", x$why, "): measure again"), asof + 14)
   x <- req %>% filter(m_status == "Not met", day >= 70) %>% semi_join(filter(st, category == "Off track"), by = "aid") %>%
     group_by(aid) %>% summarise(measure = paste(measure, collapse = ", "), .groups = "drop")
-  add(x, "DRIFT", "Medium", x$measure, paste0("Not on pace for target: ", x$measure, " - clinical review"), as.Date(NA))
+  add(x, "DRIFT", "Medium", x$measure, paste0("Not at goal yet: ", x$measure, ". Clinical review"), as.Date(NA))
   x <- filter(st, category == CATS[5])
   add(x, "LTFU", "High", NA_character_,
-      ifelse(is.na(x$optout_date), paste0("No measurement for ", x$days_since_contact, " days - outreach"),
-             paste0("Beneficiary opted out on ", x$optout_date, " - stays in OAR denominator as not met")), as.Date(NA))
+      ifelse(is.na(x$optout_date), paste0("No measurement for ", x$days_since_contact, " days: call the patient"),
+             paste0("Patient opted out on ", x$optout_date, ": still counts as a miss")), as.Date(NA))
   x <- filter(st, !is.na(elig_result))
-  add(x, "ELIG", "High", NA_character_, paste0(x$elig_result, " on ", x$elig_date, " - exclude / disenroll"), x$elig_date)
+  add(x, "ELIG", "High", NA_character_, paste0("No longer eligible (", tolower(gsub("_", " ", x$elig_result)), ") on ", x$elig_date, ": remove from the program"), x$elig_date)
   exc <- bind_rows(ex) %>% mutate(days_left = as.integer(due_date - asof))
 
   list(status = st, req = req, exc = exc)

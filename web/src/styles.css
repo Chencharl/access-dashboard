@@ -470,3 +470,27 @@ table.raw td, table.raw th { font-size: 12px; white-space: nowrap; font-family: 
   .hero2 { padding-top: 0; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* ---------- risk tiers: below / close / safe ---------- */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; border-top: 2px solid var(--text-primary); }
+.tier { padding: 14px 0 6px; }
+.tier-head { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 10px; align-items: center; padding-bottom: 10px; border-bottom: 3px solid var(--tier); }
+.tier.below { --tier: var(--critical); }
+.tier.close { --tier: var(--warning); }
+.tier.safe { --tier: var(--cash-1); }
+.tier-icon { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--tier); color: #fff; }
+.tier.close .tier-icon { color: #10223a; }
+.tier-n { font-family: var(--display); font-size: 40px; line-height: 1; font-weight: 600; }
+.tier-head div b { display: block; font-size: 16px; }
+.tier-head div span { font-size: 13px; color: var(--text-secondary); }
+.tier-list { list-style: none; margin: 0; padding: 0; }
+.tier-list li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
+.tier-list li em { font-style: normal; color: var(--text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tier.below .tier-list li em { color: var(--bad-text); font-weight: 600; }
+.risks.two { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0; margin-top: 18px; }
+.tier-chip { font-size: 12.5px; font-weight: 600; white-space: nowrap; padding: 1px 7px; border-radius: 3px; }
+.tier-chip.below { color: var(--bad-text); background: color-mix(in srgb, var(--critical) 13%, transparent); }
+.tier-chip.close { color: color-mix(in srgb, var(--warning) 55%, var(--text-primary)); background: color-mix(in srgb, var(--warning) 22%, transparent); }
+.tier-chip.safe { color: var(--pos); background: color-mix(in srgb, var(--cash-1) 13%, transparent); }
+.op-nums b.down { color: var(--bad-text); }
+@media (max-width: 1000px) { .tiers, .risks.two { grid-template-columns: minmax(0, 1fr); } }

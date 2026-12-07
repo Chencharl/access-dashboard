@@ -74,7 +74,7 @@ export default function Exceptions({ F, exc, byId, meta, snaps, openPatient }) {
   return (
     <div className="grid">
       <TabLead title={`${fmtInt(due14)} worklist items are due in the next 14 days`}
-        sub={`${fmtInt(exc.length)} open in total. ${fmtInt(crit)} are already past their CMS deadline, mostly from before Oct 1: re-align the beneficiary or accept the loss for this care period.${top ? ` ${top.label} owns the most open items (${fmtInt(top.value)}).` : ''}`} />
+        sub={`${fmtInt(exc.length)} open in total. ${fmtInt(crit)} are already past their CMS deadline, mostly from before Oct 1: re-enroll the patient or accept the loss for this program year.${top ? ` ${top.label} owns the most open items (${fmtInt(top.value)}).` : ''}`} />
       <div className="tiles" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))' }}>
         {EXC_ORDER.map((t) => (
           <button key={t} className={'tile' + (type === t ? ' sel' : '')} style={{ textAlign: 'left', cursor: 'pointer', paddingLeft: 8 }}
@@ -92,7 +92,7 @@ export default function Exceptions({ F, exc, byId, meta, snaps, openPatient }) {
           views={['columns', 'table']}
           rows={weeks.map((w, i) => ({ week: w, base: due[0].values[i], qtr: due[1].values[i] }))}
           columns={[{ key: 'week', label: 'Week of' }, { key: 'base', label: 'Baseline deadline (day 60)', num: true }, { key: 'qtr', label: 'Quarterly window closes', num: true }]}
-          desc={<>Alignments with their next CMS deadline in each week.</>}
+          desc={<>Enrollments with their next CMS deadline in each week.</>}
           note="Synthetic ACCESS demo data"
           render={{ columns: () => (<>
           <Legend items={due.map((s) => ({ label: s.name, color: s.color }))} />

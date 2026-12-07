@@ -62,10 +62,10 @@ export default function Registry({ F, exc, meta, openPatient }) {
   return (
     <div className="grid">
       <TabLead title={`${fmtInt(soon)} patients have a CMS reporting deadline in the next 14 days`}
-        sub={`${fmtInt(F.length)} alignments across ${nSites} sites. ${fmtInt(unal)} were unaligned after missing the 60-day baseline. Click any row for the patient's readings and submissions.`} />
+        sub={`${fmtInt(F.length)} enrollments across ${nSites} centers. ${fmtInt(unal)} were dropped after missing the 60-day deadline for first measurements. Click any row for the patient's readings.`} />
       <div className="card">
         <h3>{funnelTitle}</h3>
-        <div className="desc">Medicare patients seen at each center since Jul 6, 2026, and how many became ACCESS alignments. About half of Medicare patients are on Medicare Advantage and cannot join (KFF 2024: NY 52%, NJ 40%, FL 56%). CMS randomizes 10% of consenting beneficiaries to a control group in year 1 (RFA p.39).</div>
+        <div className="desc">Medicare patients seen at each center since Jul 6, 2026, and how many enrolled in ACCESS. About half of Medicare patients are on Medicare Advantage and cannot join (KFF 2024: NY 52%, NJ 40%, FL 56%). CMS randomly puts 10% of patients who agree into a comparison group in year 1 (RFA p.39); they cannot join.</div>
         <div className="table-wrap">
           <table className="t funnel">
             <thead><tr><th>Center</th><th>State</th><th className="num">Medicare patients seen</th><th className="num">Original Medicare</th><th className="num">Qualifying condition</th><th className="num">Offered</th><th className="num">Consented</th><th className="num">CMS control</th><th className="num">Enrolled</th><th className="num">Seen → enrolled</th><th>MAC</th><th>HIE</th></tr></thead>
@@ -88,12 +88,12 @@ export default function Registry({ F, exc, meta, openPatient }) {
         {funnel.length > 8 && <button className="link-btn" onClick={() => setShowAll((v) => !v)}>{showAll ? 'Show fewer' : `Show all ${funnel.length} centers`}</button>}
       </div>
       <div className="grid g-1-2">
-        <ChartFrame title="New alignments by month"
+        <ChartFrame title="New enrollments by month"
           filename="alignments_by_month"
           views={['columns', 'pie', 'table']}
           rows={TRACKS.map((t) => ({ label: t, value: F.filter((a) => a.track === t).length, color: TRACK_COLOR[t], ...Object.fromEntries(MONTHS.map((m, i) => [m, byMonth.find((x) => x.name === t)?.values[i] ?? 0])) }))}
           columns={[{ key: 'label', label: 'Track' }, ...MONTHS.map((m) => ({ key: m, label: MLABEL[m], num: true })), { key: 'value', label: 'Total', num: true }]}
-          desc={<>New alignments per month since the model began on Jul 5, 2026.</>}
+          desc={<>New enrollments per month since the program began on Jul 5, 2026.</>}
           note="Synthetic ACCESS demo data"
           render={{ columns: () => (<>
           <Legend items={TRACKS.map((t) => ({ label: t, color: TRACK_COLOR[t] }))} />
@@ -103,13 +103,12 @@ export default function Registry({ F, exc, meta, openPatient }) {
           <h3>Registry rules</h3>
           <div className="desc">The deadlines every row is tracked against.</div>
           <div className="formula">
-            <p style={{ marginTop: 0 }}>Each <b>alignment</b> is one beneficiary in one track with a 12-month care period starting on the alignment date
-              (a patient can hold two tracks). For every alignment the engine tracks:</p>
+            <p style={{ marginTop: 0 }}>Each <b>enrollment</b> is one patient in one track, with a 12-month program year starting on the enrollment date (a patient can be in two tracks). For every enrollment we track:</p>
             <ul style={{ paddingLeft: 18, margin: 0 }}>
-              <li><b>Baseline</b>: every required measure accepted by CMS within <code>60 days</code>, otherwise the beneficiary is unaligned.</li>
-              <li><b>Quarterly</b>: next submission <code>70–110 days</code> after the prior accepted one, per measure. A missed window means the patient cannot count toward OAR.</li>
-              <li><b>End of period</b>: final measures by <code>day 425</code>. Early reporting is allowed from day 275 for eCKM/CKM and day 185 for BH/MSK.</li>
-              <li><b>Eligibility</b>: Medicare Advantage enrollment, hospice election or moving out of the service area removes the beneficiary from OAR.</li>
+              <li><b>First measurements</b>: every required measure accepted by CMS within <code>60 days</code>. Otherwise the patient is dropped for the year.</li>
+              <li><b>Quarterly check-in</b>: new measurements <code>70–110 days</code> after the last accepted ones. Missing one means the patient cannot count this year.</li>
+              <li><b>Year-end measurements</b>: by <code>day 425</code>. Early reporting is allowed from day 275 (eCKM/CKM) or day 185 (BH/MSK).</li>
+              <li><b>Eligibility</b>: joining Medicare Advantage, hospice or moving away takes the patient out of the score.</li>
             </ul>
             <p className="muted small" style={{ marginBottom: 0 }}>Bar in “Care period” = day of 365; tick marks at day 60 (baseline deadline) and day 275 (earliest end-of-period reporting).</p>
           </div>
@@ -118,7 +117,7 @@ export default function Registry({ F, exc, meta, openPatient }) {
 
       <div className="card">
         <div className="toolbar">
-          <h3 style={{ marginRight: 'auto' }}>Patient registry <span className="muted" style={{ fontWeight: 400 }}>({fmtInt(rows.length)} alignments)</span></h3>
+          <h3 style={{ marginRight: 'auto' }}>Patient registry <span className="muted" style={{ fontWeight: 400 }}>({fmtInt(rows.length)} enrollments)</span></h3>
           <input className="search" placeholder="Search patient ID, coach, site, ICD-10…" value={q} onChange={(e) => { setQ(e.target.value); setPage(0) }} />
           <button className="btn" onClick={exportCSV}>Export CSV</button>
         </div>

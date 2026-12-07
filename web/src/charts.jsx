@@ -1,6 +1,7 @@
 // Small SVG chart kit following the dataviz mark specs:
 // thin bars (<=24px) with 4px rounded data-ends, 2px lines, >=8px markers with a
 // surface ring, hairline recessive grid, hover tooltips on every chart.
+import { CAT_LABEL } from './lib.js'
 import React, { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 // ---------- tooltip ----------
@@ -319,7 +320,7 @@ export function MeasureChart({ points, baseline, goalLine, goalLabel, unit, star
 }
 
 export function Pill({ cat, style }) {
-  return <span className="pill"><span className="dot" style={{ background: style.color }} />{cat}</span>
+  return <span className="pill" title={style.help}><span className="dot" style={{ background: style.color }} />{CAT_LABEL[cat] || cat}</span>
 }
 export function Sev({ s, styles }) {
   const st = styles[s]

@@ -14,15 +14,21 @@ export const CAT = {
 }
 export const CAT_ORDER = [CAT.ON, CAT.OFF, CAT.GAP, CAT.MISS, CAT.LTFU, CAT.EARLY, CAT.PEND, CAT.UNAL, CAT.EXCL]
 export const ASSESSABLE = [CAT.ON, CAT.OFF, CAT.GAP, CAT.MISS, CAT.LTFU]
+// plain-language names for the status categories (the engine keeps the CMS-style names)
+export const CAT_LABEL = {
+  [CAT.ON]: 'Meeting all goals', [CAT.OFF]: 'Not at goal yet', [CAT.GAP]: 'Missing data', [CAT.MISS]: 'Missed a check-in',
+  [CAT.LTFU]: 'Stopped measuring or opted out', [CAT.EARLY]: 'Too early to score', [CAT.PEND]: 'First measurements due',
+  [CAT.UNAL]: 'Dropped: first measurements late', [CAT.EXCL]: 'No longer eligible',
+}
 export const CAT_STYLE = {
   [CAT.ON]: { color: 'var(--good)', icon: '✓', dark: false, help: 'Every required measure meets its CMS target with valid data' },
   [CAT.OFF]: { color: 'var(--serious)', icon: '!', dark: false, help: 'Data is current, but at least one measure is not at target yet' },
   [CAT.GAP]: { color: 'var(--warning)', icon: '?', dark: true, help: 'Missing, stale (>30 days) or invalid data on a required measure' },
   [CAT.MISS]: { color: 'var(--critical)', icon: '✕', dark: false, help: 'A quarterly window closed with no accepted submission: cannot count toward OAR this period' },
-  [CAT.LTFU]: { color: 'var(--neutral-1)', icon: '…', dark: false, help: 'No measurement for 45+ days, or the beneficiary opted out. Both stay in the OAR denominator' },
-  [CAT.EARLY]: { color: 'var(--neutral-2)', icon: '·', dark: true, help: 'Fewer than 70 days in care, not yet assessable' },
+  [CAT.LTFU]: { color: 'var(--neutral-1)', icon: '…', dark: false, help: 'No measurement for 45+ days, or the patient opted out. Both still count as misses' },
+  [CAT.EARLY]: { color: 'var(--neutral-2)', icon: '·', dark: true, help: 'Fewer than 70 days in the program, not scored yet' },
   [CAT.PEND]: { color: 'var(--neutral-3)', icon: '○', dark: true, help: 'Inside the 60-day baseline window' },
-  [CAT.UNAL]: { color: 'var(--critical-deep)', icon: '✕', dark: false, help: 'Baseline not accepted within 60 days: beneficiary unaligned, revenue lost' },
+  [CAT.UNAL]: { color: 'var(--critical-deep)', icon: '✕', dark: false, help: 'First measurements not accepted within 60 days: patient dropped for the year, payment lost' },
   [CAT.EXCL]: { color: 'var(--neutral-3)', icon: '–', dark: true, help: 'MA enrollment, hospice or moved out of area: excluded from OAR' },
 }
 export const SEV_STYLE = {

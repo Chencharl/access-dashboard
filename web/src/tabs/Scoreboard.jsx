@@ -52,22 +52,22 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
   const mv = maturity.filter((m) => m.clin != null)
   const dir = (a, b) => (b > a ? 'rises' : b < a ? 'falls' : 'holds')
   const matTitle = mv.length >= 2
-    ? `With time in care, care quality ${dir(mv[0].clin, mv[mv.length - 1].clin)} from ${fmtPct(mv[0].clin)} to ${fmtPct(mv[mv.length - 1].clin)}. The unscoreable share ${dir(mv[0].loss, mv[mv.length - 1].loss)} from ${fmtPct(mv[0].loss)} to ${fmtPct(mv[mv.length - 1].loss)}.`
-    : 'Care quality and unscoreable share by time in care'
+    ? `The longer patients stay, the more reach their goals (${fmtPct(mv[0].clin)} to ${fmtPct(mv[mv.length - 1].clin)}), but missing data ${dir(mv[0].loss, mv[mv.length - 1].loss)} too (${fmtPct(mv[0].loss)} to ${fmtPct(mv[mv.length - 1].loss)})`
+    : 'On target and missing data by time in the program'
   const lo = groups.find((g) => g.s.cur != null && g.s.assess >= SMALL_N)
   const nBelow = groups.filter((g) => g.s.cur != null && g.s.cur < 0.5 && g.s.assess >= SMALL_N).length
   const DIM = { coach: 'coach', site_name: 'site', panel: 'clinician panel', track: 'track' }
   return (
     <div className="grid">
       {lo && <TabLead title={`${lo.key} is lowest at ${fmtPct(lo.s.cur)}, against ${fmtPct(net.cur)} for the network. ${nBelow} of ${groups.length} ${nBelow === 1 ? 'is' : 'are'} below 50%.`}
-        sub={`Ranked by ${DIM[dim] || dim}, lowest first. Groups under ${SMALL_N} assessable are flagged: with 12 patients, one patient moves the rate 8 points.`} />}
+        sub={`Ranked by ${DIM[dim] || dim}, lowest first. Groups under ${SMALL_N} patients being scored are flagged: with 12 patients, one patient moves the rate 8 points.`} />}
       <div className="grid g2">
         <ChartFrame title={measTitle}
           filename="measures_by_status"
           views={['columns', 'table']}
           rows={meas.map((x) => ({ measure: MLONG[x.m] || x.m, met: x.Met, notmet: x['Not met'], wait: x['Awaiting follow-up'] }))}
           columns={[{ key: 'measure', label: 'Measure' }, { key: 'met', label: 'Met target', num: true }, { key: 'notmet', label: 'Not met', num: true }, { key: 'wait', label: 'No follow-up yet', num: true }]}
-          desc={<>Required measures in the assessable cohort, by status. A beneficiary must meet every required measure to count toward OAR.</>}
+          desc={<>Required measures for patients being scored, by status. A patient must meet every required measure to count.</>}
           note="Synthetic ACCESS demo data"
           render={{ columns: () => (<>
           <Legend items={[{ label: 'Met target', color: 'var(--good)' }, { label: 'Not met', color: 'var(--serious)' }, { label: 'No follow-up value yet', color: 'var(--neutral-2)' }]} />
@@ -80,15 +80,15 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
           filename="care_quality_by_time_in_care"
           views={['line', 'table']}
           rows={maturity.map((m) => ({ days: m.label, care: m.clin, loss: m.loss, n: m.n }))}
-          columns={[{ key: 'days', label: 'Days in care' }, { key: 'care', label: 'Care quality', num: true, fmt: (v) => fmtPct(v) }, { key: 'loss', label: 'Cannot be scored', num: true, fmt: (v) => fmtPct(v) }, { key: 'n', label: 'Assessable', num: true }]}
-          desc={<>By day of care period, groups of 25+ assessable only. Care quality = meet every target ÷ measured with current data. Cannot be scored = missing, late or stopped data ÷ assessable.</>}
+          columns={[{ key: 'days', label: 'Days in care' }, { key: 'care', label: 'On target', num: true, fmt: (v) => fmtPct(v) }, { key: 'loss', label: 'Missing data', num: true, fmt: (v) => fmtPct(v) }, { key: 'n', label: 'Assessable', num: true }]}
+          desc={<>By days in the program, groups of 25+ patients only. On target = meeting all goals among patients with complete data. Missing data = patients with missing, late or stopped data.</>}
           note="Synthetic ACCESS demo data"
           render={{ line: () => (<>
-          <Legend items={[{ label: 'Care quality', color: 'var(--good)', line: true }, { label: 'Cannot be scored', color: 'var(--critical)', line: true }]} />
+          <Legend items={[{ label: 'On target', color: 'var(--good)', line: true }, { label: 'Missing data', color: 'var(--critical)', line: true }]} />
           <LineChart x={maturity.map((m) => m.label)} xFormat={(v) => `day ${v}`} yFormat={fmtPct} yMax={1} height={230}
             refLine={{ value: 0.5, label: 'CMS target 50%' }}
-            series={[{ name: 'Care quality', short: 'care', color: 'var(--good)', values: maturity.map((m) => m.clin) },
-              { name: 'Cannot be scored', short: 'unscoreable', color: 'var(--critical)', values: maturity.map((m) => m.loss) }]} />
+            series={[{ name: 'On target', short: 'on target', color: 'var(--good)', values: maturity.map((m) => m.clin) },
+              { name: 'Missing data', short: 'missing', color: 'var(--critical)', values: maturity.map((m) => m.loss) }]} />
           </>) }} />
       </div>
 
@@ -96,7 +96,7 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
         <div className="toolbar">
           <div style={{ marginRight: 'auto' }}>
             <h3>Scoreboard</h3>
-            <div className="desc" style={{ marginBottom: 0 }}>Lowest interim OAR first. Counts are numerator / denominator; the tick on each bar is the 50% CMS target. Interim OAR = care quality × data CMS can score.</div>
+            <div className="desc" style={{ marginBottom: 0 }}>Lowest first. Counts are patients meeting all goals / patients being scored; the tick on each bar is the 50% full-payment line. Meeting all goals = on target × complete data.</div>
           </div>
           <div className="chips">
             {[['coach', 'By coach'], ['site_name', 'By site'], ['panel', 'By clinician panel'], ['track', 'By track']].map(([k, l]) => (
@@ -108,8 +108,8 @@ export default function Scoreboard({ F, exc, meta, openPatient }) {
           <table className="t">
             <thead><tr>
               <th>{{ coach: 'Coach', site_name: 'Site', panel: 'Panel', track: 'Track' }[dim]}</th>
-              <th className="num">Assessable</th><th>Interim OAR</th>
-              <th className="num">Care quality</th><th className="num">CMS can score</th>
+              <th className="num">Patients scored</th><th>Meeting all goals</th>
+              <th className="num">On target</th><th className="num">Complete data</th>
               <th className="num">Missed windows</th><th className="num">Baselines by day 60</th><th className="num">Open exceptions</th>
             </tr></thead>
             <tbody>

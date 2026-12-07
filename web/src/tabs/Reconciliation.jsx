@@ -32,12 +32,12 @@ export default function Reconciliation({ F, meta, snaps }) {
   const scheduled = base.scheduled
 
   const flow = [
-    { label: 'Annual allowed amount', value: allowed, color: 'var(--neutral-2)', tip: <TipBody title="Annual allowed amount" rows={[{ label: 'Billable alignments', value: fmtInt(bill.length) }]} note="Medicare 80% plus beneficiary coinsurance 20%, with rural add-on and multi-track discount" /> },
+    { label: 'Annual allowed amount', value: allowed, color: 'var(--neutral-2)', tip: <TipBody title="Annual allowed amount" rows={[{ label: 'Billable enrollments', value: fmtInt(bill.length) }]} note="Medicare 80% plus beneficiary coinsurance 20%, with rural add-on and multi-track discount" /> },
     { label: 'Medicare share (80%)', value: base.medicare, color: 'var(--cash-1)' },
     { label: 'Received so far', value: base.paid, color: 'var(--cash-1)' },
     { label: 'Monthly still to come', value: scheduled, color: 'var(--cash-2)' },
-    { label: 'Withheld (months 7–12)', value: base.withhold, color: 'var(--cash-3)' },
-    { label: 'Lost: billing paused', value: base.lostPaused, color: 'var(--neutral-2)', tip: <TipBody title="Billing paused" rows={[{ label: 'Alignments', value: fmtInt(base.paused) }]} note="RFA p.27: claims require active care. After a missed quarterly window or an opt-out, the remaining months are not billed." /> },
+    { label: 'Held back by CMS (months 7–12)', value: base.withhold, color: 'var(--cash-3)' },
+    { label: 'Lost: billing stopped', value: base.lostPaused, color: 'var(--neutral-2)', tip: <TipBody title="Billing stopped" rows={[{ label: 'Enrollments', value: fmtInt(base.paused) }]} note="RFA p.27: claims require active care. After a missed quarterly window or an opt-out, the remaining months are not billed." /> },
     { label: 'Cut in this scenario', value: sc.reduction, color: 'var(--cash-4)' },
     { label: 'Returned in this scenario', value: sc.release, color: 'var(--cash-2)' },
   ]
@@ -61,28 +61,28 @@ export default function Reconciliation({ F, meta, snaps }) {
   }).filter(Boolean)
 
   const lead = sc.reduction > 0
-    ? `In this scenario CMS cuts ${fmtMoney(sc.reduction)} from the ${fmtMoney(base.withhold)} withheld`
-    : `The full ${fmtMoney(base.withhold)} withheld comes back${Math.abs(oar2 - s.cur) > 0.005 ? ' in this scenario too' : ' at today\'s rate'}`
+    ? `In this scenario CMS cuts ${fmtMoney(sc.reduction)} from the ${fmtMoney(base.withhold)} it holds back`
+    : `CMS pays back the full ${fmtMoney(base.withhold)} it holds back${Math.abs(oar2 - s.cur) > 0.005 ? ' in this scenario too' : ' at today\'s score'}`
 
   return (
     <div className="grid">
       <TabLead title={lead}
-        sub={`OAR = care quality × data CMS can score. Today: ${fmtPct(today.care)} × ${fmtPct(today.score)} = ${fmtPct(s.cur)}. Move either lever to see what a slip would cost.`} />
+        sub={`Patients meeting all goals = on target × complete data. Today: ${fmtPct(today.care)} × ${fmtPct(today.score)} = ${fmtPct(s.cur)}. Move either slider to see what a slip would cost.`} />
       <div className="grid g-1-2">
         <div className="card">
           <h3>Stress test</h3>
           <div className="desc">Start from today and move one lever at a time.</div>
-          <Slider label="Care quality" value={care} set={setCare} min={0.3} max={0.9} hint="Share of scoreable beneficiaries meeting every target" />
-          <Slider label="Data CMS can score" value={score} set={setScore} min={0.4} max={1} hint="Share of the assessable cohort without a gap, missed window or 45 days of silence" />
+          <Slider label="On target" value={care} set={setCare} min={0.3} max={0.9} hint="Of patients with complete data, the share meeting all goals" />
+          <Slider label="Complete data" value={score} set={setScore} min={0.4} max={1} hint="Share of patients being scored with no missing data, missed check-in or 45-day silence" />
           <div className="presets">
             <button className="btn" onClick={() => { setCare(today.care); setScore(today.score) }}>Today</button>
             {sept && <button className="btn" onClick={() => { setCare(today.care); setScore(sept.score) }}>Data back to {fmtDate(pre.date)}</button>}
             {sept && <button className="btn" onClick={() => { setCare(sept.care); setScore(sept.score) }}>All back to {fmtDate(pre.date)}</button>}
           </div>
           <div className="stress-out">
-            <div><span>OAR</span><b className={oar2 >= rules.oat ? 'pos-t' : 'neg-t'}>{fmtPct(oar2)}</b></div>
+            <div><span>Meeting all goals</span><b className={oar2 >= rules.oat ? 'pos-t' : 'neg-t'}>{fmtPct(oar2)}</b></div>
             <div><span>Payment cut</span><b className={sc.reduction > 0 ? 'neg-t' : ''}>{fmtMoney(sc.reduction)}</b></div>
-            <div><span>Withheld returned</span><b>{fmtMoney(sc.release)}</b></div>
+            <div><span>Paid back by CMS</span><b>{fmtMoney(sc.release)}</b></div>
           </div>
         </div>
         <div className="grid">
@@ -91,7 +91,7 @@ export default function Reconciliation({ F, meta, snaps }) {
             views={['line', 'table']}
             rows={xs.filter((_, i) => i % 2 === 0).map((o) => ({ oar: o, cut: cut(o) }))}
             columns={[{ key: 'oar', label: 'OAR', num: true, fmt: (v) => fmtPct(v) }, { key: 'cut', label: 'Payment cut', num: true, fmt: (v) => fmtMoney(v, false) }]}
-            desc={<>Payment cut by OAR for this year's {fmtMoney(base.medicare)} Medicare payment. The cut is capped at the 50% withheld.</>}
+            desc={<>Payment cut by score for this year's {fmtMoney(base.medicare)} Medicare payment. The cut cannot exceed the half CMS holds back.</>}
             note="Synthetic ACCESS demo data"
             render={{ line: () => (<>
             <LineChart x={xs} xStep={10} xFormat={(v) => fmtPct(v)} yFormat={(v) => fmtMoney(v)} height={220} endLabels={false} vmarks={marks}
@@ -102,7 +102,7 @@ export default function Reconciliation({ F, meta, snaps }) {
             views={['bar', 'table']}
             rows={flow}
             columns={[{ key: 'label', label: 'Step' }, { key: 'value', label: 'Amount', num: true, fmt: (v) => fmtMoney(v, false) }]}
-            desc={<>Annual amounts for billable alignments under the current filters.</>}
+            desc={<>Annual amounts for billable enrollments under the current filters.</>}
             note="Synthetic ACCESS demo data"
             render={{ bar: () => (<>
             <HBars rows={flow} labelWidth={190} format={(v) => fmtMoney(v)} />
@@ -114,20 +114,20 @@ export default function Reconciliation({ F, meta, snaps }) {
         <div className="card formula">
           <h3>How CMS reconciles the withhold (RFA pp. 27–30)</h3>
           <ol style={{ paddingLeft: 18, lineHeight: 1.7 }}>
-            <li>CMS pays monthly installments for months 1–6 (50% of the annual Medicare OAP). Months 7–12 (<b>{fmtMoney(base.withhold)}</b>) are withheld.</li>
-            <li>Twice a year CMS assesses every beneficiary whose care period ended in the prior six months.</li>
-            <li><b>Clinical Outcome Adjustment</b> = <code>1 − OAR ÷ 50%</code>, capped at 50%. At today's interim OAR of {fmtPct(s.cur)}: <b>{fmtPct(base.coa, 1)}</b>.</li>
+            <li>CMS pays monthly for months 1–6, half of the annual Medicare payment. Months 7–12 (<b>{fmtMoney(base.withhold)}</b>) are held back.</li>
+            <li>Twice a year CMS scores every patient whose program year ended in the previous six months.</li>
+            <li><b>Score cut</b> (CMS: Clinical Outcome Adjustment) = <code>1 − score ÷ 50%</code>, capped at 50%. At today's score of {fmtPct(s.cur)}: <b>{fmtPct(base.coa, 1)}</b>.</li>
             <li><b>Substitute Spend Adjustment</b> = <code>1 − SSR ÷ 90%</code>, capped at 25%. SSR (patients with no substitute service billed by another provider, from BCDA claims) = {fmtPct(base.ssr, 1)} → <b>{fmtPct(base.ssa, 1)}</b>.</li>
             <li>Only the <b>larger</b> applies ({base.binding}). Reduction = {fmtPct(base.adj, 1)} × {fmtMoney(base.medicare)} = <b>{fmtMoney(base.reduction)}</b>, netted against the withhold.</li>
           </ol>
-          <div className="callout">First reconciliation: care periods that end Jul–Dec 2027, i.e. everyone aligned Jul–Dec 2026. The quarterly windows between now and then decide it.</div>
+          <div className="callout">First settlement: program years that end Jul–Dec 2027, that is everyone enrolled Jul–Dec 2026. The quarterly check-ins between now and then decide it.</div>
         </div>
         <div className="card">
           <h3>By track</h3>
           <div className="desc">For planning only. CMS scores the participant as a whole, not each track.</div>
           <div className="table-wrap">
             <table className="t">
-              <thead><tr><th>Track</th><th className="num">Billable</th><th className="num">Annual Medicare OAP</th><th className="num">Withheld</th><th className="num">Interim OAR</th></tr></thead>
+              <thead><tr><th>Track</th><th className="num">Billable</th><th className="num">Annual Medicare OAP</th><th className="num">Held back</th><th className="num">Meeting all goals</th></tr></thead>
               <tbody>
                 {tracks.map((r) => (
                   <tr key={r.t}>
@@ -150,7 +150,7 @@ export default function Reconciliation({ F, meta, snaps }) {
               </tbody>
             </table>
           </div>
-          <div className="muted small" style={{ marginTop: 6 }}>+$15 for rural eCKM/CKM beneficiaries in the Initial Period · 5% discount on the lower-cost track when one beneficiary is in two tracks · Medicare pays 80%.</div>
+          <div className="muted small" style={{ marginTop: 6 }}>+$15 for rural eCKM/CKM patients in the Initial Period · 5% discount on the lower-cost track when one patient is in two tracks · Medicare pays 80%.</div>
         </div>
       </div>
     </div>

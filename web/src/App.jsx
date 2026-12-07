@@ -138,7 +138,7 @@ export default function App() {
             Filters{nSelect ? ` (${nSelect})` : ''}
           </button>
           {nFilters > 0 && <button className="link-btn" onClick={() => { setTracks([]); setF({}) }}>Clear</button>}
-          <span className="count">{fmtInt(F.length)} of {fmtInt(data.A.length)} patient alignments</span>
+          <span className="count">{fmtInt(F.length)} of {fmtInt(data.A.length)} enrollments</span>
         </div>
         {open && (
           <div className="fpanel">
