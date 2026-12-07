@@ -1,0 +1,42 @@
+area,rule,source,implementation,status
+Eligibility,"Original Medicare Parts A and B, Medicare primary payer",RFA p.15,Funnel removes Medicare Advantage share before enrollment,Implemented
+Eligibility,"Not in Medicare Advantage, PACE or hospice",RFA p.16,Eligibility checks exclude MA / PACE / hospice from OAR,Implemented
+Eligibility,eCKM and CKM: not on dialysis for ESRD,RFA p.41,ESRD_DIALYSIS eligibility event excludes the alignment,Implemented
+Eligibility,BH: not enrolled in a CCBHC program,RFA p.41,Not modeled: no CCBHC data source in the demo,Not modeled
+Eligibility,One participant per track; not eCKM and CKM at the same time,RFA p.16,Simulation never pairs eCKM with CKM; compliance check counts violations,Implemented
+Eligibility,10% of consenting beneficiaries randomized to the CMS control group (year 1),RFA p.39,Funnel shows consented vs randomized to control,Implemented
+Eligibility,"Qualifying conditions: eCKM (HTN, or 2+ of dyslipidemia / obesity / prediabetes); CKM (diabetes, CKD 3a/3b, ASCVD); BH (depression, anxiety); MSK (chronic pain > 3 months)",RFA p.16,ICD-10 codes on the registry drive the condition flags,Implemented
+Period,Initial Period requires at least one required measure not at target; otherwise Follow-On,Targets v10 p.3,Compliance check counts Initial alignments already at control,Implemented
+Period,BH Initial requires baseline PHQ-9 or GAD-7 of 10+; under 10 aligns to Follow-On,Targets v10 p.12,BH Follow-On alignments simulated with baseline scores under 10,Implemented
+Payment,"Annual allowed amounts: eCKM $360/$180, CKM $420/$210, MSK $180/none, BH $180/$90",Targets v10 p.3,RULES$allowed in R/03_rules.R,Implemented
+Payment,Medicare pays 80%; beneficiary coinsurance 20% (participant may waive uniformly),Targets v10 p.3,Payment tab shows allowed vs Medicare share,Implemented
+Payment,Rural eCKM/CKM Initial: +$15,Targets v10 p.3,Rule applied; no simulated center is rural,Implemented
+Payment,Multi-track discount: 5% on the lower-cost track(s) for overlapping months,Targets v10 p.4,Applied to the lower-cost track for the whole year (overlap months not prorated),Simplified
+Payment,Monthly payments of 1/12 of the Medicare share for months 1-6; months 7-12 withheld,Targets v10 p.4; RFA p.27,"Received, scheduled and withheld amounts per alignment",Implemented
+Payment,Billing requires active care: timely OAP data to remain eligible to bill,RFA p.27,Billing paused after a missed quarterly window or an opt-out,Implemented
+Payment,Clinical Outcome Adjustment = 1 - OAR / 50% (OAT); cap 50%,RFA p.28,money() in web/src/lib.js,Implemented
+Payment,Substitute Spend Adjustment = 1 - SSR / 90%; cap 25%; only the larger adjustment applies,RFA p.29-30,SSR from BCDA substitute claims,Implemented
+Payment,Semi-annual reconciliation of care periods that ended in the prior 6 months,RFA p.30,Payment tab note; first reconciliation covers periods ending Jul-Dec 2027,Implemented
+Payment,"Co-management payment to referring clinicians: $30, once per 4 months per track",RFA p.31,"Paid to outside clinicians, not the participant: noted, not in revenue",Not modeled
+Measures,"eCKM: BP, weight/BMI (baseline, quarterly, end); HbA1c and LDL-C baseline, end only for prediabetes / dyslipidemia",Targets v10 Table 3,required_measures() in R/03_rules.R,Implemented
+Measures,"CKM: BP, weight/BMI; HbA1c end for diabetes; LDL-C end for dyslipidemia or ASCVD; eGFR and uACR baseline for diabetes or CKD",Targets v10 Table 4,required_measures() in R/03_rules.R,Implemented
+Measures,"BH: PHQ-9 and GAD-7 (baseline, quarterly, end); PGIC at end of period; WHODAS 2.0 optional",Targets v10 Table 5,PGIC required at end of period; WHODAS not collected (optional),Implemented
+Measures,"MSK: one function PROM by pain site (PROMIS PF + PI for any site; ODI, NDI, QuickDASH, KOOS JR, HOOS JR); NRS for all; PGIC at end of period",Targets v10 Table 6,PROMIS PF + PI used for every site (allowed); NRS; PGIC,Implemented
+Targets,"SBP < 130 or -15 mmHg (systolic decides; both reported)",Targets v10 Tables 3-4,target_met() in R/03_rules.R,Implemented
+Targets,Weight: BMI < 30 and gain no more than 5%; or 5% loss,Targets v10 Tables 3-4,target_met(),Implemented
+Targets,"HbA1c: eCKM prediabetes < 6.5%; CKM diabetes < 7.5% or -1.0 point",Targets v10 Tables 3-4,target_met(),Implemented
+Targets,"LDL-C: < 100 (< 70 with ASCVD) or -30 mg/dL",Targets v10 Tables 3-4,target_met(),Implemented
+Targets,"PHQ-9: baseline 10+ needs -5, else final < 10; GAD-7: baseline 10+ needs -4, else final < 10",Targets v10 Table 5,target_met(),Implemented
+Targets,"PROMIS PI -2 AND PF +2 (T-score); NRS no more than +2; no control targets for MSK",Targets v10 Table 6,target_met(),Implemented
+Targets,"eGFR, uACR, PGIC: success = submission",Targets v10 Tables 4-6,Status shows baseline success / due at end of period,Implemented
+OAR,Counted only if every required measure is reported on time and meets target,Targets v10 p.5,Interim OAR = meets every target with on-time valid data / assessable,Implemented
+OAR,Moved or ineligible: out of numerator and denominator; opted out or lost: stay in denominator,Targets v10 p.6,Eligibility exclusions vs opt-out handled separately,Implemented
+OAR,OAT 50% for every participant in the Effective Period,Targets v10 p.4,CMS target line on every chart,Implemented
+Validity,"Clinical validity windows: BP, weight, PROMs 15 days; HbA1c 1 year (prediabetes/diabetes) else 2; LDL-C 1 year (dyslipidemia) else 2; eGFR and uACR 1 year",Targets v10 p.6,lab_validity() and the 15-day freshness check,Implemented
+Validity,"BP: validated upper-arm cuff, timestamped transmission, no manual entry, average of 3+ readings",RFA Appendix C p.55,Cleaning flags manual entry (R01) and fewer than 3 readings (R02),Implemented
+Validity,"No patient-reported values except weight and PROMs; uACR must be quantitative",Targets v10 p.7 note 3 and p.11 note 10,"Patient-reported labs (R04) and dipstick/uPCR (R06) flagged; self-reported weight accepted",Implemented
+Validity,Same MSK PROM for a beneficiary throughout the period,Targets v10 p.13 note 15,PROMIS used for every MSK beneficiary,Implemented
+Reporting,Baseline within 60 days of alignment or the beneficiary is unaligned,Targets v10 p.7,Baseline status and the day-60 worklist,Implemented
+Reporting,Quarterly: 70-110 days after the prior submission,Targets v10 p.7,Per-measure windows from the last accepted submission,Implemented
+Reporting,"End of period by day 425; early success reporting from day 275 (eCKM/CKM) or day 185 (BH/MSK)",Targets v10 p.7,End-of-period due date per alignment; no care period has reached it yet,Implemented
+Reporting,Monthly claims within 90 days of date of service,RFA p.27,Not modeled: claims processing is outside the demo,Not modeled

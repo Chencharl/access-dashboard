@@ -1,6 +1,6 @@
 {
   "installCommand": "npm ci --prefix web",
-  "buildCommand": "npm run build --prefix web",
+  "buildCommand": "mkdir -p web/public/files && cp -R data-raw data/clean outputs web/public/files/ && npm run build --prefix web",
   "outputDirectory": "web/dist",
   "framework": null
 }

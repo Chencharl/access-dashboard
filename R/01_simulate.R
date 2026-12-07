@@ -136,13 +136,16 @@ al <- bind_rows(
 ) %>%
   arrange(align_date) %>%
   mutate(aid = sprintf("A%05d", row_number()),
-         period = ifelse(track != "MSK" & track != "BH" & runif(n()) < 0.10, "Follow-On", "Initial"))
+         period = case_when(track %in% c("eCKM", "CKM") & runif(n()) < .10 ~ "Follow-On",   # controlled at baseline
+                            track == "BH" & runif(n()) < .08 ~ "Follow-On",                 # PHQ-9/GAD-7 < 10 with documented history
+                            TRUE ~ "Initial"))
 
 # ---- conditions (patient level, consistent with tracks) -----------------------
 ptr <- al %>% group_by(pid) %>%
   summarise(cardio = first(track[track %in% c("eCKM", "CKM")], default = NA),
             has_bh = any(track == "BH"), has_msk = any(track == "MSK"),
-            fo = any(period == "Follow-On"), .groups = "drop")
+            fo = any(period == "Follow-On" & track %in% c("eCKM", "CKM")),
+            fo_bh = any(period == "Follow-On" & track == "BH"), .groups = "drop")
 
 cond <- pts %>% select(pid) %>% left_join(ptr, by = "pid") %>%
   mutate(
@@ -184,10 +187,10 @@ P <- pts %>% select(pid, e, qq, sex, height_in, site_id, kg_p) %>%
     egfr0   = case_when(ckd %in% "3a" ~ clamp(rnorm(n, 52, 4), 45, 59), ckd %in% "3b" ~ clamp(rnorm(n, 38, 4), 30, 44),
                         TRUE ~ clamp(rnorm(n, 80, 12), 60, 120)),
     uacr0   = rlnorm(n, log(45), 1.1),
-    phq0    = ifelse(dep, clamp(round(rnorm(n, 14.5, 3)), 10, 27), clamp(round(rnorm(n, 6.5, 2)), 0, 9)),
-    phq_eff = rnorm(n, 5.5 + 4.5 * e, 3),
-    gad0    = ifelse(anx, clamp(round(rnorm(n, 13, 2.8)), 10, 21), clamp(round(rnorm(n, 6, 2)), 0, 9)),
-    gad_eff = rnorm(n, 4.5 + 4 * e, 2.8),
+    phq0    = case_when(fo_bh ~ clamp(round(rnorm(n, 6, 1.8)), 1, 9), dep ~ clamp(round(rnorm(n, 14.5, 3)), 10, 27), TRUE ~ clamp(round(rnorm(n, 6.5, 2)), 0, 9)),
+    phq_eff = ifelse(fo_bh, rnorm(n, 1, 1.5), rnorm(n, 5.5 + 4.5 * e, 3)),
+    gad0    = case_when(fo_bh ~ clamp(round(rnorm(n, 5.5, 1.8)), 1, 9), anx ~ clamp(round(rnorm(n, 13, 2.8)), 10, 21), TRUE ~ clamp(round(rnorm(n, 6, 2)), 0, 9)),
+    gad_eff = ifelse(fo_bh, rnorm(n, 1, 1.5), rnorm(n, 4.5 + 4 * e, 2.8)),
     pi0     = rnorm(n, 62, 4.5), pi_eff = rnorm(n, 4.2 + 4 * e, 2.5),
     pf0     = rnorm(n, 38, 4.5), pf_eff = rnorm(n, 4 + 4 * e, 2.5),
     nrs0    = clamp(round(rnorm(n, 6.2, 1.5)), 2, 10), nrs_eff = rnorm(n, .8 + 1.4 * e, 1.6)
@@ -324,7 +327,7 @@ base_measures <- function(track, c) switch(track,
 q_measures <- function(track) switch(track, eCKM = c("BP", "WT"), CKM = c("BP", "WT"), BH = c("PHQ9", "GAD7"), MSK = c("PI", "PF", "NRS"))
 lab_valid_days <- function(m, c) {
   if (m == "A1C") return(if (c$prediab || c$diab) 365 else 730)
-  if (m == "LDL") return(if (c$dyslip || c$ascvd) 365 else 730)
+  if (m == "LDL") return(if (c$dyslip) 365 else 730)          # CMS: 1 year for dyslipidemia only
   365
 }
 reason_text <- c(
@@ -488,8 +491,10 @@ write_csv(registry, file.path(OUT, "ehr_registry_export.csv"))
 
 # eligibility / roster checks (CMS eligibility API responses)
 elig <- pts %>% select(pid) %>% mutate(u = runif(n())) %>%
-  filter(u < .027) %>%
-  mutate(result = case_when(u < .012 ~ "MEDICARE_ADVANTAGE_ENROLLED", u < .016 ~ "HOSPICE_ELECTION", TRUE ~ "MOVED_OUT_OF_SERVICE_AREA")) %>%
+  filter(u < .047) %>%
+  mutate(result = case_when(u < .012 ~ "MEDICARE_ADVANTAGE_ENROLLED", u < .016 ~ "HOSPICE_ELECTION", u < .018 ~ "PACE_ENROLLED",
+                            u < .022 ~ "ESRD_DIALYSIS", u < .032 ~ "MOVED_OUT_OF_SERVICE_AREA",
+                            TRUE ~ "BENEFICIARY_UNALIGNED")) %>%                     # opt-out: stays in OAR denominator
   left_join(al %>% group_by(pid) %>% summarise(a0 = min(align_date)), by = "pid") %>%
   mutate(check_date = pmin(a0 + rint(n(), 20, 120), TODAY - 1)) %>%
   transmute(patient_id = pid, check_date = format(check_date), result)
@@ -594,11 +599,13 @@ funnel <- sites %>% select(site_id, ma, q) %>% left_join(enrolled, by = "site_id
          accept = clamp(rnorm(n(), .62, .04), .5, .75),
          offer  = clamp(.45 + .4 * q + rnorm(n(), 0, .03), .5, .9),
          qual   = clamp(rnorm(n(), .55, .03), .45, .65),
-         offered = round(enrolled / accept),
+         consented = round(enrolled / .9),                 # RFA: 90:10 intervention-to-control in year 1
+         control = consented - enrolled,
+         offered = round(consented / accept),
          qualifying = round(offered / offer),
          original_medicare = round(qualifying / qual),
          medicare_seen = round(original_medicare / (1 - ma))) %>%
-  select(site_id, medicare_seen, original_medicare, qualifying, offered, enrolled)
+  select(site_id, medicare_seen, original_medicare, qualifying, offered, consented, control, enrolled)
 write_csv(funnel, file.path(OUT, "site_enrollment_funnel.csv"))
 
 assumptions <- tibble::tribble(
@@ -610,6 +617,10 @@ assumptions <- tibble::tribble(
   "Enrollment",   "Launch wave in July",                        "32% of beneficiaries",                    "Assumption: existing chronic patients moved in",
   "Enrollment",   "Qualifying condition among Original Medicare","about 55%",                              "Assumption",
   "Enrollment",   "Offered, accepted",                          "50–90% offered, about 62% accept",        "Assumption",
+  "Enrollment",   "Randomized to CMS control group",            "10% of consenting beneficiaries",         "CMS ACCESS RFA p.39 (90:10 in year 1)",
+  "Eligibility",  "Exclusions during care period",              "MA, hospice, PACE, ESRD dialysis, moved: 2.7%", "Rules per CMS; rates are assumptions",
+  "Eligibility",  "Beneficiary-initiated unalignment (opt-out)", "1.5%, kept in OAR denominator",          "Rule per CMS; rate is an assumption",
+  "Population",   "BH Follow-On (baseline PHQ-9/GAD-7 under 10)", "8% of BH alignments",                    "Rule per CMS; rate is an assumption",
   "Population",   "Dual-eligible share by center",              "8–45%",                                   "Assumption by center type",
   "Population",   "Non-English questionnaire need",             "2–40%",                                   "Assumption by center type",
   "Clinical",     "SBP drop at plateau",                        "16–28 mmHg, half-life about 30 days",     "Assumption, in range of RPM trials",

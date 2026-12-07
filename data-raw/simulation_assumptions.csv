@@ -6,6 +6,10 @@ Enrollment,Beneficiaries / alignments,"1,650 / about 1,850",Assumption: year-1 s
 Enrollment,Launch wave in July,32% of beneficiaries,Assumption: existing chronic patients moved in
 Enrollment,Qualifying condition among Original Medicare,about 55%,Assumption
 Enrollment,"Offered, accepted","50<e2><80><93>90% offered, about 62% accept",Assumption
+Enrollment,Randomized to CMS control group,10% of consenting beneficiaries,CMS ACCESS RFA p.39 (90:10 in year 1)
+Eligibility,Exclusions during care period,"MA, hospice, PACE, ESRD dialysis, moved: 2.7%",Rules per CMS; rates are assumptions
+Eligibility,Beneficiary-initiated unalignment (opt-out),"1.5%, kept in OAR denominator",Rule per CMS; rate is an assumption
+Population,BH Follow-On (baseline PHQ-9/GAD-7 under 10),8% of BH alignments,Rule per CMS; rate is an assumption
 Population,Dual-eligible share by center,8<e2><80><93>45%,Assumption by center type
 Population,Non-English questionnaire need,2<e2><80><93>40%,Assumption by center type
 Clinical,SBP drop at plateau,"16<e2><80><93>28 mmHg, half-life about 30 days","Assumption, in range of RPM trials"

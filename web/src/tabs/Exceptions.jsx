@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { Columns, HBars, Legend, LineChart, Sev, TabLead, TipBody } from '../charts.jsx'
+import { ChartFrame } from '../tools.jsx'
 import { EXC_ORDER, SEV_STYLE, TRACK_COLOR, addDays, daysBetween, download, fmtDate, fmtInt, toCSV } from '../lib.js'
 
 const SEV_RANK = { Critical: 0, High: 1, Medium: 2 }
@@ -86,24 +87,39 @@ export default function Exceptions({ F, exc, byId, meta, snaps, openPatient }) {
       </div>
 
       <div className="grid g3">
-        <div className="card">
-          <h3>Deadlines in the next 8 weeks</h3>
-          <div className="desc">Alignments with their next CMS deadline in each week.</div>
+        <ChartFrame title="Deadlines in the next 8 weeks"
+          filename="deadlines_next_8_weeks"
+          views={['columns', 'table']}
+          rows={weeks.map((w, i) => ({ week: w, base: due[0].values[i], qtr: due[1].values[i] }))}
+          columns={[{ key: 'week', label: 'Week of' }, { key: 'base', label: 'Baseline deadline (day 60)', num: true }, { key: 'qtr', label: 'Quarterly window closes', num: true }]}
+          desc={<>Alignments with their next CMS deadline in each week.</>}
+          note="Synthetic ACCESS demo data"
+          render={{ columns: () => (<>
           <Legend items={due.map((s) => ({ label: s.name, color: s.color }))} />
           <Columns cats={weeks} catFormat={fmtDate} series={due} height={210} format={fmtInt} />
-        </div>
-        <div className="card">
-          <h3>Exceptions opened vs closed</h3>
-          <div className="desc">Opened and closed each week, from weekly re-runs of the rules engine.</div>
+          </>) }} />
+        <ChartFrame title="Exceptions opened vs closed"
+          filename="exceptions_opened_closed"
+          views={['line', 'table']}
+          rows={flow.map((f) => ({ week: f.d, opened: f.opened, closed: f.closed, open: f.open }))}
+          columns={[{ key: 'week', label: 'Week' }, { key: 'opened', label: 'Opened', num: true }, { key: 'closed', label: 'Closed', num: true }, { key: 'open', label: 'Open at week end', num: true }]}
+          desc={<>Opened and closed each week, from weekly re-runs of the rules engine.</>}
+          note="Synthetic ACCESS demo data"
+          render={{ line: () => (<>
           <Legend items={[{ label: 'Opened', color: 'var(--series-2)', line: true }, { label: 'Closed', color: 'var(--series-1)', line: true }]} />
           <LineChart x={flow.map((f) => f.d)} xFormat={fmtDate} yFormat={fmtInt} height={210} endLabels={false}
             series={[{ name: 'Opened', color: 'var(--series-2)', values: flow.map((f) => f.opened) }, { name: 'Closed', color: 'var(--series-1)', values: flow.map((f) => f.closed) }]} />
-        </div>
-        <div className="card">
-          <h3>Open exceptions by owner</h3>
-          <div className="desc">Click a coach to filter the worklist</div>
+          </>) }} />
+        <ChartFrame title="Open exceptions by owner"
+          filename="open_exceptions_by_owner"
+          views={['bar', 'pie', 'table']}
+          rows={byCoach.map((r, i) => ({ ...r, color: ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--neutral-1)', 'var(--seq-300)'][i] || 'var(--neutral-2)', barColor: r.color }))}
+          columns={[{ key: 'label', label: 'Owner' }, { key: 'value', label: 'Open items', num: true }, { key: 'display', label: 'Detail' }]}
+          desc={<>Click a coach to filter the worklist</>}
+          note="Synthetic ACCESS demo data"
+          render={{ bar: () => (<>
           <HBars rows={byCoach} labelWidth={96} barH={14} gap={9} format={fmtInt} onClick={(r) => setOwner(owner === r.label ? '' : r.label)} />
-        </div>
+          </>) }} />
       </div>
 
       <div className="card">

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { HBars, LineChart, TabLead, TipBody } from '../charts.jsx'
+import { ChartFrame } from '../tools.jsx'
 import { ALLOWED, OPS_LAUNCH, TRACKS, TRACK_COLOR, fmtDate, fmtInt, fmtMoney, fmtPct, history, money, sum, summarize } from '../lib.js'
 
 function Slider({ label, value, set, min = 0, max = 1, hint }) {
@@ -28,7 +29,7 @@ export default function Reconciliation({ F, meta, snaps }) {
   const sc = money(F, oar2, rules)
   const bill = F.filter((a) => a.billable)
   const allowed = sum(bill, 'allowed')
-  const scheduled = Math.max(0, base.medicare - base.withhold - base.paid)
+  const scheduled = base.scheduled
 
   const flow = [
     { label: 'Annual allowed amount', value: allowed, color: 'var(--neutral-2)', tip: <TipBody title="Annual allowed amount" rows={[{ label: 'Billable alignments', value: fmtInt(bill.length) }]} note="Medicare 80% plus beneficiary coinsurance 20%, with rural add-on and multi-track discount" /> },
@@ -36,6 +37,7 @@ export default function Reconciliation({ F, meta, snaps }) {
     { label: 'Received so far', value: base.paid, color: 'var(--cash-1)' },
     { label: 'Monthly still to come', value: scheduled, color: 'var(--cash-2)' },
     { label: 'Withheld (months 7–12)', value: base.withhold, color: 'var(--cash-3)' },
+    { label: 'Lost: billing paused', value: base.lostPaused, color: 'var(--neutral-2)', tip: <TipBody title="Billing paused" rows={[{ label: 'Alignments', value: fmtInt(base.paused) }]} note="RFA p.27: claims require active care. After a missed quarterly window or an opt-out, the remaining months are not billed." /> },
     { label: 'Cut in this scenario', value: sc.reduction, color: 'var(--cash-4)' },
     { label: 'Returned in this scenario', value: sc.release, color: 'var(--cash-2)' },
   ]
@@ -84,17 +86,27 @@ export default function Reconciliation({ F, meta, snaps }) {
           </div>
         </div>
         <div className="grid">
-          <div className="card">
-            <h3>Below 50%, every point of OAR costs {fmtMoney(0.01 / rules.oat * base.medicare)}</h3>
-            <div className="desc">Payment cut by OAR for this year's {fmtMoney(base.medicare)} Medicare payment. The cut is capped at the 50% withheld.</div>
+          <ChartFrame title={`Below 50%, every point of OAR costs ${fmtMoney(0.01 / rules.oat * base.medicare)}`}
+            filename="payment_cut_by_oar"
+            views={['line', 'table']}
+            rows={xs.filter((_, i) => i % 2 === 0).map((o) => ({ oar: o, cut: cut(o) }))}
+            columns={[{ key: 'oar', label: 'OAR', num: true, fmt: (v) => fmtPct(v) }, { key: 'cut', label: 'Payment cut', num: true, fmt: (v) => fmtMoney(v, false) }]}
+            desc={<>Payment cut by OAR for this year's {fmtMoney(base.medicare)} Medicare payment. The cut is capped at the 50% withheld.</>}
+            note="Synthetic ACCESS demo data"
+            render={{ line: () => (<>
             <LineChart x={xs} xStep={10} xFormat={(v) => fmtPct(v)} yFormat={(v) => fmtMoney(v)} height={220} endLabels={false} vmarks={marks}
               series={[{ name: 'Payment cut', color: 'var(--cash-4)', values: xs.map(cut) }]} />
-          </div>
-          <div className="card">
-            <h3>From allowed amount to what comes back</h3>
-            <div className="desc">Annual amounts for billable alignments under the current filters.</div>
+            </>) }} />
+          <ChartFrame title="From allowed amount to what comes back"
+            filename="payment_flow"
+            views={['bar', 'table']}
+            rows={flow}
+            columns={[{ key: 'label', label: 'Step' }, { key: 'value', label: 'Amount', num: true, fmt: (v) => fmtMoney(v, false) }]}
+            desc={<>Annual amounts for billable alignments under the current filters.</>}
+            note="Synthetic ACCESS demo data"
+            render={{ bar: () => (<>
             <HBars rows={flow} labelWidth={190} format={(v) => fmtMoney(v)} />
-          </div>
+            </>) }} />
         </div>
       </div>
 

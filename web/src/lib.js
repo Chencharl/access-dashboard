@@ -9,7 +9,7 @@ export const TRACK_NAME = {
 }
 
 export const CAT = {
-  ON: 'On track', OFF: 'Off track', GAP: 'Data gap', MISS: 'Missed window', LTFU: 'Lost to follow-up',
+  ON: 'On track', OFF: 'Off track', GAP: 'Data gap', MISS: 'Missed window', LTFU: 'Lost to follow-up or opted out',
   EARLY: 'Early (under 70 days)', PEND: 'Baseline pending', UNAL: 'Unaligned (baseline missed)', EXCL: 'Excluded (eligibility)',
 }
 export const CAT_ORDER = [CAT.ON, CAT.OFF, CAT.GAP, CAT.MISS, CAT.LTFU, CAT.EARLY, CAT.PEND, CAT.UNAL, CAT.EXCL]
@@ -19,7 +19,7 @@ export const CAT_STYLE = {
   [CAT.OFF]: { color: 'var(--serious)', icon: '!', dark: false, help: 'Data is current, but at least one measure is not at target yet' },
   [CAT.GAP]: { color: 'var(--warning)', icon: '?', dark: true, help: 'Missing, stale (>30 days) or invalid data on a required measure' },
   [CAT.MISS]: { color: 'var(--critical)', icon: '✕', dark: false, help: 'A quarterly window closed with no accepted submission: cannot count toward OAR this period' },
-  [CAT.LTFU]: { color: 'var(--neutral-1)', icon: '…', dark: false, help: 'No measurement for 45+ days' },
+  [CAT.LTFU]: { color: 'var(--neutral-1)', icon: '…', dark: false, help: 'No measurement for 45+ days, or the beneficiary opted out. Both stay in the OAR denominator' },
   [CAT.EARLY]: { color: 'var(--neutral-2)', icon: '·', dark: true, help: 'Fewer than 70 days in care, not yet assessable' },
   [CAT.PEND]: { color: 'var(--neutral-3)', icon: '○', dark: true, help: 'Inside the 60-day baseline window' },
   [CAT.UNAL]: { color: 'var(--critical-deep)', icon: '✕', dark: false, help: 'Baseline not accepted within 60 days: beneficiary unaligned, revenue lost' },
@@ -105,8 +105,9 @@ export function money(F, oar, rules) {
   const coa = oar == null ? 0 : Math.min(rules.coa_cap, Math.max(0, 1 - oar / rules.oat))
   const ssa = Math.min(rules.ssa_cap, Math.max(0, 1 - ssr / rules.sst))
   const adj = Math.max(coa, ssa)
-  const reduction = adj * medicare
-  return { nBill: bill.length, medicare, paid, withhold, lost, ssr, coa, ssa, adj, reduction, release: withhold - reduction,
+  const scheduled = sum(bill, 'scheduled'), lostPaused = sum(bill, 'lost_paused'), paused = bill.filter((a) => a.billing_paused).length
+  const reduction = Math.min(withhold, adj * (medicare - lostPaused))   // only billed months are adjusted
+  return { nBill: bill.length, medicare, paid, scheduled, withhold, lostPaused, paused, lost, ssr, coa, ssa, adj, reduction, release: withhold - reduction,
     binding: coa >= ssa ? 'Clinical Outcome Adjustment' : 'Substitute Spend Adjustment' }
 }
 
@@ -179,7 +180,8 @@ export function toCSV(rows, cols) {
   return [cols.map((c) => esc(c.label)).join(','), ...rows.map((r) => cols.map((c) => esc(c.get(r))).join(','))].join('\n')
 }
 export function download(name, text) {
-  const blob = new Blob([text], { type: 'text/csv;charset=utf-8' })
+  const type = name.endsWith('.md') ? 'text/markdown;charset=utf-8' : 'text/csv;charset=utf-8'
+  const blob = new Blob([text], { type })
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }

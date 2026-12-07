@@ -25,6 +25,13 @@ FHIR submission quality and withheld-payment reconciliation.
 | How much of the withheld 50% do we expect back, and what moves it? | **Reconciliation forecast** |
 | What did we fix between source systems and CMS? Why were submissions rejected? | **Data quality & submission** |
 
+## Using the dashboard
+
+- **Raw data**: the header button lists every file behind the numbers (raw extracts, clean tables, SQL outputs). Click a name to view and search it in the app, or download the CSV.
+- **Chart types**: most charts switch between bar, pie, scatter, line and table views.
+- **Export**: every chart downloads as PNG (with title and source) or CSV. The header Export menu prints the current tab (save as PDF), or downloads the summary as a Markdown report and the key numbers as CSV.
+- **ACCESS rule coverage**: the Data quality tab lists every CMS rule checked against this build (`docs/access_rule_checklist.csv`), with page references, plus compliance checks run on the data.
+
 ## Pipeline
 
 ```

@@ -16,12 +16,12 @@ SELECT
     coach,
     MIN(site_name)                                                        AS site,
     COUNT(*)                                                              AS aligned,
-    SUM(category IN ('On track','Off track','Data gap','Missed window','Lost to follow-up')) AS assessable,
+    SUM(category IN ('On track','Off track','Data gap','Missed window','Lost to follow-up or opted out')) AS assessable,
     SUM(category = 'On track')                                            AS on_track,
     ROUND(1.0 * SUM(category = 'On track')
-          / NULLIF(SUM(category IN ('On track','Off track','Data gap','Missed window','Lost to follow-up')), 0), 3)
+          / NULLIF(SUM(category IN ('On track','Off track','Data gap','Missed window','Lost to follow-up or opted out')), 0), 3)
                                                                           AS attainment_rate,
-    SUM(category IN ('Data gap','Missed window','Lost to follow-up'))     AS data_problems,
+    SUM(category IN ('Data gap','Missed window','Lost to follow-up or opted out'))     AS data_problems,
     ROUND(1.0 * SUM(baseline_status = 'Complete')
           / NULLIF(SUM(baseline_status <> 'Pending'), 0), 3)              AS baseline_on_time_rate,
     SUM(n_exceptions)                                                     AS open_exceptions

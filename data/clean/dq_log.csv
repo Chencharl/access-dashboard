@@ -1,21 +1,21 @@
 source,step,rule,n_in,n_affected,action
-EHR registry,Standardize,Patient ID normalized to P#####,1934,447,Fixed
-EHR registry,Standardize,"Dates parsed from 3 formats (ISO, US, dd-Mon-yyyy)",1934,561,Fixed
-EHR registry,Standardize,Site name mapped to site master,1934,252,Fixed
-EHR registry,Standardize,Track label mapped (eCKM / CKM / BH / MSK),1934,648,Fixed
+EHR registry,Standardize,Patient ID normalized to P#####,1934,469,Fixed
+EHR registry,Standardize,"Dates parsed from 3 formats (ISO, US, dd-Mon-yyyy)",1934,580,Fixed
+EHR registry,Standardize,Site name mapped to site master,1934,240,Fixed
+EHR registry,Standardize,Track label mapped (eCKM / CKM / BH / MSK),1934,599,Fixed
 EHR registry,De-duplicate,Duplicate alignment rows removed,1934,46,Removed
 EHR registry,De-duplicate,Same beneficiary registered at two centers (kept first center),1888,57,Merged
-Device BP,Plausibility,Systolic 70-250 and diastolic 40-150 mmHg,22587,196,Reading excluded
-Device BP,Plausibility,Diastolic must be lower than systolic,22587,76,Reading excluded
-Device BP,Aggregate,Readings averaged into same-day measurement occasions,22587,6820,Aggregated
-Device BP,CMS validity,Manual entry not permitted (device transmission required),6820,178,Flagged invalid
-Device BP,CMS validity,Occasion must average >= 3 readings,6820,328,Flagged invalid
-Weights,Standardize,kg converted to lb,6374,243,Fixed
-Weights,Standardize,Unit spelling harmonized (lb / lbs / LB),6374,2462,Fixed
-Weights,Plausibility,Weight 70-700 lb,6374,0,Excluded
-Labs / HIE,Standardize,Test names mapped by LOINC (e.g. 'HGBA1C' -> 4548-4),3600,2306,Fixed
-Labs / HIE,Standardize,LDL mmol/L converted to mg/dL (x 38.67),3600,114,Fixed
-Labs / HIE,CMS validity,Patient-reported lab values not permitted,3600,132,Flagged invalid
-Labs / HIE,CMS validity,uACR must be quantitative (no dipstick / uPCR),3600,35,Flagged invalid
-PROMs,Score,PHQ-9 / GAD-7 totals computed from item responses,7686,3096,Derived
-PROMs,CMS validity,Instrument incomplete (unanswered items) - not scorable,7686,84,Flagged invalid
+Device BP,Plausibility,Systolic 70-250 and diastolic 40-150 mmHg,22473,186,Reading excluded
+Device BP,Plausibility,Diastolic must be lower than systolic,22473,84,Reading excluded
+Device BP,Aggregate,Readings averaged into same-day measurement occasions,22473,6789,Aggregated
+Device BP,CMS validity,Manual entry not permitted (device transmission required),6789,198,Flagged invalid
+Device BP,CMS validity,Occasion must average >= 3 readings,6789,325,Flagged invalid
+Weights,Standardize,kg converted to lb,6338,265,Fixed
+Weights,Standardize,Unit spelling harmonized (lb / lbs / LB),6338,2415,Fixed
+Weights,Plausibility,Weight 70-700 lb,6338,0,Excluded
+Labs / HIE,Standardize,Test names mapped by LOINC (e.g. 'HGBA1C' -> 4548-4),3592,2346,Fixed
+Labs / HIE,Standardize,LDL mmol/L converted to mg/dL (x 38.67),3592,129,Fixed
+Labs / HIE,CMS validity,Patient-reported lab values not permitted,3592,68,Flagged invalid
+Labs / HIE,CMS validity,uACR must be quantitative (no dipstick / uPCR),3592,41,Flagged invalid
+PROMs,Score,PHQ-9 / GAD-7 totals computed from item responses,7884,3150,Derived
+PROMs,CMS validity,Instrument incomplete (unanswered items) - not scorable,7884,98,Flagged invalid

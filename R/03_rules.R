@@ -24,7 +24,7 @@ RULES <- list(
 )
 LABS <- c("A1C", "LDL", "EGFR", "UACR")
 MEASURE_LABEL <- c(BP = "Blood pressure", WT = "Weight / BMI", A1C = "HbA1c", LDL = "LDL-C", EGFR = "eGFR",
-                   UACR = "uACR", PHQ9 = "PHQ-9", GAD7 = "GAD-7", PI = "PROMIS Pain Interference",
+                   UACR = "uACR", PHQ9 = "PHQ-9", GAD7 = "GAD-7", PGIC = "PGIC (global impression of change)", PI = "PROMIS Pain Interference",
                    PF = "PROMIS Physical Function", NRS = "Pain intensity (NRS)")
 
 # ---- load clean data -----------------------------------------------------------
@@ -51,18 +51,20 @@ required_measures <- function(al) {
   al %>% select(aid, track, diab, ckd, prediab, dyslip, ascvd) %>%
     mutate(m = pmap(list(track, diab, ckd, prediab, dyslip, ascvd), function(track, diab, ckd, prediab, dyslip, ascvd) {
       kidney <- diab | !is.na(ckd)
+      # base = required at baseline; q = quarterly; eop = target evaluated at end of period
+      # (CMS Payment Amounts and Performance Targets v10, Tables 3-6)
       switch(track,
-        eCKM = tibble(measure = c("BP", "WT", "A1C", "LDL"), q = c(T, T, F, F), eop = c(T, T, prediab, dyslip)),
-        CKM  = tibble(measure = c("BP", "WT", "A1C", "LDL", if (kidney) c("EGFR", "UACR")),
+        eCKM = tibble(measure = c("BP", "WT", "A1C", "LDL"), base = T, q = c(T, T, F, F), eop = c(T, T, prediab, dyslip)),
+        CKM  = tibble(measure = c("BP", "WT", "A1C", "LDL", if (kidney) c("EGFR", "UACR")), base = T,
                       q = c(T, T, F, F, if (kidney) c(F, F)), eop = c(T, T, diab, dyslip | ascvd, if (kidney) c(F, F))),
-        BH   = tibble(measure = c("PHQ9", "GAD7"), q = T, eop = T),
-        MSK  = tibble(measure = c("PI", "PF", "NRS"), q = T, eop = T))
+        BH   = tibble(measure = c("PHQ9", "GAD7", "PGIC"), base = c(T, T, F), q = c(T, T, F), eop = T),
+        MSK  = tibble(measure = c("PI", "PF", "NRS", "PGIC"), base = c(T, T, T, F), q = c(T, T, T, F), eop = T))
     })) %>% select(aid, m) %>% unnest(m)
 }
 
 lab_validity <- function(measure, prediab, diab, dyslip, ascvd) {
   case_when(measure == "A1C" & (prediab | diab) ~ 365, measure == "A1C" ~ 730,
-            measure == "LDL" & (dyslip | ascvd) ~ 365, measure == "LDL" ~ 730,
+            measure == "LDL" & dyslip ~ 365, measure == "LDL" ~ 730,          # 1 year for dyslipidemia only
             measure %in% c("EGFR", "UACR") ~ 365, TRUE ~ 15)
 }
 
@@ -97,10 +99,11 @@ target_text <- function(measure, track, b, ascvd) {
     measure == "PF"   ~ paste0("T-score >= ", f(b + 2, 1), " (+2)"),
     measure == "NRS"  ~ paste0("NRS <= ", f(b + 2), " (no more than +2)"),
     measure %in% c("EGFR", "UACR") ~ "Baseline submitted = success",
+    measure == "PGIC" ~ "Submit at end of period = success",
     TRUE ~ "Baseline submitted = success")
 }
 
-CATS <- c("On track", "Off track", "Data gap", "Missed window", "Lost to follow-up",
+CATS <- c("On track", "Off track", "Data gap", "Missed window", "Lost to follow-up or opted out",
           "Early (under 70 days)", "Baseline pending", "Unaligned (baseline missed)", "Excluded (eligibility)")
 EXC <- c(BASE_PENDING = "Baseline due", BASE_OVERDUE = "Baseline overdue", Q_OPEN = "Quarterly window open",
          Q_MISSED = "Quarterly window missed", STALE = "Needs fresh reading", INVALID = "Invalid measurement",
@@ -115,7 +118,11 @@ run_engine <- function(D, asof, detail = TRUE) {
   req <- required_measures(al) %>% left_join(select(al, aid, pid, track, align_date, day, prediab, diab, dyslip, ascvd), by = "aid")
 
   # ---- eligibility ----
-  el <- D$elig %>% filter(check_date <= asof) %>% group_by(pid) %>% slice_max(check_date, n = 1, with_ties = FALSE) %>% ungroup()
+  # Excluded from OAR numerator and denominator: became ineligible or moved. Opt-outs stay in the denominator.
+  EXCLUDE <- c("MEDICARE_ADVANTAGE_ENROLLED", "HOSPICE_ELECTION", "PACE_ENROLLED", "ESRD_DIALYSIS", "MOVED_OUT_OF_SERVICE_AREA")
+  el_all <- D$elig %>% filter(check_date <= asof)
+  el <- el_all %>% filter(result %in% EXCLUDE) %>% group_by(pid) %>% slice_max(check_date, n = 1, with_ties = FALSE) %>% ungroup()
+  oo <- el_all %>% filter(result == "BENEFICIARY_UNALIGNED") %>% group_by(pid) %>% summarise(optout_date = min(check_date), .groups = "drop")
 
   # ---- baseline ----
   acc <- subs %>% filter(status == "ACCEPTED")
@@ -123,7 +130,7 @@ run_engine <- function(D, asof, detail = TRUE) {
     slice_min(submitted_on, n = 1, with_ties = FALSE) %>% ungroup() %>%
     select(aid, measure, base_sub = submitted_on, base_coll = collected_on)
   req <- req %>% left_join(base_acc, by = c("aid", "measure"))
-  base <- req %>% group_by(aid) %>%
+  base <- req %>% filter(base) %>% group_by(aid) %>%
     summarise(n_base_req = n(), n_base_ok = sum(!is.na(base_sub)),
               base_done = if (all(!is.na(base_sub))) max(base_sub) else as.Date(NA),
               base_missing = paste(measure[is.na(base_sub)], collapse = ", "), .groups = "drop")
@@ -158,6 +165,7 @@ run_engine <- function(D, asof, detail = TRUE) {
     mutate(is_lab = measure %in% LABS,
            met = target_met(measure, track, b, v, v2, prediab, diab, dyslip, ascvd),
            m_status = case_when(
+             measure == "PGIC" ~ "Due at end of period",
              is.na(base_sub) ~ "No baseline",
              !eop ~ "Baseline only (success)",
              is.na(v) ~ "Awaiting follow-up",
@@ -184,6 +192,7 @@ run_engine <- function(D, asof, detail = TRUE) {
   st <- al %>% select(aid, pid, track, period, align_date, day, rural) %>%
     left_join(base, by = "aid") %>% left_join(agg, by = "aid") %>%
     left_join(el %>% select(pid, elig_result = result, elig_date = check_date), by = "pid") %>%
+    left_join(oo, by = "pid") %>%
     mutate(
       base_due = align_date + RULES$baseline_days,
       eop_due = align_date + RULES$eop_days,
@@ -197,6 +206,7 @@ run_engine <- function(D, asof, detail = TRUE) {
         baseline_status == "Pending" ~ CATS[7],
         day < 70 ~ CATS[6],                                   # not yet assessable
         any_missed ~ CATS[4],
+        !is.na(optout_date) ~ CATS[5],                        # opted out: counts as not met
         is.na(days_since_contact) | days_since_contact > 45 ~ CATS[5],
         any_gap ~ CATS[3],
         any_notmet ~ CATS[2],
@@ -240,8 +250,10 @@ run_engine <- function(D, asof, detail = TRUE) {
   x <- req %>% filter(m_status == "Not met", day >= 70) %>% semi_join(filter(st, category == "Off track"), by = "aid") %>%
     group_by(aid) %>% summarise(measure = paste(measure, collapse = ", "), .groups = "drop")
   add(x, "DRIFT", "Medium", x$measure, paste0("Not on pace for target: ", x$measure, " - clinical review"), as.Date(NA))
-  x <- filter(st, category == "Lost to follow-up")
-  add(x, "LTFU", "High", NA_character_, paste0("No measurement for ", x$days_since_contact, " days - outreach"), as.Date(NA))
+  x <- filter(st, category == CATS[5])
+  add(x, "LTFU", "High", NA_character_,
+      ifelse(is.na(x$optout_date), paste0("No measurement for ", x$days_since_contact, " days - outreach"),
+             paste0("Beneficiary opted out on ", x$optout_date, " - stays in OAR denominator as not met")), as.Date(NA))
   x <- filter(st, !is.na(elig_result))
   add(x, "ELIG", "High", NA_character_, paste0(x$elig_result, " on ", x$elig_date, " - exclude / disenroll"), x$elig_date)
   exc <- bind_rows(ex) %>% mutate(days_left = as.integer(due_date - asof))

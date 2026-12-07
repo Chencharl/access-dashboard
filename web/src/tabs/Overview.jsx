@@ -1,80 +1,19 @@
 import React, { useMemo } from 'react'
-import { LineChart, Legend } from '../charts.jsx'
-import { OPS_LAUNCH, fmtCI, fmtDate, fmtInt, fmtMoney, fmtNN, fmtPct, history, money, summarize, wilson } from '../lib.js'
-
-export function groupSummaries(F, key, prior = null) {
-  const g = {}
-  F.forEach((a) => { (g[a[key]] ||= []).push(a) })
-  return Object.entries(g).map(([k, rows]) => ({ key: k, rows, s: summarize(rows, prior) }))
-}
+import { HBars, LineChart, Legend } from '../charts.jsx'
+import { ChartFrame, ScatterChart } from '../tools.jsx'
+import { fmtCI, fmtDate, fmtInt, fmtMoney, fmtNN, fmtPct } from '../lib.js'
+import { computeSummary, SMALL_N } from '../summary.js'
+export { groupSummaries } from '../summary.js'
 
 const pct = (x) => `${Math.max(0, Math.min(100, (x || 0) * 100))}%`
 const ptsTxt = (d) => `${d >= 0 ? '+' : '−'}${Math.abs(Math.round(d * 100))} pts`
-const SMALL_N = 30
 
 export default function Overview({ F, exc, snaps, subs, meta, setTab }) {
   const rules = meta.rules
   const go = (t) => (e) => { e.preventDefault(); setTab(t) }
-  const s = useMemo(() => summarize(F), [F])
-  const hist = useMemo(() => history(F, snaps, Object.keys(meta.exc_types)), [F, snaps, meta])
-  const mo = useMemo(() => money(F, s.cur, rules), [F, s, rules])
-
-  // ---- the headline number, measured ----
-  const oar = s.cur
-  const oarCI = wilson(s.on, s.assess)
-  const above = oar != null && oar >= rules.oat
-  const cushion = Math.round(s.on - rules.oat * s.assess)            // beneficiaries above the line
-  const perPoint = 0.01 / rules.oat * mo.medicare                      // payment cut per OAR point below 50%
-
-  // ---- before the Oct 1 launch (last weekly snapshot before it) ----
-  const iPre = hist.reduce((k, h, i) => (h.date < OPS_LAUNCH ? i : k), -1)
-  const pre = iPre >= 0 ? hist[iPre] : null
-  const preOk = pre && pre.assess >= 50
-  const preCut = preOk ? money(F, pre.cur, rules).reduction : null
-  const ltfuShare = (h) => (h.assess ? h.n[4] / h.assess : null)
-
-  // ---- money ----
-  const expectedBack = Math.max(0, mo.withhold - mo.reduction)
-  const scheduled = Math.max(0, mo.medicare - mo.withhold - mo.paid)
-  const expected = mo.paid + scheduled + expectedBack
-
-  // ---- operations: before vs since launch, measured ----
-  const ids = useMemo(() => new Set(F.map((a) => a.aid)), [F])
-  const S = useMemo(() => subs.filter((x) => ids.has(x.aid)), [subs, ids])
-  const rejBefore = S.filter((x) => x.s < OPS_LAUNCH), rejAfter = S.filter((x) => x.s >= OPS_LAUNCH)
-  const rate = (arr) => (arr.length ? arr.filter((x) => !x.ok).length / arr.length : null)
-  const due = F.filter((a) => a.baseline_status !== 'Pending' && !a.elig_result)
-  const bBefore = due.filter((a) => a.base_due < OPS_LAUNCH), bAfter = due.filter((a) => a.base_due >= OPS_LAUNCH)
-  const onTime = (arr) => (arr.length ? arr.filter((a) => a.baseline_status === 'Complete').length / arr.length : null)
-  const ops = [
-    { what: 'Weekly exception worklist', how: 'Each coach gets the patients CMS cannot score yet, nearest deadline first.',
-      metric: 'Assessable cohort CMS can score', before: preOk ? 1 - pre.loss : null, after: 1 - s.g, good: 'up' },
-    { what: 'Day-60 baseline list', how: 'Every Monday: baselines due before day 60. A miss unaligns the beneficiary for the year.',
-      metric: 'Baselines filed by day 60', before: onTime(bBefore), after: onTime(bAfter), good: 'up' },
-    { what: 'Check before sending', how: 'CMS validity rules run on each weekly batch. Stale, manual or incomplete readings are held back.',
-      metric: 'Submissions rejected by CMS', before: rate(rejBefore), after: rate(rejAfter), good: 'down' },
-    { what: 'Outreach after 45 days', how: 'Coach calls anyone with no reading for 45 days and books a device check.',
-      metric: 'Assessable cohort lost to follow-up', before: preOk ? ltfuShare(pre) : null, after: s.assess ? s.ltfu / s.assess : null, good: 'down' },
-  ]
-
-  // ---- remaining risk ----
-  const sites = groupSummaries(F, 'site_name').filter((x) => x.s.assess >= SMALL_N).map((x) => {
-    const h = history(x.rows, snaps, Object.keys(meta.exc_types))
-    return { ...x, was: iPre >= 0 && h[iPre].assess >= 20 ? h[iPre].cur : null }
-  }).sort((a, b) => a.s.cur - b.s.cur)
-  const below = sites.filter((x) => x.s.cur < rules.oat)
-  const smallList = groupSummaries(F, 'site_name').filter((x) => x.s.assess < SMALL_N)
-  const windows30 = exc.filter((e) => e.type === 'Q_OPEN' && e.days_left != null && e.days_left <= 30).length
-
-  const nCenters = new Set(F.map((a) => a.site_id)).size
-  const states = [...new Set(F.map((a) => a.state))].sort().join(', ').replace(/, ([^,]*)$/, ' and $1')
-  const headline = above
-    ? `On track to collect the full ${fmtMoney(mo.medicare)} ACCESS payment this year`
-    : `${fmtMoney(mo.reduction)} of this year's ACCESS payment is at risk`
-  const series = hist.map((h) => (h.assess >= 50 ? h.cur : null))
-  const lossSeries = hist.map((h) => (h.assess >= 50 ? h.loss : null))
-  const iLaunch = hist.findIndex((h) => h.date >= OPS_LAUNCH)
-
+  const X = useMemo(() => computeSummary({ F, exc, snaps, subs, meta }), [F, exc, snaps, subs, meta])
+  const { s, hist, mo, oar, oarCI, above, cushion, perPoint, iPre, pre, preOk, preCut, expectedBack, scheduled, expected,
+    rejAfter, rate, bAfter, onTime, ops, sites, below, smallList, windows30, nCenters, states, headline, series, lossSeries, iLaunch } = X
   return (
     <div className="ov">
       <section className="hero2">
@@ -108,12 +47,14 @@ export default function Overview({ F, exc, snaps, subs, meta, setTab }) {
           <div className="c2" style={{ flexGrow: scheduled }} />
           <div className="c3" style={{ flexGrow: expectedBack }} />
           {mo.reduction > 0 && <div className="c4" style={{ flexGrow: mo.reduction }} />}
+          {mo.lostPaused > 0 && <div className="c5" style={{ flexGrow: mo.lostPaused }} />}
         </div>
         <div className="cash-key">
           <div style={{ flexGrow: mo.paid }}><i className="c1" /><b>{fmtMoney(mo.paid)}</b><span>received so far</span></div>
           <div style={{ flexGrow: scheduled }}><i className="c2" /><b>{fmtMoney(scheduled)}</b><span>monthly payments still to come</span></div>
           <div style={{ flexGrow: expectedBack }}><i className="c3" /><b>{fmtMoney(expectedBack)}</b><span>withheld, comes back at reconciliation{above ? ' in full' : ''}</span></div>
           {mo.reduction > 0 && <div style={{ flexGrow: mo.reduction }}><i className="c4" /><b>{fmtMoney(mo.reduction)}</b><span>cut at today's rate</span></div>}
+          {mo.lostPaused > 0 && <div style={{ flexGrow: Math.max(mo.lostPaused, mo.medicare * 0.12) }}><i className="c5" /><b>{fmtMoney(mo.lostPaused)}</b><span>lost: billing paused for {fmtInt(mo.paused)} alignments after a missed window or opt-out</span></div>}
         </div>
         <p className="cash-note">CMS pays months 1–6 monthly and holds back the other 50% until a twice-yearly reconciliation. The amount returned depends on the OAR.{above ? ` Each point below 50% would cost ${fmtMoney(perPoint)}.` : ''}</p>
       </section>
@@ -127,14 +68,19 @@ export default function Overview({ F, exc, snaps, subs, meta, setTab }) {
       <p className="identity">OAR {fmtPct(oar)} = care quality {fmtPct(s.cAll)} × data CMS can score {fmtPct(1 - s.g)}. Both parts are measured counts, not a model.</p>
 
       <section className="block grid g-3-2">
-        <div className="panel">
-          <h3>{preOk ? `OAR rose from ${fmtPct(pre.cur)} to ${fmtPct(oar)} after data operations started` : 'Interim OAR, week by week'}</h3>
-          <Legend items={[{ label: 'Interim OAR', color: 'var(--cash-1)', line: true }, { label: 'Assessable cohort CMS cannot score', color: 'var(--risk)', line: true }]} />
-          <LineChart x={hist.map((h) => h.date)} xFormat={fmtDate} yFormat={(v) => fmtPct(v)} yMax={1} height={260} endLabels={false}
-            refLine={{ value: rules.oat, label: 'CMS target 50%' }} vmarks={iLaunch > 0 ? [{ i: iLaunch, label: 'Data operations start' }] : []}
-            series={[{ name: 'Interim OAR', color: 'var(--cash-1)', values: series }, { name: 'Cannot be scored', color: 'var(--risk)', values: lossSeries }]} />
+        <ChartFrame className="panel" title={preOk ? `OAR rose from ${fmtPct(pre.cur)} to ${fmtPct(oar)} after data operations started` : 'Interim OAR, week by week'}
+          filename="interim_oar_weekly" views={['line', 'table']} note="Synthetic ACCESS demo data. Interim OAR = meets every target / assessable."
+          rows={hist.filter((h) => h.assess >= 50).map((h) => ({ date: h.date, oar: h.cur, loss: h.loss, assess: h.assess }))}
+          columns={[{ key: 'date', label: 'Week' }, { key: 'oar', label: 'Interim OAR', num: true, fmt: (v) => fmtPct(v, 1) },
+            { key: 'loss', label: 'Cannot be scored', num: true, fmt: (v) => fmtPct(v, 1) }, { key: 'assess', label: 'Assessable', num: true }]}
+          render={{ line: () => (<>
+            <Legend items={[{ label: 'Interim OAR', color: 'var(--cash-1)', line: true }, { label: 'Assessable cohort CMS cannot score', color: 'var(--risk)', line: true }]} />
+            <LineChart x={hist.map((h) => h.date)} xFormat={fmtDate} yFormat={(v) => fmtPct(v)} yMax={1} height={260} endLabels={false}
+              refLine={{ value: rules.oat, label: 'CMS target 50%' }} vmarks={iLaunch > 0 ? [{ i: iLaunch, label: 'Data operations start' }] : []}
+              series={[{ name: 'Interim OAR', color: 'var(--cash-1)', values: series }, { name: 'Cannot be scored', color: 'var(--risk)', values: lossSeries }]} />
+          </>) }}>
           <p className="note">Rules engine re-run on the data available each week. Weeks with fewer than 50 assessable beneficiaries are left out.</p>
-        </div>
+        </ChartFrame>
         <div className="panel">
           <h3>What we changed on Oct 1, and what moved</h3>
           <div className="ops">
@@ -180,27 +126,41 @@ export default function Overview({ F, exc, snaps, subs, meta, setTab }) {
       </section>
 
       <section className="block">
-        <div className="panel">
-          <h3>By center{preOk ? `, and the change since ${fmtDate(pre.date)}` : ''}</h3>
-          <p className="note" style={{ marginTop: -6, marginBottom: 10 }}>Centers with {SMALL_N}+ assessable beneficiaries. {smallList.length ? `${smallList.length} smaller centers are left out because one patient moves their rate by more than 3 points.` : ''}</p>
-          <div className="table-wrap">
-            <table className="t sites">
-              <thead><tr><th>Center</th><th>State</th><th className="num">Assessable</th><th>Interim OAR</th><th className="num">Care quality</th><th className="num">CMS can score</th><th className="num">Change</th></tr></thead>
-              <tbody>
-                {sites.map((x) => (
-                  <tr key={x.key}>
-                    <td><b>{x.key}</b></td><td>{x.rows[0].state}</td>
-                    <td className="num">{fmtInt(x.s.assess)}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}><div className="minibar"><div className="p" style={{ width: pct(x.s.cur), background: x.s.cur >= rules.oat ? 'var(--cash-1)' : 'var(--risk)' }} /><i style={{ left: '50%' }} /></div><b className="tnum">{fmtPct(x.s.cur)}</b> <span className="muted small">{fmtNN(x.s.on, x.s.assess)}</span></td>
-                    <td className="num">{fmtPct(x.s.cAll)}</td>
-                    <td className="num">{fmtPct(1 - x.s.g)}</td>
-                    <td className="num">{x.was != null ? <span className={x.s.cur >= x.was ? 'pos-t' : 'neg-t'}>{ptsTxt(x.s.cur - x.was)}</span> : '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <ChartFrame className="panel" title={`By center${preOk ? `, and the change since ${fmtDate(pre.date)}` : ''}`} filename="interim_oar_by_center"
+          views={['table', 'bar', 'scatter']} note={`Centers with ${SMALL_N}+ assessable beneficiaries. Synthetic ACCESS demo data.`}
+          rows={sites.map((x) => ({ center: x.key, state: x.rows[0].state, assess: x.s.assess, on: x.s.on, oar: x.s.cur, care: x.s.cAll, score: 1 - x.s.g, change: x.was != null ? x.s.cur - x.was : null }))}
+          columns={[{ key: 'center', label: 'Center' }, { key: 'state', label: 'State' }, { key: 'assess', label: 'Assessable', num: true },
+            { key: 'oar', label: 'Interim OAR', num: true, fmt: (v) => fmtPct(v) }, { key: 'care', label: 'Care quality', num: true, fmt: (v) => fmtPct(v) },
+            { key: 'score', label: 'CMS can score', num: true, fmt: (v) => fmtPct(v) }, { key: 'change', label: 'Change (pts)', num: true, fmt: (v) => (v == null ? '—' : ptsTxt(v)) }]}
+          render={{
+            table: () => (
+              <div className="table-wrap">
+              <table className="t sites">
+                <thead><tr><th>Center</th><th>State</th><th className="num">Assessable</th><th>Interim OAR</th><th className="num">Care quality</th><th className="num">CMS can score</th><th className="num">Change</th></tr></thead>
+                <tbody>
+                  {sites.map((x) => (
+                    <tr key={x.key}>
+                      <td><b>{x.key}</b></td><td>{x.rows[0].state}</td>
+                      <td className="num">{fmtInt(x.s.assess)}</td>
+                      <td style={{ whiteSpace: 'nowrap' }}><div className="minibar"><div className="p" style={{ width: pct(x.s.cur), background: x.s.cur >= rules.oat ? 'var(--cash-1)' : 'var(--risk)' }} /><i style={{ left: '50%' }} /></div><b className="tnum">{fmtPct(x.s.cur)}</b> <span className="muted small">{fmtNN(x.s.on, x.s.assess)}</span></td>
+                      <td className="num">{fmtPct(x.s.cAll)}</td>
+                      <td className="num">{fmtPct(1 - x.s.g)}</td>
+                      <td className="num">{x.was != null ? <span className={x.s.cur >= x.was ? 'pos-t' : 'neg-t'}>{ptsTxt(x.s.cur - x.was)}</span> : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            ),
+            bar: () => <HBars rows={sites.map((x) => ({ label: x.key, value: x.s.cur, color: x.s.cur >= rules.oat ? 'var(--cash-1)' : 'var(--risk)', display: `${fmtPct(x.s.cur)}  (${x.s.on}/${x.s.assess})` }))}
+              max={1} labelWidth={150} barH={14} gap={9} format={fmtPct} valueW={110} refLine={{ value: rules.oat, label: 'CMS target 50%' }} />,
+            scatter: () => <ScatterChart xLabel="Care quality (meets every target / scoreable)" yLabel="Data CMS can score" xFormat={(v) => fmtPct(v)} yFormat={(v) => fmtPct(v)}
+              xDomain={[0.4, 0.9]} yDomain={[0.6, 1]} curve={(x) => rules.oat / x} curveLabel="Dashed: OAR = 50%. Above the line clears the bar."
+              rows={sites.map((x) => ({ label: x.key, x: x.s.cAll, y: 1 - x.s.g, size: x.s.assess, rank: x.s.cur, color: x.s.cur >= rules.oat ? 'var(--cash-1)' : 'var(--risk)',
+                tipRows: [{ label: 'Interim OAR', value: `${fmtPct(x.s.cur)} (${x.s.on}/${x.s.assess})` }, { label: 'Care quality', value: fmtPct(x.s.cAll) }, { label: 'CMS can score', value: fmtPct(1 - x.s.g) }] }))} />,
+          }}>
+          <p className="note">Centers with {SMALL_N}+ assessable beneficiaries. {smallList.length ? `${smallList.length} smaller centers are left out because one patient moves their rate by more than 3 points.` : ''} In the scatter, dot size is the assessable cohort; every point above the dashed curve clears 50%.</p>
+        </ChartFrame>
       </section>
 
       <details className="block defs-box">

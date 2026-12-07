@@ -39,7 +39,9 @@ exc <- R$exc %>% left_join(opened, by = c("aid", "type")) %>%
 
 # ---- 3. money -----------------------------------------------------------------------
 allowed_of <- function(track, period) map2_dbl(track, period, ~ RULES$allowed[[.x]][[.y]])
-fin <- st %>% left_join(select(D$al, aid, pid), by = c("aid", "pid")) %>%
+# Billing needs active care (RFA p.27): after a missed quarterly window or an opt-out, monthly claims stop.
+first_miss <- req %>% filter(q_status == "Missed") %>% group_by(aid) %>% summarise(miss_close = min(q_close), .groups = "drop")
+fin <- st %>% left_join(select(D$al, aid, pid), by = c("aid", "pid")) %>% left_join(first_miss, by = "aid") %>%
   mutate(allowed = allowed_of(track, period) + ifelse(rural & track %in% c("eCKM", "CKM") & period == "Initial", RULES$rural_addon, 0),
          eligible = is.na(elig_result),
          billable = eligible & baseline_status %in% c("Complete", "Pending")) %>%
@@ -48,11 +50,45 @@ fin <- st %>% left_join(select(D$al, aid, pid), by = c("aid", "pid")) %>%
   mutate(allowed = ifelse(multi_disc, allowed * (1 - RULES$multitrack_discount), allowed),
          medicare = round(allowed * RULES$medicare_share, 2),
          months = pmin(12, floor(day / 30.4375) + 1),
-         paid_to_date = ifelse(billable, round(pmin(months, 6) / 12 * medicare, 2), 0),
-         withhold = ifelse(billable, round(0.5 * medicare, 2), 0),
+         pause_date = pmin(miss_close, optout_date, na.rm = TRUE),
+         cap = ifelse(is.na(pause_date), 12, pmax(0, floor(as.numeric(pause_date - align_date) / 30.4375))),
+         paid_m = pmin(months, 6, cap), sched_m = pmax(0, pmin(6, cap) - paid_m),
+         wh_m = pmax(0, pmin(12, cap) - 6), lost_m = 12 - pmin(12, cap),
+         paid_to_date = ifelse(billable, round(paid_m / 12 * medicare, 2), 0),
+         scheduled    = ifelse(billable, round(sched_m / 12 * medicare, 2), 0),
+         withhold     = ifelse(billable, round(wh_m / 12 * medicare, 2), 0),
+         lost_paused  = ifelse(billable, round(lost_m / 12 * medicare, 2), 0),
+         billing_paused = billable & !is.na(pause_date),
          lost_unaligned = ifelse(eligible & !billable, medicare, 0)) %>%
-  select(aid, allowed, medicare, billable, paid_to_date, withhold, lost_unaligned, multi_disc)
+  select(aid, allowed, medicare, billable, paid_to_date, scheduled, withhold, lost_paused, billing_paused, lost_unaligned, multi_disc)
 subst_flag <- D$subst %>% filter(claim_date <= ASOF) %>% distinct(aid) %>% mutate(subst = TRUE)
+
+# ---- 3b. ACCESS compliance checks (each should be 0 or is informational) ----------------
+alc <- D$al %>% select(aid, pid, track, period)
+bvals <- req %>% filter(!is.na(b)) %>% select(aid, measure, b, b2, track, prediab, diab, dyslip, ascvd)
+controlled <- bvals %>% mutate(ctrl = case_when(
+    measure == "BP" ~ b < 130, measure == "WT" ~ b2 < 30,
+    measure == "A1C" & track == "eCKM" ~ !prediab | b < 6.5, measure == "A1C" ~ !diab | b < 7.5,
+    measure == "LDL" & ascvd ~ b < 70, measure == "LDL" ~ !dyslip | b < 100,
+    measure %in% c("PHQ9", "GAD7") ~ b < 10, TRUE ~ TRUE)) %>%
+  group_by(aid) %>% summarise(all_ctrl = all(ctrl), n = n(), .groups = "drop")
+init_ctrl <- alc %>% filter(period == "Initial", track %in% c("eCKM", "CKM", "BH")) %>% inner_join(controlled, by = "aid") %>%
+  filter(all_ctrl, n >= 2) %>% semi_join(filter(fin, billable), by = "aid")
+# Medicare dollars at stake if CMS re-classifies them to the Follow-On rate
+init_ctrl_usd <- sum(map_dbl(init_ctrl$track, ~ (RULES$allowed[[.x]][["Initial"]] - RULES$allowed[[.x]][["Follow-On"]]) * RULES$medicare_share))
+both_ckm <- alc %>% group_by(pid) %>% summarise(k = all(c("eCKM", "CKM") %in% track), .groups = "drop") %>% filter(k)
+stale_rej <- D$subs %>% filter(submitted_on <= ASOF, reject_code %in% c("R03", "R05"))
+compliance <- tibble::tribble(
+  ~check, ~source, ~count, ~expect,
+  sprintf("Initial Period alignment already at every control target at baseline: CMS defines these as Follow-On ($%s a year at risk)", format(round(init_ctrl_usd), big.mark = ",")), "Targets v10, p.3", nrow(init_ctrl), "Review",
+  "Beneficiary in eCKM and CKM at the same time", "RFA p.16", nrow(both_ckm), "0",
+  "Baseline not accepted within 60 days (unaligned; re-align via Alignment API)", "Targets v10, p.7", sum(st$baseline_status %in% c("Late (unaligned)", "Overdue (unaligned)") & is.na(st$elig_result)), "Report",
+  "Quarterly window missed: billing paused, cannot count toward OAR", "Targets v10, p.7; RFA p.27", sum(st$any_missed %in% TRUE & is.na(st$elig_result)), "Report",
+  "Beneficiary opted out: kept in OAR denominator", "Targets v10, p.6", sum(!is.na(st$optout_date)), "Report",
+  "Excluded: MA, hospice, PACE, ESRD dialysis or moved", "RFA p.15-16; Targets v10, p.6", sum(!is.na(st$elig_result)), "Report",
+  "Submissions rejected for collection date outside the validity window", "Targets v10, p.6", nrow(stale_rej), "Report"
+)
+print(compliance)
 
 # ---- 4. SQL worklists (SQLite) -> outputs/*.csv -------------------------------------
 al_tbl <- st %>% left_join(select(D$al, aid, site_name, coach, panel), by = "aid") %>%
@@ -79,10 +115,10 @@ meas_list <- split(select(meas, -aid), meas$aid)
 
 alj <- D$al %>% select(aid, pid, site_id, site_name, state, coach, panel, age, age_group, sex, race_eth, dual, dx_codes, pain_site) %>%
   inner_join(st %>% select(aid, track, period, align_date, day, rural, category, baseline_status, base_due, base_done,
-                           base_missing, next_due, days_since_contact, elig_result, elig_date, eop_due), by = "aid") %>%
+                           base_missing, next_due, days_since_contact, elig_result, elig_date, optout_date, eop_due), by = "aid") %>%
   left_join(fin, by = "aid") %>% left_join(subst_flag, by = "aid") %>%
   mutate(subst = coalesce(subst, FALSE),
-         across(c(align_date, base_due, base_done, next_due, elig_date, eop_due), dstr),
+         across(c(align_date, base_due, base_done, next_due, elig_date, optout_date, eop_due), dstr),
          age_group = as.character(age_group))
 alj$measures <- unname(meas_list[alj$aid])
 
@@ -112,10 +148,46 @@ meta <- list(
   raw_files = raw_counts,
   sql = list(worklist = sql_worklist, coach = sql_coach),
   coach_scoreboard_sql_result = coach_sb,
+  compliance = compliance,
+  rule_checklist = read_csv("docs/access_rule_checklist.csv", show_col_types = FALSE),
   sites = read_csv("data-raw/site_master.csv", show_col_types = FALSE) %>%
     left_join(read_csv("data-raw/site_enrollment_funnel.csv", show_col_types = FALSE), by = "site_id"),
   assumptions = read_csv("data-raw/simulation_assumptions.csv", show_col_types = FALSE)
 )
+
+# ---- data files offered for download / viewing in the app (copied to web/public/files) ----
+FILE_DESC <- c(
+  ehr_registry_export.csv = "EHR registry export: one row per alignment, messy IDs, dates, site and track labels",
+  device_bp_readings.csv = "Cellular BP cuff feed: one row per reading, including manual entries and typos",
+  weights.csv = "Scale and self-reported weights in mixed units",
+  labs_hie_results.csv = "Lab results from reference labs, HIE and point of care",
+  prom_responses.csv = "Questionnaires at item level: PHQ-9, GAD-7, PROMIS, NRS",
+  cms_submission_log.csv = "CMS Data Reporting API log: every measure submission, accepted or rejected",
+  cms_eligibility_checks.csv = "CMS Eligibility API events: MA, hospice, PACE, ESRD, moved, opt-out",
+  bcda_substitute_claims.csv = "BCDA claims for substitute services billed by other providers",
+  site_master.csv = "Center master: state, county, MAC, HIE",
+  site_enrollment_funnel.csv = "Enrollment funnel per center",
+  simulation_assumptions.csv = "Every simulation input and its basis",
+  alignments.csv = "Clean alignments with condition flags from ICD-10",
+  bp_occasions.csv = "BP readings averaged into occasions, with CMS validity",
+  labs.csv = "Clean labs in standard units, with CMS validity",
+  proms.csv = "Scored questionnaires, with completeness",
+  submissions.csv = "Typed CMS submission log",
+  eligibility.csv = "Typed eligibility events",
+  substitute_claims.csv = "Typed substitute claims",
+  dq_log.csv = "Every cleaning rule and how many rows it touched",
+  scoreboard_by_coach.csv = "SQL output: scoreboard by coach")
+FDIR <- "web/public/files"
+unlink(FDIR, recursive = TRUE); dir.create(FDIR, recursive = TRUE)
+file.copy(c("data-raw", "data/clean", "outputs"), FDIR, recursive = TRUE)
+files_meta <- bind_rows(
+  tibble(layer = "Raw extract", path = file.path("data-raw", list.files("data-raw", pattern = "csv$"))),
+  tibble(layer = "Clean table", path = file.path("clean", list.files("data/clean", pattern = "csv$"))),
+  tibble(layer = "Output", path = file.path("outputs", list.files("outputs", pattern = "csv$")))) %>%
+  mutate(file = basename(path), size_kb = round(file.size(file.path(FDIR, path)) / 1024),
+         rows = map_int(file.path(FDIR, path), ~ length(readLines(.x, warn = FALSE)) - 1L),
+         desc = coalesce(unname(FILE_DESC[file]), ifelse(grepl("^exception_worklist", file), "SQL output: exception worklist", "")))
+meta$files <- files_meta
 
 wj <- function(x, f) write_json(x, file.path(WEB, f), auto_unbox = TRUE, na = "null", null = "null", digits = NA, dataframe = "rows")
 wj(alj, "alignments.json")

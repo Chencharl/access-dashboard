@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Columns, HBars, Legend, LineChart, TabLead } from '../charts.jsx'
+import { ChartFrame, DatasetList } from '../tools.jsx'
 import { fhirObservation, fmtDate, fmtInt, fmtPct } from '../lib.js'
 import { loadSeries } from '../PatientDrawer.jsx'
 
@@ -11,7 +12,7 @@ const STEPS = [
   ['Outputs', 'SQL worklists (CSV for Excel), FHIR Observation payloads, this dashboard'],
 ]
 
-export default function DataQuality({ F, subs, meta }) {
+export default function DataQuality({ F, subs, meta, openFile }) {
   const ids = useMemo(() => new Set(F.map((a) => a.aid)), [F])
   const S = useMemo(() => subs.filter((x) => ids.has(x.aid)), [subs, ids])
   const [series, setSeries] = useState(null)
@@ -26,7 +27,8 @@ export default function DataQuality({ F, subs, meta }) {
   const reasons = useMemo(() => {
     const c = {}
     S.filter((x) => !x.ok).forEach((x) => { c[x.code] = (c[x.code] || 0) + 1 })
-    return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: `${k} · ${meta.reject_reasons[k]}`, value: v, color: 'var(--serious)' }))
+    const GROUP = { R01: 'var(--series-1)', R02: 'var(--series-1)', R03: 'var(--series-2)', R05: 'var(--series-2)', R04: 'var(--series-3)', R06: 'var(--series-3)', R07: 'var(--series-4)', R08: 'var(--neutral-1)', R09: 'var(--neutral-1)' }
+    return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: `${k}: ${meta.reject_reasons[k]}`, value: v, color: GROUP[k] || 'var(--serious)' }))
   }, [S, meta])
   const nRej = S.filter((x) => !x.ok).length
   const rateOf = (arr) => (arr.length >= 50 ? arr.filter((x) => !x.ok).length / arr.length : null)
@@ -42,10 +44,23 @@ export default function DataQuality({ F, subs, meta }) {
   }, [series, S, F])
 
   const dq = meta.dq_log
+  const ruleCounts = (meta.rule_checklist || []).reduce((m, r) => { m[r.status] = (m[r.status] || 0) + 1; return m }, {})
   return (
     <div className="grid">
       <TabLead title={rEarly != null && rLate != null ? `Rejections ${rLate < rEarly ? 'fell' : 'rose'} from ${fmtPct(rEarly)} to ${fmtPct(rLate)} after pre-submission checks started on Oct 1` : `${fmtPct(nRej / (S.length || 1))} of submissions were rejected`}
         sub={`${fmtInt(S.length)} measure submissions in ${weekly.keys.length} weekly batches, ${fmtPct(nRej / (S.length || 1))} rejected overall. Most reasons below can be caught before a batch is sent.`} />
+      <div className="grid">
+        <ChartFrame title={`ACCESS rule coverage: ${ruleCounts.Implemented || 0} implemented, ${ruleCounts.Simplified || 0} simplified, ${ruleCounts['Not modeled'] || 0} not modeled`}
+          filename="access_rule_checklist" views={['table']} rows={meta.rule_checklist || []}
+          desc={<>Every rule from the CMS ACCESS Request for Applications and the Payment Amounts and Performance Targets (v10), checked against this build.</>}
+          columns={[{ key: 'area', label: 'Area' }, { key: 'rule', label: 'CMS rule' }, { key: 'source', label: 'Source' }, { key: 'implementation', label: 'In this build' },
+            { key: 'status', label: 'Status', fmt: (v) => <span className={'status-chip ' + (v === 'Implemented' ? 'ok' : v === 'Simplified' ? 'part' : 'no')}>{v}</span> }]} />
+        <ChartFrame title="Compliance checks on today's data" filename="access_compliance_checks" views={['table']} rows={meta.compliance || []}
+          desc={<>Run by the pipeline against the CMS rules. Items marked Review are audit findings to resolve before reconciliation.</>}
+          columns={[{ key: 'check', label: 'Check' }, { key: 'source', label: 'Source' }, { key: 'count', label: 'Count', num: true },
+            { key: 'expect', label: 'Expected', fmt: (v, r) => <span className={'status-chip ' + (v === '0' ? (r.count === 0 ? 'ok' : 'part') : v === 'Review' ? 'part' : 'no')}>{v === '0' ? (r.count === 0 ? 'Pass' : 'Fail') : v}</span> }]} />
+      </div>
+
       <div className="card">
         <h3>Pipeline</h3>
         <div className="desc">Raw extracts go in, CMS-ready submissions come out. Every step is code and can be re-run.</div>
@@ -58,11 +73,9 @@ export default function DataQuality({ F, subs, meta }) {
             </div>
           ))}
         </div>
-        <div className="table-wrap" style={{ marginTop: 14 }}>
-          <table className="t">
-            <thead><tr><th>Raw extract</th><th className="num">Rows</th></tr></thead>
-            <tbody>{meta.raw_files.map((r) => <tr key={r.file}><td><code>data-raw/{r.file}</code></td><td className="num">{fmtInt(r.rows)}</td></tr>)}</tbody>
-          </table>
+        <div style={{ marginTop: 16 }}>
+          <h4 style={{ margin: '0 0 8px' }}>Data files <span className="muted small" style={{ fontWeight: 400 }}>click a name to view, or download the CSV</span></h4>
+          <DatasetList files={meta.files || []} onOpen={openFile} />
         </div>
       </div>
 
@@ -109,18 +122,28 @@ export default function DataQuality({ F, subs, meta }) {
       </div>
 
       <div className="grid g2">
-        <div className="card">
-          <h3>CMS submissions per weekly FHIR batch</h3>
-          <div className="desc">{fmtInt(S.length)} measure submissions to the CMS Data Reporting API. {fmtPct(nRej / (S.length || 1), 1)} rejected.</div>
+        <ChartFrame title="CMS submissions per weekly FHIR batch"
+          filename="submissions_by_batch"
+          views={['columns', 'table']}
+          rows={weekly.keys.map((k, i) => ({ week: k, ok: weekly.ok[i], rej: weekly.rej[i], rate: weekly.rej[i] / ((weekly.ok[i] + weekly.rej[i]) || 1) }))}
+          columns={[{ key: 'week', label: 'Batch week' }, { key: 'ok', label: 'Accepted', num: true }, { key: 'rej', label: 'Rejected', num: true }, { key: 'rate', label: 'Rejected %', num: true, fmt: (v) => fmtPct(v, 1) }]}
+          desc={<>{fmtInt(S.length)} measure submissions to the CMS Data Reporting API. {fmtPct(nRej / (S.length || 1), 1)} rejected.</>}
+          note="Synthetic ACCESS demo data"
+          render={{ columns: () => (<>
           <Legend items={[{ label: 'Accepted', color: 'var(--series-1)' }, { label: 'Rejected', color: 'var(--critical)' }]} />
           <Columns cats={weekly.keys} catFormat={fmtDate} height={220} format={fmtInt} maxBarW={16}
             series={[{ name: 'Accepted', color: 'var(--series-1)', values: weekly.ok }, { name: 'Rejected', color: 'var(--critical)', values: weekly.rej }]} />
-        </div>
-        <div className="card">
-          <h3>Why submissions were rejected</h3>
-          <div className="desc">Each of these can be caught before a batch is sent. Step 3 of the pipeline checks for them.</div>
+          </>) }} />
+        <ChartFrame title="Why submissions were rejected"
+          filename="rejection_reasons"
+          views={['bar', 'pie', 'table']}
+          rows={reasons}
+          columns={[{ key: 'label', label: 'Reason' }, { key: 'value', label: 'Rejected submissions', num: true }]}
+          desc={<>Each of these can be caught before a batch is sent. Step 3 of the pipeline checks for them.</>}
+          note="Synthetic ACCESS demo data"
+          render={{ bar: () => (<>
           <HBars rows={reasons} labelWidth={300} barH={14} gap={10} format={fmtInt} />
-        </div>
+          </>) }} />
       </div>
 
       <div className="grid g2">

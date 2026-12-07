@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { Columns, Legend, Pill, TabLead } from '../charts.jsx'
+import { ChartFrame } from '../tools.jsx'
 import { CAT, CAT_STYLE, TRACKS, TRACK_COLOR, countBy, daysBetween, download, fmtDate, fmtInt, fmtPct, toCSV } from '../lib.js'
 
 const PAGE = 40
@@ -56,7 +57,7 @@ export default function Registry({ F, exc, meta, openPatient }) {
   const inF = new Set(F.map((a) => a.site_id))
   const funnel = (meta.sites || []).filter((x) => inF.has(x.site_id)).map((x) => ({ ...x, conv: x.medicare_seen ? x.enrolled / x.medicare_seen : 0 }))
     .sort((a, b) => b.enrolled - a.enrolled)
-  const tot = funnel.reduce((t, x) => { ['medicare_seen', 'original_medicare', 'qualifying', 'offered', 'enrolled'].forEach((k) => { t[k] = (t[k] || 0) + x[k] }); return t }, {})
+  const tot = funnel.reduce((t, x) => { ['medicare_seen', 'original_medicare', 'qualifying', 'offered', 'consented', 'control', 'enrolled'].forEach((k) => { t[k] = (t[k] || 0) + x[k] }); return t }, {})
   const funnelTitle = tot.medicare_seen ? `${fmtInt(tot.medicare_seen)} Medicare patients seen, ${fmtInt(tot.enrolled)} enrolled: ${fmtPct(tot.enrolled / tot.medicare_seen)} of the visit base` : 'Enrollment funnel by center'
   return (
     <div className="grid">
@@ -64,22 +65,22 @@ export default function Registry({ F, exc, meta, openPatient }) {
         sub={`${fmtInt(F.length)} alignments across ${nSites} sites. ${fmtInt(unal)} were unaligned after missing the 60-day baseline. Click any row for the patient's readings and submissions.`} />
       <div className="card">
         <h3>{funnelTitle}</h3>
-        <div className="desc">Medicare patients seen at each center since Jul 6, 2026, and how many became ACCESS alignments. About half of Medicare patients are on Medicare Advantage and cannot join (KFF 2024: NY 52%, NJ 40%, FL 56%).</div>
+        <div className="desc">Medicare patients seen at each center since Jul 6, 2026, and how many became ACCESS alignments. About half of Medicare patients are on Medicare Advantage and cannot join (KFF 2024: NY 52%, NJ 40%, FL 56%). CMS randomizes 10% of consenting beneficiaries to a control group in year 1 (RFA p.39).</div>
         <div className="table-wrap">
           <table className="t funnel">
-            <thead><tr><th>Center</th><th>State</th><th className="num">Medicare patients seen</th><th className="num">Original Medicare</th><th className="num">Qualifying condition</th><th className="num">Offered</th><th className="num">Enrolled</th><th className="num">Seen → enrolled</th><th>MAC</th><th>HIE</th></tr></thead>
+            <thead><tr><th>Center</th><th>State</th><th className="num">Medicare patients seen</th><th className="num">Original Medicare</th><th className="num">Qualifying condition</th><th className="num">Offered</th><th className="num">Consented</th><th className="num">CMS control</th><th className="num">Enrolled</th><th className="num">Seen → enrolled</th><th>MAC</th><th>HIE</th></tr></thead>
             <tbody>
               {(showAll ? funnel : funnel.slice(0, 8)).map((x) => (
                 <tr key={x.site_id}>
                   <td><b>{x.site_name}</b><div className="muted small">{x.archetype}</div></td><td>{x.state}</td>
                   <td className="num">{fmtInt(x.medicare_seen)}</td><td className="num">{fmtInt(x.original_medicare)}</td><td className="num">{fmtInt(x.qualifying)}</td>
-                  <td className="num">{fmtInt(x.offered)}</td><td className="num"><b>{fmtInt(x.enrolled)}</b></td>
+                  <td className="num">{fmtInt(x.offered)}</td><td className="num">{fmtInt(x.consented)}</td><td className="num muted">{fmtInt(x.control)}</td><td className="num"><b>{fmtInt(x.enrolled)}</b></td>
                   <td className="num"><div className="minibar" style={{ width: 50 }}><div className="p" style={{ width: `${Math.min(100, x.conv * 400)}%`, background: 'var(--cash-1)' }} /></div>{fmtPct(x.conv, 1)}</td>
                   <td className="small">{x.mac}</td><td className="small">{x.hie}</td>
                 </tr>
               ))}
               <tr className="total"><td><b>All {funnel.length} centers</b></td><td></td>
-                {['medicare_seen', 'original_medicare', 'qualifying', 'offered', 'enrolled'].map((k) => <td key={k} className="num"><b>{fmtInt(tot[k])}</b></td>)}
+                {['medicare_seen', 'original_medicare', 'qualifying', 'offered', 'consented', 'control', 'enrolled'].map((k) => <td key={k} className="num"><b>{fmtInt(tot[k])}</b></td>)}
                 <td className="num"><b>{fmtPct(tot.enrolled / (tot.medicare_seen || 1), 1)}</b></td><td></td><td></td></tr>
             </tbody>
           </table>
@@ -87,12 +88,17 @@ export default function Registry({ F, exc, meta, openPatient }) {
         {funnel.length > 8 && <button className="link-btn" onClick={() => setShowAll((v) => !v)}>{showAll ? 'Show fewer' : `Show all ${funnel.length} centers`}</button>}
       </div>
       <div className="grid g-1-2">
-        <div className="card">
-          <h3>New alignments by month</h3>
-          <div className="desc">New alignments per month since the model began on Jul 5, 2026.</div>
+        <ChartFrame title="New alignments by month"
+          filename="alignments_by_month"
+          views={['columns', 'pie', 'table']}
+          rows={TRACKS.map((t) => ({ label: t, value: F.filter((a) => a.track === t).length, color: TRACK_COLOR[t], ...Object.fromEntries(MONTHS.map((m, i) => [m, byMonth.find((x) => x.name === t)?.values[i] ?? 0])) }))}
+          columns={[{ key: 'label', label: 'Track' }, ...MONTHS.map((m) => ({ key: m, label: MLABEL[m], num: true })), { key: 'value', label: 'Total', num: true }]}
+          desc={<>New alignments per month since the model began on Jul 5, 2026.</>}
+          note="Synthetic ACCESS demo data"
+          render={{ columns: () => (<>
           <Legend items={TRACKS.map((t) => ({ label: t, color: TRACK_COLOR[t] }))} />
           <Columns cats={MONTHS} catFormat={(m) => MLABEL[m]} series={byMonth} height={200} format={fmtInt} />
-        </div>
+          </>) }} />
         <div className="card">
           <h3>Registry rules</h3>
           <div className="desc">The deadlines every row is tracked against.</div>

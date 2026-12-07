@@ -7,3 +7,4 @@ web/dist/
 
 # private demo: real center names, never deployed
 web/public/local/
+web/public/files/
